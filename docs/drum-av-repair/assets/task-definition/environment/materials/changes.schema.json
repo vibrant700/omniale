@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omniale:drum-av-repair:changes:1.0",
+  "title": "Drum foley change log",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "time_reference", "predicted_error_intervals", "actual_modified_intervals", "repairs", "uncertainties"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "time_reference": {"const": "test_video_seconds"},
+    "predicted_error_intervals": {"type": "array", "items": {"$ref": "#/$defs/interval"}},
+    "actual_modified_intervals": {"type": "array", "items": {"$ref": "#/$defs/interval"}},
+    "repairs": {"type": "array", "items": {"$ref": "#/$defs/repair"}},
+    "uncertainties": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_s", "end_s"],
+      "properties": {
+        "start_s": {"type": "number", "minimum": 0, "exclusiveMaximum": 87},
+        "end_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 87}
+      },
+      "description": "Half-open [start_s, end_s); end_s must exceed start_s (a semantic check outside JSON Schema)."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "start_s", "end_s"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(materials|output/assets)/[^\\\\]+$"},
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "description": "Source path relative to /workspace, using forward slashes and no .. path component. Source end_s must exceed start_s and stay inside that source."
+    },
+    "repair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "predicted_interval", "modified_intervals", "diagnosis", "foley_method", "sources", "uncertainties"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "predicted_interval": {"$ref": "#/$defs/interval"},
+        "modified_intervals": {"type": "array", "items": {"$ref": "#/$defs/interval"}},
+        "diagnosis": {"type": "string", "minLength": 1},
+        "foley_method": {"type": "string", "minLength": 1},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+        "uncertainties": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

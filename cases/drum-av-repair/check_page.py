@@ -39,6 +39,11 @@ def main():
         for p in r['media'].values():assert (SITE/p).exists(),p
     with zipfile.ZipFile(SITE/'assets/candidate.zip') as z:
         assert set(z.namelist())=={'candidate/TASK.md','candidate/TOOLS.md','candidate/media/test_corrupted.mp4','candidate/media/test_corrupted.wav'}
+    with zipfile.ZipFile(SITE/'assets/task-format.zip') as z:
+        assert set(z.namelist())=={'instruction.md','environment/materials/format.md','environment/materials/changes.schema.json'}
+        assert z.read('instruction.md')==(SITE/'assets/task-definition/instruction.md').read_bytes()
+        assert len(re.findall(r'^## ',z.read('instruction.md').decode('utf-8'),re.M))==6
+    assert 'id="acceptance-layers"' in doc and '统一路径与交付格式' in doc
     with zipfile.ZipFile(SITE/'assets/reaper-project.zip') as z:
         project=z.read('repair.rpp').decode('utf-8');names=set(z.namelist())
         refs=re.findall(r'^\s*FILE\s+"([^"]+)"',project,re.M)

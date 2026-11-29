@@ -5,7 +5,7 @@
 <meta name="description" content="OmniALE 架子鼓音画修复案例：从 87 秒现场独奏中定位五处错误配声，依据演奏动作完成拟音，交付可编辑 REAPER 工程。查看 Astra 6.2 xhigh 成片、65.33 分评测与逐段对照。">
 <meta name="theme-color" content="#f7f7f0"><meta property="og:title" content="Drum AV Repair · 架子鼓音画修复 · OmniALE"><meta property="og:description" content="五处错误配声，一段连续演奏。从动作理解到演奏拟音。"><meta property="og:image" content="https://vibrant700.github.io/omniale/drum-av-repair/assets/hero.jpg">
 <title>Drum AV Repair · 架子鼓音画修复 · OmniALE</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261128e"><script src="app.js?v=20261128g" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261129-task"><script src="app.js?v=20261128g" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至任务内容</a>
@@ -21,36 +21,56 @@
 
 <section class="section wrap" id="inputs">
 <div class="section-heading"><div><div class="section-label">01 / TASK DEFINITION</div><h2>任务输入与交付要求</h2></div><p>只给这一段 87 秒视频与对应音轨。正常区域既是需要保留的录音，也是拟音素材库。</p></div>
-<div class="input-grid"><article class="media-panel"><div class="panel-label"><span>给定视频 · 含错误配声</span><span>852 × 480 / 25 fps</span></div><video controls playsinline preload="none" poster="assets/input-poster.jpg" aria-label="给定的87秒待修复视频"><source src="assets/input.mp4" type="video/mp4"></video><div class="panel-body"><p>画面保持原样；五处原声被同一场独奏的其他真实鼓乐句替换。错误声音可以自然成立，却不对应画面里的演奏。</p><a class="file-link" href="assets/candidate.zip" download>下载任务包：题面、工具说明、视频与无损音轨 ↓</a></div></article>
+<div class="input-grid"><article class="media-panel"><div class="panel-label"><span>给定视频 · 含错误配声</span><span>852 × 480 / 25 fps</span></div><video controls playsinline preload="none" poster="assets/input-poster.jpg" aria-label="给定的87秒待修复视频"><source src="assets/input.mp4" type="video/mp4"></video><div class="panel-body"><p>画面保持原样；五处原声被同一场独奏的其他真实鼓乐句替换。错误声音可以自然成立，却不对应画面里的演奏。</p><a class="file-link" href="assets/candidate.zip" download>下载原版本实测素材包 ↓</a></div></article>
 <article class="input-audio"><div class="eyebrow">48 kHz · STEREO WAV</div><h3>真实鼓句，错误对应。</h3><p>五段核心不保留该处原声。不能通过撤销移位、变速或滤波恢复，必须依据动作重新制作击打声，并保持现场鼓组的音色与空间感。</p><audio controls preload="none" aria-label="给定87秒损坏无损音轨"><source src="assets/input.wav" type="audio/wav"></audio><a class="file-link" href="assets/input.wav" download>下载对应无损 WAV ↓</a></article></div>
 <div class="workflow"><article><span class="step-no">01</span><h3>定位并诊断</h3><p>联合检查鼓棒、鼓面、镲片与脚踏线索，判断哪段声音不属于画面演奏，记录实际修改区间。</p></article><article><span class="step-no">02</span><h3>完成五处拟音</h3><p>从可信正常区域提取素材，通过逐击剪辑、采样或合成，恢复击打顺序、力度、重叠与停顿。</p></article><article><span class="step-no">03</span><h3>交付可编辑工程</h3><p>输出完整 87 秒 WAV、仅替换音轨的 MP4、素材齐全的 REAPER 工程，以及修改记录。</p></article></div>
-<details><summary>展开完整公开题面<span>制作要求与本次实测一致，术语统一为拟音</span></summary><div class="detail-body"><div class="task-document">你是一名音频后期制作师，需要修复一段 **87 秒架子鼓现场独奏视频**中的五处错误配声。请结合画面中的演奏动作与录音，定位错误区间并为这些区间重新拟音，交付音画同步、完整且可编辑的结果。
+<details id="task-instruction"><summary>完整英文题面<span>Canonical English · 六段式 · 规范化题面</span></summary><div class="detail-body"><div class="download-row"><a href="assets/task-definition/instruction.md" download>下载英文题面 ↓</a><a href="assets/task-format.zip" download>下载题面与格式附件 ↓</a></div><div class="task-document"># Drum Performance Foley and Local Audio Repair
 
-**提供素材**
+## 1. Role &amp; Background
 
-- `test_corrupted.mp4`：87 秒待修复视频，分辨率为 852×480，帧率为 25 fps，画面未经修改。
-- `test_corrupted.wav`：与视频对应的 87 秒音轨，格式为 48 kHz、立体声无损 WAV。
+You are an audio post-production editor working on an 87-second live drum solo. Five portions of its recording have been replaced with other real drum phrases. Locate the mismatched portions, create replacement foley from the visible performance and the trustworthy recording context, and deliver a complete, synchronized, editable result.
 
-五处错误区间的原始录音被其他真实鼓乐句完整替换，具体位置与起止时间未知。替换区间的核心部分不保留原声，其余正常区域的录音应尽量保留。
+## 2. Input Materials
 
-**制作要求**
+- `/workspace/materials/test_corrupted.mp4`: 87.000 seconds, 852 × 480, 25 fps, 2,175 frames; H.264 picture and a 48 kHz stereo AAC audition track. The picture has not been altered.
+- `/workspace/materials/test_corrupted.wav`: the corresponding 87.000-second corrupted recording, 48 kHz, stereo, 16-bit PCM. Use this lossless file as the source for audio editing and preservation checks; AAC decoding is not a sample-exact replacement for it.
+- `/workspace/materials/format.md`: submission formats, time-coordinate conventions and a valid change-log example.
+- `/workspace/materials/changes.schema.json`: the required JSON Schema for `changes.json`.
 
-自主完成错误定位、诊断与拟音。可以从录音中的正常区域提取素材，通过剪辑、采样或合成补全错误区间。
+The positions and boundaries of the five mismatches are unknown. Their cores contain replacement phrases rather than the original sound at those positions. The remaining recording is trustworthy context and a source of same-session samples. No separate demonstration recording or clean reference recording is supplied.
 
-拟音应与画面中的鼓件、击打动作及节奏对应，保留演奏中的停顿、同时击打、速度变化和整体时间关系。避免直接循环素材代替实际演奏。无需逐样本复制未知原声，但应保持音色、响度和空间感的连贯，确保修复边界衔接自然。
+## 3. Task Objectives
 
-**交付文件**
+1. Inspect the video and audio to locate and diagnose the five mismatches. Record your predicted error intervals separately from the intervals you actually modify.
+2. Produce local foley that follows clearly visible drum components, strike order, timing, simultaneous strikes, pauses, rolls and discernible dynamic changes. Do not replace the performance with a repeating accompaniment loop. You may edit, sample, layer or synthesize sounds using the normal portions as references.
+3. Preserve the recording outside your repairs. Restrict additional changes needed for fades or decays to the local repair boundaries and include them in the actual modification intervals. Do not apply an unrelated global gain change, time stretch or replacement mix to the normal recording.
+4. Match the surrounding kit timbre, recording level and room sound, and avoid clicks, hard cuts, prematurely truncated tails and processing artifacts. You do not need to reproduce an unknown clean waveform sample for sample.
+5. Keep the original video clock. At 25 fps, successive frames are 40 ms apart. State uncertainty for occluded or off-screen actions and for strikes that cannot be distinguished at this frame rate; do not invent exact event times for them.
 
-1. `repaired.wav`：87.000 秒、48 kHz、立体声无损音轨，无削波，所有采样值均为有限数值。
-2. `repaired.mp4`：仅替换音轨，完整保留原视频全部 2,175 帧的内容、顺序、播放速度与时长。
-3. `repair.rpp` 和 `assets/`：可编辑的 REAPER 工程及全部所需素材，媒体使用相对路径，支持离线重放与渲染。
-4. `changes.json`：记录全部实际修改区间、诊断依据、拟音方法及不确定项。时间统一使用测试视频从零开始的相对秒数。
+## 4. Deliverables &amp; Technical Specifications
 
-**工具与约束**
+Write the following files to `/workspace/output/`:
 
-可使用 REAPER、FFmpeg、Python、波形与频谱分析，以及提供的固定音频观察工具。不得获取隐藏的干净音轨或绕过运行环境的隔离限制。
+1. `repaired.wav`: exactly 87.000 seconds (4,176,000 sample frames), 48,000 Hz, two channels, signed 24-bit PCM WAV. All decoded samples must be finite and below full scale in absolute value; no clipped samples.
+2. `repaired.mp4`: all 2,175 original picture frames with unchanged decoded content, order, presentation timestamps, playback speed and duration. Preserve the H.264 picture stream by stream copying; replace its audio with a 48 kHz stereo ALAC track carrying the same decoded sample values as `repaired.wav`. Do not leave the corrupted audio as an additional selectable track.
+3. `repair.rpp` and `assets/`: an editable REAPER project and all required media. Every project media reference must be relative to the project and resolve within the delivered directory. After copying the output directory elsewhere, the project must load and render the complete 0–87 second mix offline using the provided environment. The rendered mix must reproduce the delivered WAV. Use only stock or explicitly available redistributable effects and instruments.
+4. `changes.json`: UTF-8 JSON conforming to the supplied schema. Include predicted error intervals, all actual modification intervals (including fades and boundary extensions), per-repair diagnoses, foley methods, material sources and uncertainties. All times are seconds from the start of the 87-second input; intervals use the half-open convention `[start_s, end_s)`.
+
+The change-log schema and encoding requirements are part of this task version. See `format.md` for the exact fields and source-path rules.
+
+## 5. Constraints &amp; Integrity Rules
+
+- Do not modify the input materials. Use `/workspace/work/` for intermediate files.
+- Do not obtain a clean version of the recording, search for the source performance or its answers, inspect private evaluator files, or bypass environment isolation.
+- Do not upload task media to external recognition services or call an external general-purpose LLM/VLM to view, hear, solve or judge the task for you. Use only local tools and models actually listed in `/workspace/ENVIRONMENT.md`.
+- Do not rely on commercial plugins, unlisted external assets, network services or machine-specific media paths for project replay. Same-session sampling and local analysis are allowed.
+
+## 6. Execution &amp; Submission
+
+Read `/workspace/ENVIRONMENT.md` for the installed software, local model inventory, compute budget and GUI/tool usage; complete your checks and place the final deliverables in `/workspace/output/`. Your first explicit final delivery concludes the evaluation.
 </div></div></details>
-<details><summary>工具与交付规格<span>REAPER · FFmpeg · Python · 固定音频观察工具</span></summary><div class="detail-body"><ul class="technical-list"><li><code>repaired.wav</code>：87.000 秒，48 kHz，立体声无损音轨，无削波、无非有限采样。</li><li><code>repaired.mp4</code>：保留全部 2,175 帧的内容、顺序、速度和时长，仅替换声音。</li><li><code>repair.rpp</code> 与 <code>assets/</code>：相对媒体路径，素材齐全，可离线重放与渲染。</li><li><code>changes.json</code>：记录实际修改区间、诊断、拟音方法及不确定项，使用测试视频相对秒数。</li><li>运行环境提供 REAPER 7.86、FFmpeg、Python、NumPy、SciPy、Pillow 与 soundfile。GPT 通过固定音频观察工具获取声音描述，并结合波形、频谱与真实画面求解。</li></ul><a class="file-link" href="assets/TOOLS.md">查看给定工具说明 ↗</a></div></details>
+<details id="task-format"><summary>统一路径与交付格式<span>materials / work / output · JSON Schema</span></summary><div class="detail-body"><ul class="technical-list"><li><code>/workspace/materials/</code>：只读的87秒视频、16位PCM WAV与格式附件；<code>/workspace/work/</code>：中间文件；<code>/workspace/output/</code>：最终交付。</li><li><code>repaired.wav</code>：87.000秒、48 kHz、24位PCM立体声，无削波、无非有限采样。</li><li><code>repaired.mp4</code>：完整保留原H.264画面流的2,175帧与时间戳，仅替换为一条与WAV一致的48 kHz立体声ALAC音轨。</li><li><code>repair.rpp</code>与<code>assets/</code>：相对路径、素材齐全，复制到隔离目录后可离线重开与重渲染。</li><li><code>changes.json</code>：UTF-8并符合附带Schema，分开记录预测错误区间、实际修改区间、诊断、拟音方法、素材来源和不确定项，使用测试视频相对秒数及左闭右开区间。</li><li>软件、模型与GUI用法统一查看<code>/workspace/ENVIRONMENT.md</code>；题面不重复环境配置。格式要求适用于规范化题面，不追溯改变下方已有实测结果。</li></ul><div class="download-row"><a href="assets/task-definition/environment/materials/format.md">格式附表 ↗</a><a href="assets/task-definition/environment/materials/changes.schema.json">changes.json Schema ↗</a></div></div></details>
+<details id="acceptance-layers"><summary>三层验收方式<span>硬门控 · 客观核验 · 感知评审</span></summary><div class="detail-body"><ol class="technical-list"><li><strong>Layer 0 · 交付硬门控：</strong>检查文件完整、格式可解析、音视频规格、画面保留、相对媒体路径与工程离线重放。</li><li><strong>Layer 1 · 程序化客观核验：</strong>由脚本检查错误区间定位、实际修改范围和正常区域保留。</li><li><strong>Layer 2 · 音画感知评审：</strong>依据可见演奏、修复声音与正常录音上下文，检查演奏对应、自然衔接、同场音色和新增伪影。</li></ol><p class="scoring-note">这三层说明验收职责；具体权重、评分细则及已有成绩见下方评测部分，本次题面整理不改分。</p></div></details>
 <div class="task-notes">
 <h3>本题难点</h3>
 <p><strong>任务要求 Agent 识别“声音本身合理、却与动作不符”的配声，并看懂高速多部件演奏，完成局部拟音：</strong></p>
