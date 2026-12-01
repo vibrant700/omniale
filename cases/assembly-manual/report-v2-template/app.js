@@ -43,8 +43,7 @@
   }
 
   let data, executions, selected, pageIndex = 0;
-  const statuses = {pass:'符合',partial:'部分符合',fail:'不符合'};
-  const evidenceTitles = {localization:'时间定位',claim_support:'证据支持结论'};
+  const statuses = {pass:'通过',fail:'未通过'};
   const getSystem = () => data.systems[selected];
 
   async function fetchFile(path, asJSON = true) {
@@ -72,19 +71,24 @@
     $('prev-page').disabled = pageIndex === 0;
     $('next-page').disabled = pageIndex === delivery.pages - 1;
   }
-  function checkTable(checks, referenceClaims) {
-    return `<div class="table-wrap"><table class="check-table"><thead><tr><th>小项</th><th>判定</th><th>得分</th><th>具体依据</th></tr></thead><tbody>${checks.map((check, i) => `<tr><td>${escape(evidenceTitles[check.id] || check.id)}</td><td><span class="status ${escape(check.status)}">${statuses[check.status] || escape(check.status)}</span></td><td class="num">${number(check.score)} / ${number(check.maximum)}</td><td>${referenceClaims ? `<b>${escape(referenceClaims[i])}</b><br>` : ''}${escape(check.reason)}</td></tr>`).join('')}</tbody></table></div>`;
+  function checkTable(checks) {
+    return `<div class="table-wrap"><table class="check-table"><thead><tr><th>原子项</th><th>0/1</th><th>得分</th><th>要求与判定依据</th></tr></thead><tbody>${checks.map((check) => {
+      const references = (check.evidenceRows || []).map((row) => `<p class="submitted-row"><b>${escape(row.rowId || row.id)} · 原答第${row.lineNumber}行</b><br>${escape(row.rawText)}</p>`).join('');
+      const matched = (check.matchedIntervals || []).map((row) => `${escape(row.token)}（原答第${row.lineNumber}行）`).join('；');
+      return `<tr><td>${escape(check.title || '事实 '+check.id.split('-').pop())}<small>${escape(check.id)}</small></td><td><span class="status ${check.value ? 'pass' : 'fail'}">${check.value} · ${check.value ? '通过' : '未通过'}</span></td><td class="num">${number(check.score)} / ${number(check.maximum)}</td><td>${check.proposition ? `<b>${escape(check.proposition)}</b><br>` : ''}${escape(check.reason)}${check.answerQuote ? `<blockquote class="answer-quote">${escape(check.answerQuote)}</blockquote>` : ''}${check.reference ? `<p class="note">固定事件：${number(check.reference.start)}–${number(check.reference.end)}秒；中点匹配、端点容差1秒。</p>` : ''}${matched ? `<p class="note">命中的原区间：${matched}</p>` : ''}${check.legacyLengthAdapterAffected ? '<p class="note">本题命中使用了超过20秒的原区间；本页时间口径未设区间长度上限。</p>' : ''}${references ? `<details class="compact"><summary>查看实际提交的证据行</summary>${references}</details>` : ''}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
   }
   function renderQuestions(system) {
-    $('qa-summary').innerHTML = `<table class="qa-summary-table"><thead><tr><th>题目</th><th>回答 /5</th><th>证据 /2</th><th>合计 /7</th></tr></thead><tbody>${system.qa.map((q) => `<tr><td><a href="#${q.id}" data-open-question="${q.id}">${escape(q.id)} · ${escape(q.title)}</a></td><td class="num">${number(q.scores.qa)}</td><td class="num">${number(q.scores.evidence)}</td><td class="num">${number(q.scores.total)}</td></tr>`).join('')}<tr><td><b>合计</b></td><td class="num"><b>${number(system.result.groups.qa.score)} /50</b></td><td class="num"><b>${number(system.result.groups.evidence.score)} /20</b></td><td class="num"><b>${number(system.result.groups.qa.score + system.result.groups.evidence.score)} /70</b></td></tr></tbody></table>`;
-    $('qa-list').innerHTML = system.qa.map((q) => `<details class="question-card" id="${q.id}"><summary><span class="q-id">${q.id}</span><span class="summary-title">${escape(q.title)}</span><span class="summary-score">${number(q.scores.total)} <small>/7</small></span></summary><div class="detail-body"><h4>题目</h4><p class="question-text">${escape(q.question)}</p><button class="inline-button source-seek" data-seek="${q.sourceStart}">到源录像 ${clock(q.sourceStart)} ↗</button><h4>Agent实际回答（完整原文）</h4><div class="answer">${markdown(q.candidateAnswer)}</div><h4>参考事实与事件关系</h4><p class="note">${escape(q.annotationBasis)}</p><h4>回答判分 · ${number(q.scores.qa)}/5</h4>${checkTable(q.qaChecks,q.referenceClaims)}<h4>证据判分 · ${number(q.scores.evidence)}/2</h4>${checkTable(q.evidenceChecks)}<p class="judgment-total">本题：${number(q.scores.qa)}＋${number(q.scores.evidence)}＝<b>${number(q.scores.total)} /7</b>。手册质量另按整份手册评价，不摊入本题。</p></div></details>`).join('');
+    const groups = system.result.groups;
+    $('qa-summary').innerHTML = `<table class="qa-summary-table"><thead><tr><th>题目</th><th>回答 /4</th><th>时间 /1</th><th>支持 /1</th><th>合计 /6</th></tr></thead><tbody>${system.qa.map((q) => `<tr><td><a href="#${q.id}" data-open-question="${q.id}">${escape(q.id)} · ${escape(q.title)}</a></td><td class="num">${q.scores.answer}</td><td class="num">${q.scores.time}</td><td class="num">${q.scores.support}</td><td class="num">${q.scores.total}</td></tr>`).join('')}<tr><td><b>合计</b></td><td class="num"><b>${groups.answer.score} /40</b></td><td class="num"><b>${groups.time.score} /10</b></td><td class="num"><b>${groups.support.score} /10</b></td><td class="num"><b>${groups.answer.score + groups.time.score + groups.support.score} /60</b></td></tr></tbody></table>`;
+    $('qa-list').innerHTML = system.qa.map((q) => `<details class="question-card" id="${q.id}"><summary><span class="q-id">${q.id}</span><span class="summary-title">${escape(q.title)}</span><span class="summary-score">${q.scores.total} <small>/6</small></span></summary><div class="detail-body"><h4>题目</h4><p class="question-text">${escape(q.question)}</p><button class="inline-button source-seek" data-seek="${q.sourceStart}">到源录像 ${clock(q.sourceStart)} ↗</button><h4>Agent实际回答（完整原文）</h4><div class="answer">${markdown(q.candidateAnswer)}</div><h4>原标注的参考事实</h4><p class="note">${escape(q.annotationBasis)}</p><h4>四条回答原子项 · ${q.scores.answer}/4</h4>${checkTable(q.qaChecks)}<h4>时间与证据支持 · ${q.scores.time + q.scores.support}/2</h4>${checkTable(q.evidenceChecks)}<p class="judgment-total">本题：回答${q.scores.answer}＋时间${q.scores.time}＋支持${q.scores.support}＝<b>${q.scores.total} /6分</b>。六项分别判定；时间命中不保证片段解释正确，其他事实错误也不自动使支持项归零。</p></div></details>`).join('');
   }
   function renderManual(system) {
     const manual = system.manual;
-    const critical = manual.dimensions.filter((dim) => dim.criticalZero);
-    $('manual-score-intro').textContent = `${manual.errors.length}个独立问题，按根因唯一归属四个维度。当前手册得分${number(manual.score)}/${number(manual.maximum)}；${critical.length ? `${critical.map((dim) => dim.title).join('、')}触发关键错误归零` : '本次没有触发关键错误归零'}。`;
-    $('manual-score-table').innerHTML = `<table class="manual-dimension-table"><thead><tr><th>维度</th><th>独立问题</th><th>问题单位</th><th>等级 /3</th><th>折算</th><th>得分 /7.5</th></tr></thead><tbody>${manual.dimensions.map((dim) => `<tr><td><b>${escape(dim.title)}</b><span class="dim-id">${dim.id}</span></td><td>${dim.errorIds.map((id) => `<a href="#${id}" data-open-error="${id}">${id}</a>`).join('、') || '无'}</td><td class="num">${number(dim.units)}</td><td class="num">${dim.level}${dim.criticalZero ? '（关键错误）' : ''}</td><td class="num">${dim.level}÷3×7.5</td><td class="num"><b>${number(dim.score)}</b></td></tr>`).join('')}<tr><td colspan="5"><b>手册质量合计</b></td><td class="num"><b>${number(manual.score)} /30</b></td></tr></tbody></table>`;
-    $('manual-errors').innerHTML = manual.errors.map((error) => `<details class="error-card" id="${error.id}"><summary><span class="q-id">${error.id}</span><span class="summary-title">${escape(error.title || `第${error.pages.join('、')}页`)}</span><span class="severity">${escape(error.severityLabel)} · ${error.severity === 'critical' ? '所属维度归零' : `${error.units}单位`}</span><span class="error-owner">${escape(error.ownerTitle)} ${error.owner}</span></summary><div class="detail-body"><p class="error-meta">手册位置：${escape(error.location)}</p><dl><dt>实际问题</dt><dd>${escape(error.observation)}</dd><dt>对照依据</dt><dd>${escape(error.source_evidence)}</dd><dt>对读者的影响</dt><dd>${escape(error.impact)}</dd><dt>严重性与唯一归属</dt><dd>${escape(error.severity_reason)}</dd></dl><button class="inline-button" data-manual-page="${error.pages[0]}">查看手册第${error.pages[0]}页 →</button></div></details>`).join('');
+    const passed = manual.items.filter((item) => item.value === 1).length;
+    $('manual-score-intro').textContent = `固定20项，通过${passed}项；每项0或1，乘2分，得${manual.score}/40。四个分组分别汇总，不额外给整体印象分，也不按缺陷数量将整组归零。`;
+    $('manual-score-table').innerHTML = `<table class="manual-dimension-table"><thead><tr><th>分组</th><th>五个固定原子项</th><th>通过 /5</th><th>得分 /10</th></tr></thead><tbody>${manual.dimensions.map((dim) => `<tr><td><b>${escape(dim.title)}</b><span class="dim-id">${dim.id}</span></td><td>${dim.itemIds.map((id) => `<a href="#${id}" data-open-error="${id}">${id}</a>`).join('、')}</td><td class="num">${dim.passedCount}</td><td class="num"><b>${dim.score}</b></td></tr>`).join('')}<tr><td colspan="3"><b>手册合计 · ${passed}/20项通过</b></td><td class="num"><b>${manual.score} /40</b></td></tr></tbody></table>`;
+    $('manual-errors').innerHTML = manual.items.map((item) => `<details class="error-card" id="${item.id}"><summary><span class="q-id">${item.id}</span><span class="summary-title">${escape(item.title)}</span><span class="status ${item.value ? 'pass' : 'fail'}">${item.value} · ${item.value ? '通过' : '未通过'}</span><span class="summary-score">${item.score} <small>/2</small></span></summary><div class="detail-body"><dl><dt>唯一计分要求</dt><dd>${escape(item.proposition)}</dd><dt>得1的条件</dt><dd>${escape(item.passCondition)}</dd><dt>本项边界</dt><dd>${escape(item.boundary)}</dd><dt>实际手册依据 · 第${item.manualPages.join('、')}页</dt><dd>${escape(item.manualEvidence)}</dd><dt>判定理由</dt><dd>${escape(item.reason)}</dd></dl><p class="note">源事件：${(item.sourceEventIds || []).map((id) => `#${id}`).join('、')}；本项${item.value}×2＝${item.score}分。</p><button class="inline-button" data-manual-page="${item.manualPages[0]}">查看手册第${item.manualPages[0]}页 →</button></div></details>`).join('');
   }
   function renderExecution() {
     const execution = executions?.systems?.[selected];
@@ -93,16 +97,16 @@
   }
   function renderAnalysis(system) {
     const groups = system.result.groups;
-    $('analysis-intro').textContent = `回答与证据合计${number(groups.qa.score + groups.evidence.score)}/70，手册${number(groups.manual.score)}/30。下面按手册维度归纳有证据支持的问题，详细判定与分数可回到对应错误条目查看。`;
+    $('analysis-intro').textContent = `问题与证据${groups.answer.score + groups.time.score + groups.support.score}/60，手册${groups.manual.score}/40。下面展示未满足的固定原子项及理由；评分只依据预先确定的80项。`;
     const lowest = system.qa.filter((q) => q.scores.total < q.scores.maximum).sort((a,b) => a.scores.total - b.scores.total).slice(0,3);
-    $('qa-findings').innerHTML = lowest.length ? `<h3>回答与证据中的主要失分</h3><p class="note">本次得分较低的三题如下；展开查看已有逐项裁定，点击题号可阅读完整原答。</p>${lowest.map((q) => `<details class="disclosure"><summary>${escape(q.id)} · ${escape(q.title)} · ${number(q.scores.total)}/7</summary><p class="note">回答${number(q.scores.qa)}/5，证据${number(q.scores.evidence)}/2。</p>${q.qaChecks.filter((c) => c.status === 'fail').map((c) => `<p><b>${c.id} 不符合：</b>${escape(c.reason)}</p>`).join('') || `<p>${escape(q.qaChecks.find((c) => c.status === 'partial')?.reason || q.evidenceChecks.find((c) => c.status !== 'pass')?.reason || '')}</p>`}<a href="#${q.id}" data-open-question="${q.id}">查看${q.id}完整回答与评分 ↑</a></details>`).join('')}<h3>手册中的主要问题</h3>` : '';
-    $('failure-findings').innerHTML = system.manual.dimensions.filter((dim) => dim.errorIds.length).map((dim) => {
-      const errors = system.manual.errors.filter((e) => e.owner === dim.id);
-      return `<article class="finding"><h3>${escape(dim.title)} · ${number(dim.score)}/${number(dim.weight)}</h3>${errors.map((e) => `<p>${escape(e.observation)}</p>`).join('')}<p class="note">${dim.errorIds.map((id) => `<a href="#${id}" data-open-error="${id}">${id}</a>`).join('、')}：${dim.units}问题单位 → 等级${dim.level} → ${number(dim.score)}分。<a href="#pane-manual" data-show-tab="manual">查看完整判定依据 ↑</a></p></article>`;
+    $('qa-findings').innerHTML = lowest.length ? `<h3>回答与证据中的主要失分</h3><p class="note">以下三题得分较低，展开可查看具体未通过项。</p>${lowest.map((q) => `<details class="disclosure"><summary>${escape(q.id)} · ${escape(q.title)} · ${q.scores.total}/6</summary><p class="note">回答${q.scores.answer}/4，时间${q.scores.time}/1，支持${q.scores.support}/1。</p>${q.qaChecks.concat(q.evidenceChecks).filter((c) => c.value === 0).map((c) => `<p><b>${escape(c.id)}：</b>${escape(c.reason)}</p>`).join('')}<a href="#${q.id}" data-open-question="${q.id}">查看${q.id}原答与全部判定 ↑</a></details>`).join('')}<h3>手册未通过项</h3>` : '';
+    $('failure-findings').innerHTML = system.manual.dimensions.filter((dim) => dim.passedCount < 5).map((dim) => {
+      const failed = system.manual.items.filter((item) => item.dimension === dim.id && item.value === 0);
+      return `<article class="finding"><h3>${escape(dim.title)} · ${dim.score}/10</h3>${failed.map((item) => `<p><a href="#${item.id}" data-open-error="${item.id}">${item.id} · ${escape(item.title)}</a>：${escape(item.reason)}</p>`).join('')}<p class="note">本组通过${dim.passedCount}/5项。<a href="#pane-manual" data-show-tab="manual">查看每项条件与手册依据 ↑</a></p></article>`;
     }).join('');
     $('review-images').innerHTML = (system.manual.reviewImages || []).map((img) => `<figure><a href="${escape(img.src)}" target="_blank" rel="noopener"><img src="${escape(img.src)}" alt="${escape(img.caption)}" loading="lazy"></a><figcaption>${escape(img.caption)} <button class="inline-button" data-manual-page="${img.page}">查看整页 ↗</button></figcaption></figure>`).join('');
     $('review-disclosure').hidden = !(system.manual.reviewImages || []).length;
-    $('review-intro').textContent = '以下为当前模型实际交付的局部放大图。对应问题的严重性、唯一归属与计分依据见“手册质量评分”。';
+    $('review-intro').textContent = '以下保留当前模型实际交付的标注原样，可与手册20项中的图内指认条件和判定依据对照。';
   }
   function selectSystem(id, updateURL = true) {
     selected = Object.hasOwn(data.systems,id) ? id : data.defaultSystem;
@@ -117,7 +121,7 @@
     ].map(([key,value]) => `<div><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join('') + `<div class="run-note">音频工具：${escape(meta.audioTool)}；${meta.nativeAudio ? '使用原生音频输入' : '无原生音频输入'}。${meta.timeLimit == null ? '无总答题时限' : `总时限${duration(meta.timeLimit)}`}，${meta.toolLimit == null ? '无工具次数上限' : `工具上限${meta.toolLimit}次`}。运行时间包含模型与工具，不含评分。</div>`;
     $('delivery-title').textContent = `${system.label} · ${delivery.pages}页实际手册`;
     $('delivery-description').textContent = `${delivery.screenshotsCount}张原截图＋${delivery.annotationsCount}份SVG标注源；PDF、Word和完整交付均可下载。`;
-    for (const [element,key] of [['download-pdf','pdf'],['download-docx','docx'],['download-bundle','editableBundle'],['download-answers','answers']]) $(element).href = delivery[key];
+    for (const [element,key] of [['download-pdf','pdf'],['download-docx','docx'],['download-bundle','editableBundle'],['download-answers','answers'],['download-report','report']]) $(element).href = delivery[key];
     $('manual-page').innerHTML = delivery.pageImages.map((_,i) => `<option value="${i+1}">第${i+1}页 · ${escape(delivery.pageTopics[i] || '')}</option>`).join('');
     renderPage(0); renderQuestions(system); renderManual(system); renderExecution(); renderAnalysis(system);
     $('source-chapter').innerHTML = '<option value="0">完整录像 · 从头开始</option>' + system.qa.map((q) => `<option value="${q.sourceStart}">${q.id} · ${escape(q.title)} · ${clock(q.sourceStart)}</option>`).join('');
@@ -132,7 +136,7 @@
   }
   function openQuestion(id) { activateTab('qa'); const node = $(id); if (node) { node.open = true; node.scrollIntoView({behavior:'smooth',block:'start'}); } }
   function openError(id) { activateTab('manual'); const node = $(id); if (node) { node.open = true; node.scrollIntoView({behavior:'smooth',block:'start'}); } }
-  function handleHash() { if (/^#Q\d+$/.test(location.hash)) openQuestion(location.hash.slice(1)); else if (/^#E\d+$/.test(location.hash)) openError(location.hash.slice(1)); else if (location.hash === '#pane-qa') activateTab('qa'); else if (location.hash === '#pane-manual') activateTab('manual'); }
+  function handleHash() { if (/^#Q\d+$/.test(location.hash)) openQuestion(location.hash.slice(1)); else if (/^#M\d{2}-\d{2}$/.test(location.hash)) openError(location.hash.slice(1)); else if (location.hash === '#pane-qa') activateTab('qa'); else if (location.hash === '#pane-manual') activateTab('manual'); }
 
   document.addEventListener('click',(event) => {
     const target = event.target.closest('button,a'); if (!target) return;
@@ -165,10 +169,10 @@
     const loaded = await Promise.allSettled([fetchFile('data-v2.json'),fetchFile('execution-v2.json'),fetchFile('TASK.zh-CN.md',false)]);
     if (loaded[0].status !== 'fulfilled') throw loaded[0].reason;
     data = loaded[0].value;
-    if (data.schemaVersion !== 2 || !data.systems[data.defaultSystem]) throw new Error('评分数据版本或默认结果不正确');
+    if (data.schemaVersion !== 3 || !data.systems[data.defaultSystem]) throw new Error('评分数据版本或默认结果不正确');
     executions = loaded[1].status === 'fulfilled' ? loaded[1].value : null;
     $('task-prompt').innerHTML = loaded[2].status === 'fulfilled' ? markdown(loaded[2].value) : '<p>请通过下方链接阅读题面原文。</p>';
-    $('systems-table').innerHTML = Object.entries(data.systems).map(([id,system]) => `<tr data-system="${escape(id)}"><td><b>${escape(system.meta.model)}</b><small>Codex · ${escape(system.meta.reasoningEffort)}</small></td><td class="num total-cell">${escape(system.result.scoreDisplay)}</td><td class="num">${number(system.result.groups.qa.score)}</td><td class="num">${number(system.result.groups.evidence.score)}</td><td class="num">${number(system.result.groups.manual.score)}</td><td><button data-select-system="${escape(id)}" aria-pressed="false">查看交付与评分 ↓</button></td></tr>`).join('');
+    $('systems-table').innerHTML = Object.entries(data.systems).map(([id,system]) => `<tr data-system="${escape(id)}"><td><b>${escape(system.meta.model)}</b><small>Codex · ${escape(system.meta.reasoningEffort)}</small></td><td class="num total-cell">${escape(system.result.scoreDisplay)}</td>${['answer','time','support','manual'].map((key) => `<td class="num">${system.result.groups[key].score}</td>`).join('')}<td><button data-select-system="${escape(id)}" aria-pressed="false">查看交付与评分 ↓</button></td></tr>`).join('');
     $('result-system').innerHTML = Object.entries(data.systems).map(([id,system]) => `<option value="${escape(id)}">${escape(system.label)}</option>`).join('');
     $('rubric-dimensions').innerHTML = data.systems[data.defaultSystem].manual.dimensions.map((dim) => `<tr><td><b>${escape(dim.title)}</b><span class="dim-id">${dim.id}</span></td><td class="num">${number(dim.weight)}</td><td>${escape(dim.criterion)}</td></tr>`).join('');
     $('task-questions').innerHTML = data.systems[data.defaultSystem].qa.map((q) => `<h3>${escape(q.id)} · ${escape(q.title)}</h3><p>${escape(q.question)}</p>`).join('');
