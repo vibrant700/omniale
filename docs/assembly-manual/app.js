@@ -51,6 +51,26 @@
     if (!response.ok) throw new Error(`${path}：HTTP ${response.status}`);
     return asJSON ? response.json() : response.text();
   }
+  function rubricItem(item, title, method, extra = '') {
+    return `<details class="atom-rule" id="rule-${escape(item.id)}"><summary><span class="rule-id">${escape(item.id)}</span><span class="rule-title">${escape(title)}</span><span class="rule-weight">满分${number(item.weight)}分</span></summary><div class="rule-body"><dl><dt>得1条件</dt><dd>${escape(item.passCondition)}</dd><dt>得0条件</dt><dd>${escape(item.zeroCondition)}</dd><dt>判断方式</dt><dd>${escape(method)}</dd>${item.boundary ? `<dt>本项边界</dt><dd>${escape(item.boundary)}</dd>` : ''}</dl>${extra}</div></details>`;
+  }
+  function renderRubric() {
+    const system = data.systems[data.defaultSystem];
+    const timeRule = data.scoring.timeRule;
+    $('rubric-facts-list').innerHTML = system.qa.map((q) => `<div class="rule-section"><h4>${escape(q.id)} · ${escape(q.title)}</h4>${q.qaChecks.map((item) => rubricItem(item,item.proposition,'GPT-6.1-Sol对照原标注判断语义；本项0或1，乘1分。')).join('')}</div>`).join('');
+    $('rubric-time-list').innerHTML = system.qa.map((q) => {
+      const item = q.evidenceChecks.find((check) => check.id === `${q.id}-T`);
+      const midpoint = (item.reference.start + item.reference.end) / 2;
+      const condition = `从本题原答“${timeRule.sourceColumn}”列提取的任一区间覆盖固定事件中点${number(midpoint)}秒；两端各允许${number(timeRule.toleranceSeconds)}秒误差。`;
+      const rule = {...item,passCondition:condition,zeroCondition:'未提供可解析的源时间区间，或所有区间均未覆盖该固定事件中点（计入端点容差后）。',boundary:'允许多段区间，未设区间长度上限。只检查时间覆盖，不由本项判断结论或片段解释是否正确。'};
+      return rubricItem(rule,`${q.id} · ${item.targetDescription}`,'脚本计算：区间起点−1秒 ≤ 事件中点 ≤ 区间终点＋1秒，命中为1，否则为0；本项乘1分。',`<p class="note">固定参考事件 #${escape(item.reference.eventId)}：${number(item.reference.start)}–${number(item.reference.end)}秒；中点${number(midpoint)}秒。</p>`);
+    }).join('');
+    $('rubric-support-list').innerHTML = system.qa.map((q) => {
+      const item = q.evidenceChecks.find((check) => check.id === `${q.id}-E`);
+      return rubricItem(item,`${q.id} · ${item.proposition}`,'GPT-6.1-Sol将实际提交的具体观察、对应结论与源片段对照；本项0或1，乘1分。');
+    }).join('');
+    $('rubric-manual-list').innerHTML = system.manual.dimensions.map((dim) => `<div class="rule-section"><h4>${escape(dim.id)} · ${escape(dim.title)} <small>五项 · 10分</small></h4><p class="note">${escape(dim.criterion)}</p>${system.manual.items.filter((item) => item.dimension === dim.id).map((item) => rubricItem(item,item.proposition,'GPT-6.1-Sol逐页对照手册正文、截图和图内标注；满足为1，不满足为0，再乘2分。')).join('')}</div>`).join('');
+  }
   function activateTab(id, focus = false) {
     for (const button of document.querySelectorAll('[data-tab]')) {
       const active = button.dataset.tab === id;
@@ -136,7 +156,13 @@
   }
   function openQuestion(id) { activateTab('qa'); const node = $(id); if (node) { node.open = true; node.scrollIntoView({behavior:'smooth',block:'start'}); } }
   function openError(id) { activateTab('manual'); const node = $(id); if (node) { node.open = true; node.scrollIntoView({behavior:'smooth',block:'start'}); } }
-  function handleHash() { if (/^#Q\d+$/.test(location.hash)) openQuestion(location.hash.slice(1)); else if (/^#M\d{2}-\d{2}$/.test(location.hash)) openError(location.hash.slice(1)); else if (location.hash === '#pane-qa') activateTab('qa'); else if (location.hash === '#pane-manual') activateTab('manual'); }
+  function openRubric(id) {
+    const node = $(id); if (!node?.matches('#scoring details')) return;
+    node.open = true;
+    for (let parent = node.parentElement.closest('details'); parent; parent = parent.parentElement.closest('details')) parent.open = true;
+    node.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function handleHash() { if (/^#(?:rubric-|rule-)/.test(location.hash)) openRubric(location.hash.slice(1)); else if (/^#Q\d+$/.test(location.hash)) openQuestion(location.hash.slice(1)); else if (/^#M\d{2}-\d{2}$/.test(location.hash)) openError(location.hash.slice(1)); else if (location.hash === '#pane-qa') activateTab('qa'); else if (location.hash === '#pane-manual') activateTab('manual'); }
 
   document.addEventListener('click',(event) => {
     const target = event.target.closest('button,a'); if (!target) return;
@@ -146,6 +172,7 @@
     if (target.dataset.manualPage) { activateTab('delivery'); renderPage(Number(target.dataset.manualPage)-1); $('manual-page').scrollIntoView({behavior:'smooth',block:'center'}); }
     if (target.dataset.openQuestion) { event.preventDefault(); openQuestion(target.dataset.openQuestion); history.replaceState(null,'',`#${target.dataset.openQuestion}`); }
     if (target.dataset.openError) { event.preventDefault(); openError(target.dataset.openError); history.replaceState(null,'',`#${target.dataset.openError}`); }
+    if (target.dataset.openRubric) { event.preventDefault(); openRubric(target.dataset.openRubric); history.replaceState(null,'',`#${target.dataset.openRubric}`); }
     if (target.dataset.showTab) { event.preventDefault(); activateTab(target.dataset.showTab); $('result-system').scrollIntoView({behavior:'smooth',block:'start'}); }
   });
   document.querySelector('.result-tabs').addEventListener('keydown',(event) => {
@@ -176,6 +203,7 @@
     $('result-system').innerHTML = Object.entries(data.systems).map(([id,system]) => `<option value="${escape(id)}">${escape(system.label)}</option>`).join('');
     $('rubric-dimensions').innerHTML = data.systems[data.defaultSystem].manual.dimensions.map((dim) => `<tr><td><b>${escape(dim.title)}</b><span class="dim-id">${dim.id}</span></td><td class="num">${number(dim.weight)}</td><td>${escape(dim.criterion)}</td></tr>`).join('');
     $('task-questions').innerHTML = data.systems[data.defaultSystem].qa.map((q) => `<h3>${escape(q.id)} · ${escape(q.title)}</h3><p>${escape(q.question)}</p>`).join('');
+    renderRubric();
     selectSystem(new URLSearchParams(location.search).get('model') || data.defaultSystem);
     $('result-system').disabled = false;
     handleHash();
