@@ -1,110 +1,284 @@
 {
-  "version": "game-sync-production-binary-20261201",
+  "version": "game-sync-ten-checkpoints-20261201",
   "synchronization": {
-    "points": 7,
+    "version": "game-sync-ten-checkpoints-20261201",
+    "points": 9,
     "maximum_points": 10,
+    "binary_passed": 9,
+    "binary_total": 10,
+    "clock_checkpoints": 8,
+    "visual_endpoint_checkpoints": 2,
+    "formula": "sum of ten binary checkpoint scores",
+    "selection": "首帧、末帧各1点，中间8点按原始成片帧数等距预选；只在遮挡/不可辨认时按0,-0.5,+0.5,-1,+1秒顺序寻找最近清晰帧，记录原因，不因时钟不同换点。",
     "checks": [
       {
-        "sample": 1,
-        "max_offset_s": 0.233567,
-        "atoms": [
-          {
-            "id": "clock_1_within_1.5",
-            "threshold_s": 1.5,
-            "points": 1,
-            "maximum_points": 1
-          },
-          {
-            "id": "clock_1_within_0.5",
-            "threshold_s": 0.5,
-            "points": 1,
-            "maximum_points": 1
-          }
-        ],
-        "points": 2,
-        "match_clock": "00:14"
-      },
-      {
-        "sample": 2,
-        "max_offset_s": 0.133467,
-        "atoms": [
-          {
-            "id": "clock_2_within_1.5",
-            "threshold_s": 1.5,
-            "points": 1,
-            "maximum_points": 1
-          },
-          {
-            "id": "clock_2_within_0.5",
-            "threshold_s": 0.5,
-            "points": 1,
-            "maximum_points": 1
-          }
-        ],
-        "points": 2,
-        "match_clock": "02:00"
-      },
-      {
-        "sample": 3,
-        "max_offset_s": null,
-        "atoms": [
-          {
-            "id": "clock_3_within_1.5",
-            "threshold_s": 1.5,
-            "points": 0,
-            "maximum_points": 1
-          },
-          {
-            "id": "clock_3_within_0.5",
-            "threshold_s": 0.5,
-            "points": 0,
-            "maximum_points": 1
-          }
-        ],
+        "index": 1,
+        "kind": "opening",
+        "frame": 0,
+        "time_s": 0.0,
+        "scheduled_frame": 0,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": false,
+          "changsheng": true,
+          "yinuo": false,
+          "dashuai": false
+        },
+        "interface": {
+          "xuanran": "shared_match_opening",
+          "zhongyi": null,
+          "changsheng": "shared_match_opening",
+          "yinuo": null,
+          "dashuai": null
+        },
+        "observation": "轩染、长生有开场图；钟意、一诺、大帅窗口为空。",
+        "evidence": "media/first-frame.jpg",
         "points": 0,
-        "match_clock": "10:43"
+        "maximum_points": 1
       },
       {
-        "sample": 4,
-        "max_offset_s": 0.6006,
-        "atoms": [
-          {
-            "id": "clock_4_within_1.5",
-            "threshold_s": 1.5,
-            "points": 1,
-            "maximum_points": 1
-          },
-          {
-            "id": "clock_4_within_0.5",
-            "threshold_s": 0.5,
-            "points": 0,
-            "maximum_points": 1
-          }
-        ],
+        "index": 2,
+        "kind": "clock",
+        "frame": 3424,
+        "time_s": 114.24746666666667,
+        "scheduled_frame": 3409,
+        "visibility_adjustment": "Scheduled frame 3409 has flash/low-contrast clock in Xuanran view; nearest clear candidate chosen at +0.5s after checking 0 and -0.5s. No equality-based adjustment.",
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 111,
+          "zhongyi": 111,
+          "changsheng": 111,
+          "yinuo": 111,
+          "dashuai": 111
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
         "points": 1,
-        "match_clock": "16:29"
+        "maximum_points": 1
       },
       {
-        "sample": 5,
-        "max_offset_s": 0.133467,
-        "atoms": [
-          {
-            "id": "clock_5_within_1.5",
-            "threshold_s": 1.5,
-            "points": 1,
-            "maximum_points": 1
-          },
-          {
-            "id": "clock_5_within_0.5",
-            "threshold_s": 0.5,
-            "points": 1,
-            "maximum_points": 1
-          }
-        ],
-        "points": 2,
-        "match_clock": "16:55"
+        "index": 3,
+        "kind": "clock",
+        "frame": 6817,
+        "time_s": 227.46056666666667,
+        "scheduled_frame": 6817,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 224,
+          "zhongyi": 224,
+          "changsheng": 224,
+          "yinuo": 224,
+          "dashuai": 224
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "index": 4,
+        "kind": "clock",
+        "frame": 10226,
+        "time_s": 341.20753333333334,
+        "scheduled_frame": 10226,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 338,
+          "zhongyi": 338,
+          "changsheng": 338,
+          "yinuo": 338,
+          "dashuai": 338
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "index": 5,
+        "kind": "clock",
+        "frame": 13634,
+        "time_s": 454.92113333333333,
+        "scheduled_frame": 13634,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 452,
+          "zhongyi": 452,
+          "changsheng": 452,
+          "yinuo": 452,
+          "dashuai": 452
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "index": 6,
+        "kind": "clock",
+        "frame": 17043,
+        "time_s": 568.6681,
+        "scheduled_frame": 17043,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 566,
+          "zhongyi": 566,
+          "changsheng": 566,
+          "yinuo": 566,
+          "dashuai": 566
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "index": 7,
+        "kind": "clock",
+        "frame": 20451,
+        "time_s": 682.3817,
+        "scheduled_frame": 20451,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 679,
+          "zhongyi": 679,
+          "changsheng": 679,
+          "yinuo": 679,
+          "dashuai": 679
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "index": 8,
+        "kind": "clock",
+        "frame": 23860,
+        "time_s": 796.1286666666667,
+        "scheduled_frame": 23860,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 793,
+          "zhongyi": 793,
+          "changsheng": 793,
+          "yinuo": 793,
+          "dashuai": 793
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "index": 9,
+        "kind": "clock",
+        "frame": 27268,
+        "time_s": 909.8422666666667,
+        "scheduled_frame": 27268,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "clock_s": {
+          "xuanran": 907,
+          "zhongyi": 907,
+          "changsheng": 907,
+          "yinuo": 907,
+          "dashuai": 907
+        },
+        "observation": "同一成片帧逐路读取可见局内时钟，无跨帧拼接。",
+        "evidence": "media/sync-checkpoints.png",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "index": 10,
+        "kind": "ending",
+        "frame": 30677,
+        "time_s": 1023.5892333333334,
+        "scheduled_frame": 30677,
+        "verified": true,
+        "present": {
+          "xuanran": true,
+          "zhongyi": true,
+          "changsheng": true,
+          "yinuo": true,
+          "dashuai": true
+        },
+        "interface": {
+          "xuanran": "shared_postmatch_broadcast",
+          "zhongyi": "shared_postmatch_broadcast",
+          "changsheng": "shared_postmatch_broadcast",
+          "yinuo": "shared_postmatch_broadcast",
+          "dashuai": "shared_postmatch_broadcast"
+        },
+        "observation": "五路均进入同一赛后官播结束界面。",
+        "evidence": "media/last-frame.jpg",
+        "points": 1,
+        "maximum_points": 1
       }
-    ]
+    ],
+    "scope": "Coarse sampled clock agreement and opening/ending completeness; not subsecond or frame-accurate synchronization.",
+    "evaluation_roles": {
+      "endpoints": "AI evaluation assistant inspects actual opening and ending interfaces",
+      "clock_observations": "AI evaluation assistant reads visible integer game clocks",
+      "calculation": "Script compares reviewed clock integers and sums binary results"
+    }
   },
   "production": {
     "points": 7,

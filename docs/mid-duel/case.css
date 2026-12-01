@@ -153,3 +153,9 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding-top: 
 .atomic-quality td { width:18%; }
 .atomic-sync th,.atomic-sync td { white-space:normal;overflow-wrap:anywhere; }
 @media(max-width:640px){.atomic-quality th,.atomic-quality td,.atomic-sync th,.atomic-sync td{padding:9px 7px}.atomic-sync{font-size:12px}}
+
+@media(max-width:640px){.score-total{font-size:clamp(48px,5vw,64px)}}
+
+.sync-checklist th:first-child{width:17%}.sync-checklist th:nth-child(2){width:20%}.sync-checklist th:nth-child(3){width:50%}.sync-checklist th:last-child{width:13%}
+
+@media(max-width:640px){.sync-checklist th:nth-child(2){width:24%}.sync-checklist th:nth-child(3){width:46%}.sync-checklist td:nth-child(2){white-space:nowrap;font-size:11px;padding-left:3px;padding-right:3px;font-variant-numeric:tabular-nums}}

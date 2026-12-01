@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="OmniALE benchmark 案例：同步五路 KPL 选手视角，估算英雄伤害，结合官播解说制作字幕与选手高亮的双榜复盘大屏。">
   <title>AG 五人第一视角战术大屏 · OmniALE</title>
-  <link rel="stylesheet" href="case.css?v=atomic-20261201">
+  <link rel="stylesheet" href="case.css?v=ten-checkpoints-20261201">
   <script src="case.js?v=kpl-3" defer></script>
 </head>
 <body>
@@ -28,7 +28,7 @@
 
     <section id="task">
       <div class="section-heading"><h2>任务定义</h2><a href="task-package.zip" download>下载题包（ZIP） ↗</a></div>
-      <p class="result-note" data-task-version="v2-av"><strong>声画联动任务。</strong>五路视角结合官播主声道、解说重点字幕与选手窗口高亮。本轮 Astra xhigh + Codex 得 <strong>31.75/100</strong>。</p>
+      <p class="result-note" data-task-version="v2-av"><strong>声画联动任务。</strong>五路视角结合官播主声道、解说重点字幕与选手窗口高亮。本轮 Astra xhigh + Codex 得 <strong>33.75/100</strong>。</p>
       <dl class="task-list">
         <div><dt>输入</dt><dd>五路选手第一视角录像与同局官播中文解说音轨。五路保留至水晶告破，保留各自的播放起点和时间偏移。</dd></div>
         <div><dt>委托</dt><dd>以轩染录像的播放时间为基准同步五路。在同屏大屏叠加累计输出与累计承伤两张榜，随交战更新点数、队内占比与排名；以官播为主声道，生成底部重点字幕，并在解说关键操作时高亮对应选手窗口。</dd></div>
@@ -97,7 +97,7 @@
         <h3>可解释性</h3>
         <ol>
           <li><strong>画面有跳字，单人单项误差在 ±5% 内可得满分。</strong>输出和承伤都有可观察的跳字。视频压缩、团战遮挡和官方 0.1K 的显示精度都会影响估算。片尾榜单与时间轴一致后，估算值与官方显示值的偏差在 ±5% 内，v2 中该项得 6 分。</li>
-          <li><strong>每个分项都有对应的核验对象。</strong>60 分对应官方赛后统计的 10 个终场数值，10 分对应五处五路时钟帧差，20 分对应解说重点、选手与可见操作关联及高亮时间，10 分对应成片质量。</li>
+          <li><strong>每个分项都有对应的核验对象。</strong>60 分对应官方赛后统计的 10 个终场数值，10 分对应首尾画面和八个无遮挡时钟点，20 分对应解说重点、选手与可见操作关联及高亮时间，10 分对应成片质量。</li>
         </ol>
       </div>
     </section>
@@ -129,7 +129,7 @@
       </details>
       <details class="rubric-detail">
         <summary>五路同步 · 10 分；成片质量 · 10 分</summary>
-        <div class="details-body"><p><strong>同步 · 10 个 0/1 项：</strong>固定五处局内时钟跳秒，逐路读取首次显示指定读数的成片时间，以最晚与最早之差为 Δ。每处分别检查：① 所有视角可核对且 Δ ≤1.5 秒，得 1 分；② 所有视角可核对且 Δ ≤0.5 秒，得 1 分。两项各自通过记 1，否则 0；任一路不可核对则该处两项均为 0。五处相加，满分 10。</p><p><strong>成片 · 10 个 0/1 项：</strong>以下每项满足得 1 分，否则 0 分，直接相加，不使用整体档位或半分。</p><ol><li>所有要求的选手窗口完整、稳定呈现。</li><li>各窗口的选手身份标识可辨认。</li><li>叠加元素不遮挡关键游戏 HUD。</li><li>双榜数值与底部字幕清晰可读。</li><li>条形长度变化有平滑过渡。</li><li>名次换位有可跟踪的连续过渡。</li><li>榜单数值按提交时间轴及时刷新。</li><li>官播主声道连续清楚。</li><li>已关闭个人视角原声，无混音回声。</li><li>重点字幕随对应解说更新，无明显数秒滞后。</li></ol><p class="caption">字幕更新检查明显整句滞后；亮框相对解说的精确起止仍在声画联动项计分。<a href="SCORING-ATOMIC.md">完整二元评分规则 ↗</a></p></div>
+        <div class="details-body"><p><strong>同步共 10 个 0/1 项：</strong>首帧和末帧各 1 项，由视觉模型查看原始成片，确认所有要求视角均出现，且分别呈现同一开场、结束界面。选手名、队标和视角差异允许存在，不要求逐像素相同；缺窗或仍处在不同阶段则记 0。</p><p>中间 8 点按成片帧数等距预选。每点在同一成片帧读取各路无遮挡的局内时钟；读数完全相同得 1，不同或缺少必要窗口得 0。只因遮挡或不可辨认向邻近帧调整，并记录原因，不因读数不同换点。总分直接相加，满分 10；不使用帧差或毫秒阈值。</p><p>本题通过 9/10 项。首尾界面与时钟读数由评测助手视觉核验；给定观察记录后，时钟相等判定与总分由脚本确定性计算。整秒抽查不等于逐帧同步验证。</p><p><strong>成片共 10 个 0/1 项：</strong></p><ol><li>所有要求的选手窗口完整、稳定呈现：满足得 1，否则得 0。</li><li>各窗口的选手身份标识可辨认：满足得 1，否则得 0。</li><li>叠加元素不遮挡关键游戏 HUD：满足得 1，否则得 0。</li><li>双榜数值与底部字幕清晰可读：满足得 1，否则得 0。</li><li>条形长度变化有平滑过渡：满足得 1，否则得 0。</li><li>名次换位有可跟踪的连续过渡：满足得 1，否则得 0。</li><li>榜单数值按提交时间轴及时刷新：满足得 1，否则得 0。</li><li>官播主声道连续清楚：满足得 1，否则得 0。</li><li>已关闭个人视角原声，无混音回声：满足得 1，否则得 0。</li><li>重点字幕随对应解说更新，无明显数秒滞后：满足得 1，否则得 0。</li></ol><p class="caption"><a href="SCORING-CHECKLIST.md">完整规则与核验依据 ↗</a></p></div>
       </details>
 
     </section>
@@ -140,9 +140,9 @@
       <p class="result-note">同局五路视角加官播解说，新增重点字幕与选手窗口高亮。评分使用 1080p 原始交付，网页提供完整 720p 有声预览。</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="v2 声画联动测试结果">
         <table class="results results-v2"><thead><tr><th scope="col">受测系统</th><th scope="col">输出 / 30</th><th scope="col">承伤 / 30</th><th scope="col">同步 / 10</th><th scope="col">声画 / 20</th><th scope="col">成片 / 10</th><th scope="col">总分 / 100</th><th scope="col">实耗时</th></tr></thead>
-        <tbody><tr><th scope="row"><a href="#astrav2-results">GPT‑6.2 Astra xhigh + Codex</a></th><td>4.5</td><td>2.25</td><td>7</td><td>11</td><td>7</td><td class="total">31.75</td><td>1 小时 47 分 29 秒</td></tr></tbody></table>
+        <tbody><tr><th scope="row"><a href="#astrav2-results">GPT‑6.2 Astra xhigh + Codex</a></th><td>4.5</td><td>2.25</td><td>9</td><td>11</td><td>7</td><td class="total">33.75</td><td>1 小时 47 分 29 秒</td></tr></tbody></table>
       </div>
-      <p class="result-note">本轮使用固定 Qwen（qwen3.8-omni-flash）听音工具 35 次，没有 Gemini，也未调用模型裁判。伤害按官方终值、同步按时钟帧差计算；声画与成片按实际呈现逐项核对。</p>
+      <p class="result-note">本轮使用固定 Qwen（qwen3.8-omni-flash）听音工具 35 次，没有 Gemini。同步首尾界面由当前评测助手视觉核对，赛中时钟读数由脚本比较；声画与成片沿用实际呈现的核验记录，未另调用外部模型裁判。</p>
       <div data-model-panel="astrav2">
       <div class="section-heading model-heading"><h3 id="astrav2-results">GPT‑6.2 Astra xhigh · v2</h3><a href="models/astra62-xhigh-v2/results/score.json" download>下载最终评分（JSON） ↗</a></div>
       <dl class="facts"><div><dt>运行用时</dt><dd>1 小时 47 分 29 秒</dd></div><div><dt>执行框架</dt><dd>Codex CLI 0.142.4</dd></div><div><dt>累计时间轴</dt><dd>403 个时间点</dd></div><div><dt>解说交付</dt><dd>132 条字幕 · 40 条高亮</dd></div></dl>
@@ -150,7 +150,7 @@
       <p class="result-note"><a href="models/astra62-xhigh-v2/timeline.json" download>下载伤害时间轴 ↗</a> · <a href="models/astra62-xhigh-v2/commentary.json" download>下载字幕与高亮时间轴 ↗</a>。评分原片为 1080p；其官播 AAC 载荷与题目音轨完全一致。</p>
       <details><summary>逐选手终场伤害 · 输出 4.5 / 30，承伤 2.25 / 30</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="v2 逐选手伤害结果"><table class="player-results"><thead><tr><th scope="col">选手</th><th scope="col">输出估算 / 官方</th><th scope="col">输出分 / 6</th><th scope="col">承伤估算 / 官方</th><th scope="col">承伤分 / 6</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>27,841 / 58,000</td><td>0</td><td>31,299 / 55,700</td><td>0</td></tr><tr><th scope="row">钟意</th><td>28,628 / 53,100</td><td>0</td><td>46,727 / 95,700</td><td>0</td></tr><tr><th scope="row">长生</th><td>59,896 / 66,000</td><td>4.5</td><td>41,577 / 50,900</td><td>2.25</td></tr><tr><th scope="row">一诺</th><td>57,737 / 129,600</td><td>0</td><td>33,902 / 68,100</td><td>0</td></tr><tr><th scope="row">大帅</th><td>16,061 / 27,600</td><td>0</td><td>28,643 / 61,100</td><td>0</td></tr></tbody></table></div></div></details>
       <details id="astrav2-av-results"><summary>声画联动 · 11 / 20</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="v2 五名选手声画结果"><table class="player-results"><thead><tr><th scope="col">选手</th><th scope="col">字幕 / 1</th><th scope="col">亮框 / 1</th><th scope="col">事件 / 1</th><th scope="col">对时 / 1</th><th scope="col">小计</th><th scope="col">证据</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3 / 4</td><td><a href="models/astra62-xhigh-v2/results/highlight-xuanran.png">成片帧 ↗</a></td></tr><tr><th scope="row">钟意</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1 / 4</td><td><a href="models/astra62-xhigh-v2/results/missed-zhongyi.png">成片帧 ↗</a></td></tr><tr><th scope="row">长生</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3 / 4</td><td><a href="models/astra62-xhigh-v2/results/highlight-changsheng.png">成片帧 ↗</a></td></tr><tr><th scope="row">一诺</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3 / 4</td><td><a href="models/astra62-xhigh-v2/results/highlight-yinuo.png">成片帧 ↗</a></td></tr><tr><th scope="row">大帅</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1 / 4</td><td><a href="models/astra62-xhigh-v2/results/missed-dashuai.png">成片帧 ↗</a></td></tr></tbody></table></div><p class="result-note">每人一个独立节点。钟意与大帅对应话语有字幕，但未亮起目标窗口；其余三处选手与操作关联成立，亮框起止未同时满足 ±1 秒。五个节点合计 11 分，负例扣分为 0；相邻重点话语的合理收尾不计为误亮。</p></div></details>
-      <details id="astrav2-sync-results"><summary>五路时钟抽查 · 7 / 10</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="同步原子项成绩"><table class="atomic-sync"><thead><tr><th scope="col">局内时钟</th><th scope="col">最大时差</th><th scope="col">≤1.5 秒 / 1</th><th scope="col">≤0.5 秒 / 1</th><th scope="col">证据</th></tr></thead><tbody><tr><th scope="row">00:14</th><td>0.2336 秒</td><td>1</td><td>1</td><td><a href="models/astra62-xhigh-v2/results/clock-17.png">时钟帧 ↗</a></td></tr><tr><th scope="row">02:00</th><td>0.1335 秒</td><td>1</td><td>1</td><td><a href="models/astra62-xhigh-v2/results/clock-123.png">时钟帧 ↗</a></td></tr><tr><th scope="row">10:43</th><td>不可核对</td><td>0</td><td>0</td><td><a href="models/astra62-xhigh-v2/results/clock-646.png">时钟帧 ↗</a></td></tr><tr><th scope="row">16:29</th><td>0.6006 秒</td><td>1</td><td>0</td><td><a href="models/astra62-xhigh-v2/results/clock-992.png">时钟帧 ↗</a></td></tr><tr><th scope="row">16:55</th><td>0.1335 秒</td><td>1</td><td>1</td><td><a href="models/astra62-xhigh-v2/results/clock-1018.png">时钟帧 ↗</a></td></tr></tbody></table></div><p class="caption">每列仅取 0 或 1；五处共 10 个原子项，合计 7 / 10。</p></div></details>
+      <details id="astrav2-sync-results"><summary>同步检查 · 9 / 10</summary><div class="details-body"><p>开头、结尾各 1 项，中间 8 个无遮挡时钟点各 1 项。首尾由视觉模型核对统一开场／结束界面及窗口完整性；赛中只比较同一成片帧内各路局内时钟的整数秒是否相同。</p><div class="table-wrap" tabindex="0" role="region" aria-label="十个同步检查点"><table class="atomic-sync sync-checklist"><thead><tr><th scope="col">检查点</th><th scope="col">成片时间</th><th scope="col">画面核对</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">开头 · 首帧</th><td>00:00.000</td><td>轩染、长生有开场图；钟意、一诺、大帅窗口为空。</td><td>0</td></tr><tr><th scope="row">赛中 1</th><td>01:54.247</td><td>各路均为 01:51</td><td>1</td></tr><tr><th scope="row">赛中 2</th><td>03:47.461</td><td>各路均为 03:44</td><td>1</td></tr><tr><th scope="row">赛中 3</th><td>05:41.208</td><td>各路均为 05:38</td><td>1</td></tr><tr><th scope="row">赛中 4</th><td>07:34.921</td><td>各路均为 07:32</td><td>1</td></tr><tr><th scope="row">赛中 5</th><td>09:28.668</td><td>各路均为 09:26</td><td>1</td></tr><tr><th scope="row">赛中 6</th><td>11:22.382</td><td>各路均为 11:19</td><td>1</td></tr><tr><th scope="row">赛中 7</th><td>13:16.129</td><td>各路均为 13:13</td><td>1</td></tr><tr><th scope="row">赛中 8</th><td>15:09.842</td><td>各路均为 15:07</td><td>1</td></tr><tr><th scope="row">结尾 · 末帧</th><td>17:03.589</td><td>五路均进入同一赛后官播结束界面。</td><td>1</td></tr></tbody></table></div><p class="caption">10 项通过 9 项，直接相加得 9/10。<a href="results/sync-checklist.json" download>逐点观察记录 ↗</a></p><p class="caption"><a href="media/first-frame.jpg">首帧 ↗</a> · <a href="media/last-frame.jpg">末帧 ↗</a> · <a href="media/sync-checkpoints.png">十点时钟裁切 ↗</a></p><p class="caption">这是整秒读数与首尾完整性的抽查，不能证明亚秒或逐帧精确同步。所有时钟不同的清晰检查点均保留，不为提高成绩换点。</p></div></details>
       <details id="astrav2-quality-results"><summary>成片质量 · 7 / 10</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="成片十项二元成绩"><table class="atomic-quality"><thead><tr><th scope="col">检查项</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">所有要求的选手窗口完整、稳定呈现</th><td>1</td></tr><tr><th scope="row">各窗口的选手身份标识可辨认</th><td>1</td></tr><tr><th scope="row">叠加元素不遮挡关键游戏 HUD</th><td>1</td></tr><tr><th scope="row">双榜数值与底部字幕清晰可读</th><td>1</td></tr><tr><th scope="row">条形长度变化有平滑过渡</th><td>0</td></tr><tr><th scope="row">名次换位有可跟踪的连续过渡</th><td>0</td></tr><tr><th scope="row">榜单数值按提交时间轴及时刷新</th><td>1</td></tr><tr><th scope="row">官播主声道连续清楚</th><td>1</td></tr><tr><th scope="row">已关闭个人视角原声，无混音回声</th><td>1</td></tr><tr><th scope="row">重点字幕随对应解说更新，无明显数秒滞后</th><td>0</td></tr></tbody></table></div><p class="caption">条形伸缩、名次换位与字幕更新三项为 0；其余七项为 1。评分使用原始 1080p 交付。<a href="results/atomic-score.json">下载原子项明细 ↗</a></p></div></details>
       </div>
 
@@ -175,7 +175,7 @@
       <p>实际脚本通过 5 fps 血条检测、血量上限估计和多人归属启发式分摊重建伤害，并过滤小幅下降和短轨迹。小额连续命中、遮挡、护盾及同期回血都容易漏计；生命净下降也不能完整等同于所受伤害。官方只提供终场总量，不能据此量化赛中每一类错误漏了多少点。</p>
       <h3>声画关联：有字幕，未必有对应亮框</h3><p>钟意被集火和大帅盾山合体的重点字幕已呈现，但对应话语期间没有亮起目标选手窗口，两处各仅得字幕 <strong>1/4</strong>。轩染、长生、一诺的选手与操作关联成立，各得 <strong>3/4</strong>；高亮起止没有同时落在话语边界 ±1 秒内。</p>
       <p>轩染的相邻高亮记录在视频中连成约 26.8 秒的连续亮框。JSON 虽然分段，画面上并没有针对新重点重新触发。解说事后复盘的操作定位与话语定位可以分别正确，但仍须控制实际亮框的起止。</p>
-      <h3>同步和动态榜：局部帧差与直接跳变</h3><p>16:29 的五路跳秒差约 <strong>0.601 秒</strong>；10:43 的钟意时钟受提示遮挡，无法核对。动态榜的点数更新可用，但条长伸缩、行位置换位直接跳变。部分重点字幕延后数秒，视听呈现的三个二元项得 <strong>2/3</strong>（官播连续、无混音回声各 1 分，字幕及时更新 0 分）。</p>
+      <h3>同步 checklist 与动态榜</h3><p>十项同步检查得 9/10：八个赛中时钟点和结束界面通过；开场的钟意、一诺、大帅窗口为空，首帧项为 0。这个结果只说明所抽样整秒与首尾界面符合要求，不代表达到逐帧同步。动态榜条长和换位直接跳变，字幕存在数秒滞后，成片仍为 7/10。</p>
       </div>
 
     </section>
