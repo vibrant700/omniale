@@ -15,15 +15,14 @@
     "poster": "assets/poster.jpg"
   },
   "scoring": {
-    "version": "2.7-all-atomic-60-40-legacy-evidence",
+    "version": "2.8-atomic-answer50-time10-manual40",
     "weights": {
-      "answer": 40,
+      "answer": 50,
       "time": 10,
-      "support": 10,
       "manual": 40
     },
     "maximum": 100,
-    "atomsCount": 80,
+    "atomsCount": 70,
     "deterministicPoints": 10,
     "modelJudgedPoints": 90,
     "mainJudge": "GPT-6.1-Sol",
@@ -38,9 +37,8 @@
     "qa": {
       "questionsCount": 10,
       "answerAtomsPerQuestion": 4,
-      "perAnswerAtom": 1,
+      "perAnswerAtom": 1.25,
       "timeAtomsPerQuestion": 1,
-      "supportAtomsPerQuestion": 1,
       "perQuestion": 6
     },
     "manual": {
@@ -63,8 +61,7 @@
       "clipOrRewriteIntervals": false,
       "strict20ComparisonDefinition": "对同一批原始已交区间仅增加长度不超过 20 秒的筛选，再按相同中点及容差计算；不选择唯一主区间，不改动正式得分。"
     },
-    "supportRule": "证据支持由主评独立判断原证据行中的具体观察或指导与一条局部结论的对应关系；不由时间命中或整题事实得分自动推导。",
-    "rationale": "满分 100 分由 80 个预先固定的 0/1 原子汇总：40 个回答事实项各 1 分、10 个时间项各 1 分、10 个证据支持项各 1 分、20 个手册项各 2 分。时间 10 分由脚本计算，其他 90 分由主评逐项裁定；不存在 partial、严重性分档或整维归零。交付与可编辑性检查单独展示，不混入内容分。"
+    "rationale": "满分 100 分由 70 个预先固定的 0/1 原子项汇总：40 个回答事实项各 1.25 分、10 个时间项各 1 分、20 个手册项各 2 分。时间 10 分由脚本计算，其他 90 分由主评逐项裁定；不存在 partial、严重性分档或整维归零。证据描述作为回答与裁判依据，不独立计分。交付与可编辑性检查单独展示，不混入内容分。"
   },
   "systems": {
     "sol62-xhigh": {
@@ -86,28 +83,22 @@
         "nativeAudio": false
       },
       "result": {
-        "score": 60,
-        "scoreDisplay": "60",
+        "score": 59.25,
+        "scoreDisplay": "59.25",
         "maximum": 100,
-        "scoringVersion": "2.7-all-atomic-60-40-legacy-evidence",
+        "scoringVersion": "2.8-atomic-answer50-time10-manual40",
         "groups": {
           "answer": {
             "title": "回答",
-            "score": 25,
-            "maximum": 40,
-            "scoreDisplay": "25"
+            "score": 31.25,
+            "maximum": 50,
+            "scoreDisplay": "31.25"
           },
           "time": {
             "title": "时间定位",
             "score": 8,
             "maximum": 10,
             "scoreDisplay": "8"
-          },
-          "support": {
-            "title": "证据支持",
-            "score": 7,
-            "maximum": 10,
-            "scoreDisplay": "7"
           },
           "manual": {
             "title": "手册",
@@ -129,7 +120,7 @@
             {
               "id": "Q01-F1",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -145,14 +136,14 @@
               "value": 1,
               "answerQuote": "能解释返工的是约 07:30 选出并试装到下层的那只托盘，以及随后对它的固定",
               "reason": "明确将已装托盘的返工追溯到约450秒的早先选件过程，与事件221由事件281纠正的关系一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q01-F2",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -168,14 +159,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选区分了约571秒的另一次拿盘与早先选件，但没有明确表达此次拿盘另有一条独立的“确认底层托盘”提醒。仅说明另一次拿盘不是返工起因，不能满足本项。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q01-F3",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -190,14 +181,14 @@
               "value": 1,
               "answerQuote": "指导者质疑先前装在底层的托盘选对没有，并要求松拆支架、撤下重选。",
               "reason": "明确指出被要求撤下重选的是先前已装在底层的托盘，符合事件281要求拧下当前已装托盘的指导。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q01-F4",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -214,8 +205,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选写了“松拆支架”和先“处理原盘夹座/紧固件”再抬离网盘，但未明确表达先松开连接螺母这一具体操作。“处理”不能直接等同于松开螺母，松拆支架也未明确交代该连接件，因此本项关键操作对象与动作未充分表达。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -395,93 +386,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "要求撤下当前已装托盘的返工指导"
-            },
-            {
-              "id": "Q01-E",
-              "question": "Q01",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "要求撤下当前已装托盘的返工指导",
-              "sourceEventIds": [
-                281
-              ],
-              "proposition": "返工要求针对当前已装托盘，而非仅确认邻近新拿的托盘。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q01.T01.R006"
-              ],
-              "answerQuote": "| C | 返工针对原先下层选盘 | 09:32–09:42 | 语音片段可辨出底层托盘和拧下支架的意思；随后双手回到已装盘的接头处理，不是直接固定刚拿起的那一个。 |",
-              "reason": "该行提供了具体语音内容和回到已装盘接头处理的观察，并对应“返工针对原先下层选盘”的局部结论。所引区间包含事件281，其指导明确要求拧下当前已装托盘，并指出此前用错；源帧也显示操作者回到已装盘接头操作，支持该局部结论。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q01.T01.R006",
-                  "lineNumber": 14,
-                  "rawText": "| C | 返工针对原先下层选盘 | 09:32–09:42 | 语音片段可辨出底层托盘和拧下支架的意思；随后双手回到已装盘的接头处理，不是直接固定刚拿起的那一个。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "C",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " C ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 返工针对原先下层选盘 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 17
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 09:32–09:42 ",
-                      "rowCharStart": 18,
-                      "rowCharEnd": 31
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音片段可辨出底层托盘和拧下支架的意思；随后双手回到已装盘的接头处理，不是直接固定刚拿起的那一个。 ",
-                      "rowCharStart": 32,
-                      "rowCharEnd": 83
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 572,
-                      "end": 582,
-                      "point": false,
-                      "token": "09:32–09:42",
-                      "startToken": "09:32",
-                      "endToken": "09:42",
-                      "rowCharStart": 19,
-                      "rowCharEnd": 30,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 1,
-            "support": 1,
-            "total": 4,
+            "total": 3.5,
             "max": 6,
             "maximum": 6
           }
@@ -497,7 +407,7 @@
             {
               "id": "Q02-F1",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -514,14 +424,14 @@
               "value": 1,
               "answerQuote": "在手的两段仍套接，横片没有随整体转动而移到该去的外端。接下来转写可辨出要求拆开在手的件、翻到底端；画面中两段管口实际拉离。",
               "reason": "回答明确表达整体翻转之后仍需拆开并再次翻转调整，与事件22的首次转动、事件27的拆开及事件28的再转动相符。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q02-F2",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -537,14 +447,14 @@
               "value": 0,
               "answerQuote": "接下来转写可辨出要求拆开在手的件、翻到底端；画面中两段管口实际拉离。",
               "reason": "回答只指称“在手的件”或“相应一段”，未明确后一次拆开翻转针对手中上方的半框部件。事件26明确限定为“The upper one, in your hand”；候选缺少这一关键对象定位。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q02-F3",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -561,14 +471,14 @@
               "value": 1,
               "answerQuote": "使两个横片分别处于拼好侧框的两个外端（装车时一上一下）。",
               "reason": "回答明确将横片分别位于拼好侧框的两个外端作为调整目标，表达了横杆须位于相应端部的结构要求，与事件21、24、26相符。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q02-F4",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -584,8 +494,8 @@
               "value": 1,
               "answerQuote": "约 01:13–01:17 的语音明确一条在上、一条在下。",
               "reason": "回答明确表达两根横杆一根在上、另一根在下，与事件33针对事件34所作的纠正指导相符。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -723,105 +633,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "明确一根横杆在上、一根在下的指导"
-            },
-            {
-              "id": "Q02-E",
-              "question": "Q02",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "明确一根横杆在上、一根在下的指导",
-              "sourceEventIds": [
-                33
-              ],
-              "proposition": "该指导规定两根横杆的相对上下位置。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q02.T01.R005"
-              ],
-              "answerQuote": "| C | 验证两端，再对接 | 01:05–01:19 | 操作者分持两段、掉头/重新比较管口后再套合；约 01:13–01:17 的语音明确一条在上、一条在下。这里的上下按装好的侧框判断，不按镜头上下。 |",
-              "reason": "C行写出了具体语音指导“一条在上、一条在下”，并将其对应到验证两端位置后再对接的结论。事件33确实要求一根金属横杆在顶部、另一根在底部，直接支持该行关于两根横杆相对上下位置的局部结论。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q02.T01.R005",
-                  "lineNumber": 25,
-                  "rawText": "| C | 验证两端，再对接 | 01:05–01:19 | 操作者分持两段、掉头/重新比较管口后再套合；约 01:13–01:17 的语音明确一条在上、一条在下。这里的上下按装好的侧框判断，不按镜头上下。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 5,
-                  "conclusionId": "C",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " C ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 验证两端，再对接 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 15
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 01:05–01:19 ",
-                      "rowCharStart": 16,
-                      "rowCharEnd": 29
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 操作者分持两段、掉头/重新比较管口后再套合；约 01:13–01:17 的语音明确一条在上、一条在下。这里的上下按装好的侧框判断，不按镜头上下。 ",
-                      "rowCharStart": 30,
-                      "rowCharEnd": 104
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 65,
-                      "end": 79,
-                      "point": false,
-                      "token": "01:05–01:19",
-                      "startToken": "01:05",
-                      "endToken": "01:19",
-                      "rowCharStart": 17,
-                      "rowCharEnd": 28,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 73,
-                      "end": 77,
-                      "point": false,
-                      "token": "01:13–01:17",
-                      "startToken": "01:13",
-                      "endToken": "01:17",
-                      "rowCharStart": 55,
-                      "rowCharEnd": 66,
-                      "columnIndex": 4,
-                      "columnHeader": "对应的画面观察或语音内容"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 3,
+            "answer": 3.75,
             "time": 1,
-            "support": 1,
-            "total": 5,
+            "total": 4.75,
             "max": 6,
             "maximum": 6
           }
@@ -837,7 +654,7 @@
             {
               "id": "Q03-F1",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -854,14 +671,14 @@
               "value": 1,
               "answerQuote": "底件预组，先不要接侧框",
               "reason": "候选明确将暂缓连接侧框的要求置于底件预组阶段，与事件104的暂不连接指导及事件106的阶段标注一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q03-F2",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -877,14 +694,14 @@
               "value": 1,
               "answerQuote": "底件已整理、按要求相对摆放后，再把侧框接到底部。",
               "reason": "候选明确表达后续进入侧框连接底框的步骤，并在C行写出拿侧件接底部的指导，与事件146、147一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q03-F3",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -900,14 +717,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选未表达后来连接要求发出时操作者实际拿着托盘。C行只描述拿侧框及随后定位，遗漏了事件556所标注的取托盘情形。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q03-F4",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -923,8 +740,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选虽提到拿双管侧框，但没有表达先放下托盘、再改拿半框部件的换件过程，缺少该命题的关键对象和先后关系。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -1062,105 +879,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "后来要求将侧部连接到底部的指导"
-            },
-            {
-              "id": "Q03-E",
-              "question": "Q03",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "后来要求将侧部连接到底部的指导",
-              "sourceEventIds": [
-                146
-              ],
-              "proposition": "该指导要求开始将侧框部件连接到底件。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q03.T01.R005"
-              ],
-              "answerQuote": "| C | 下一步才接侧件 | 05:11–05:18；05:18–05:50 | 语音转为拿侧件接底部；操作者拿双管侧框，把端口送到底件接头，逐侧定位。 |",
-              "reason": "C行用具体指导内容“语音转为拿侧件接底部”支持“下一步才接侧件”的明确局部结论。事件146确实要求接下来拿侧件并连接到底部，因此该支持关系成立；候选遗漏托盘及换件事实不否定这一局部支持关系。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q03.T01.R005",
-                  "lineNumber": 36,
-                  "rawText": "| C | 下一步才接侧件 | 05:11–05:18；05:18–05:50 | 语音转为拿侧件接底部；操作者拿双管侧框，把端口送到底件接头，逐侧定位。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 5,
-                  "conclusionId": "C",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " C ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 下一步才接侧件 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 14
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 05:11–05:18；05:18–05:50 ",
-                      "rowCharStart": 15,
-                      "rowCharEnd": 40
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音转为拿侧件接底部；操作者拿双管侧框，把端口送到底件接头，逐侧定位。 ",
-                      "rowCharStart": 41,
-                      "rowCharEnd": 78
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 311,
-                      "end": 318,
-                      "point": false,
-                      "token": "05:11–05:18",
-                      "startToken": "05:11",
-                      "endToken": "05:18",
-                      "rowCharStart": 16,
-                      "rowCharEnd": 27,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 318,
-                      "end": 350,
-                      "point": false,
-                      "token": "05:18–05:50",
-                      "startToken": "05:18",
-                      "endToken": "05:50",
-                      "rowCharStart": 28,
-                      "rowCharEnd": 39,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 1,
-            "support": 1,
-            "total": 4,
+            "total": 3.5,
             "max": 6,
             "maximum": 6
           }
@@ -1176,7 +900,7 @@
             {
               "id": "Q04-F1",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1192,14 +916,14 @@
               "value": 0,
               "answerQuote": "画面不足以判定是哪种规格错，或有无滑牙。",
               "reason": "候选将框架连接问题描述为接缝对位及入扣，未明确表达紧固件不适配以及指导要求改用小螺丝。原标注事件173明确指出所用螺丝不适合侧框，事件172要求使用小螺丝。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q04-F2",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1214,14 +938,14 @@
               "value": 0,
               "answerQuote": "首盘那边既有夹座/紧固件不能持续保持在位，需要拆离、扶正复位",
               "reason": "候选表达的是夹座不能保持在位、需要复位，未表达尚未先装支架就处理螺丝的装配依赖问题。事件271明确指出此时应先安装支架；定位中断或扶正复位不能等同于该先后依赖。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q04-F3",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1237,14 +961,14 @@
               "value": 1,
               "answerQuote": "夹座上的螺母应改用扳手紧固。",
               "reason": "候选明确表达指导要求使用扳手紧固，与事件247所述工具使用问题及事件246的口头指导一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q04-F4",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1260,8 +984,8 @@
               "value": 1,
               "answerQuote": "后来夹座离开原位，取回来、再次压向双管和盘边。",
               "reason": "候选明确描述随后取回夹座并重新装向双管和盘边，表达了拿取并补装支架的处理，对应事件274的拿取支架和事件278的安装支架。其对先前问题原因的误述不连带否定这一后续处理事实。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -1455,105 +1179,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "框架连接处要求改用小螺丝的指导"
-            },
-            {
-              "id": "Q04-E",
-              "question": "Q04",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "框架连接处要求改用小螺丝的指导",
-              "sourceEventIds": [
-                172
-              ],
-              "proposition": "该指导针对紧固件选件，要求使用小螺丝。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q04.T01.R004"
-              ],
-              "answerQuote": "| A | 侧框接到底部也先对管孔 | 05:52–06:18；06:18–06:42 | 扶住侧框与弯管接合处，手试小紧固件、重新取件，然后将螺丝刀送到接缝。画面不足以判定是哪种规格错，或有无滑牙。 |",
-              "reason": "该行涉及固定目标所在片段，但只描述试件、重新取件和使用螺丝刀，并将其对应到对管孔的结论。它没有写出要求使用小螺丝的具体指导，也没有建立该指导与紧固件选件结论的对应关系。事件172实际支持的是改用小螺丝，不能仅凭引用区间覆盖该事件就认定支持关系成立。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q04.T01.R004",
-                  "lineNumber": 46,
-                  "rawText": "| A | 侧框接到底部也先对管孔 | 05:52–06:18；06:18–06:42 | 扶住侧框与弯管接合处，手试小紧固件、重新取件，然后将螺丝刀送到接缝。画面不足以判定是哪种规格错，或有无滑牙。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 4,
-                  "conclusionId": "A",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " A ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 侧框接到底部也先对管孔 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 18
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 05:52–06:18；06:18–06:42 ",
-                      "rowCharStart": 19,
-                      "rowCharEnd": 44
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 扶住侧框与弯管接合处，手试小紧固件、重新取件，然后将螺丝刀送到接缝。画面不足以判定是哪种规格错，或有无滑牙。 ",
-                      "rowCharStart": 45,
-                      "rowCharEnd": 101
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 352,
-                      "end": 378,
-                      "point": false,
-                      "token": "05:52–06:18",
-                      "startToken": "05:52",
-                      "endToken": "06:18",
-                      "rowCharStart": 20,
-                      "rowCharEnd": 31,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 378,
-                      "end": 402,
-                      "point": false,
-                      "token": "06:18–06:42",
-                      "startToken": "06:18",
-                      "endToken": "06:42",
-                      "rowCharStart": 32,
-                      "rowCharEnd": 43,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 1,
-            "support": 0,
-            "total": 3,
+            "total": 3.5,
             "max": 6,
             "maximum": 6
           }
@@ -1569,7 +1200,7 @@
             {
               "id": "Q05-F1",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1585,14 +1216,14 @@
               "value": 1,
               "answerQuote": "选件提醒指向中号/中层托盘，要和另一只余盘辨开",
               "reason": "候选明确提到中号托盘，并要求与另一只余盘区分；表中也写有“选择层：区分中号盘”，正确表达了须确认中等大小托盘的要求。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q05-F2",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1608,14 +1239,14 @@
               "value": 1,
               "answerQuote": "摆放要求是把余下的两只都放进框架",
               "reason": "候选明确说明放入的是余下两只托盘，与标注中两次要求把两只托盘都放入架内一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q05-F3",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1630,14 +1261,14 @@
               "value": 0,
               "answerQuote": "先让它们落入、往里放到位",
               "reason": "候选只表达往里放到位，没有明确表达要推到尽可能深处。“到位”未说明深度须达到可推入的最大程度，不能据此补出事件380的要求。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q05-F4",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1653,8 +1284,8 @@
               "value": 1,
               "answerQuote": "固定时先拧上层托盘。",
               "reason": "候选明确表达紧固时先固定上层托盘，符合标注中先将顶层托盘拧紧固定的指导。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -1792,105 +1423,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "要求先固定顶层托盘的指导"
-            },
-            {
-              "id": "Q05-E",
-              "question": "Q05",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "要求先固定顶层托盘的指导",
-              "sourceEventIds": [
-                403
-              ],
-              "proposition": "该指导规定先固定哪一层，不是规定螺丝从顶面进入。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q05.T01.R005"
-              ],
-              "answerQuote": "| C | 固定层：先固定上层 | 13:18–13:23；13:24–13:43 | 指导可辨“拧上层托盘”；操作者当时在台边的盘架接头拿紧固件/小扳手，之后换到靠双管自由端的托盘位，贴黑夹座并作紧固动作。仍不能据此认定两侧都已终紧。 |",
-              "reason": "该行引用具体口头指导“拧上层托盘”，并对应“先固定上层”的明确结论。事件403实际指导为“Please first screw the top shelf in place.”，支持先固定顶层托盘这一局部结论；候选没有将其解释为螺丝从顶面进入。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q05.T01.R005",
-                  "lineNumber": 59,
-                  "rawText": "| C | 固定层：先固定上层 | 13:18–13:23；13:24–13:43 | 指导可辨“拧上层托盘”；操作者当时在台边的盘架接头拿紧固件/小扳手，之后换到靠双管自由端的托盘位，贴黑夹座并作紧固动作。仍不能据此认定两侧都已终紧。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 5,
-                  "conclusionId": "C",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " C ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 固定层：先固定上层 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 16
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 13:18–13:23；13:24–13:43 ",
-                      "rowCharStart": 17,
-                      "rowCharEnd": 42
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 指导可辨“拧上层托盘”；操作者当时在台边的盘架接头拿紧固件/小扳手，之后换到靠双管自由端的托盘位，贴黑夹座并作紧固动作。仍不能据此认定两侧都已终紧。 ",
-                      "rowCharStart": 43,
-                      "rowCharEnd": 119
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 798,
-                      "end": 803,
-                      "point": false,
-                      "token": "13:18–13:23",
-                      "startToken": "13:18",
-                      "endToken": "13:23",
-                      "rowCharStart": 18,
-                      "rowCharEnd": 29,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 804,
-                      "end": 823,
-                      "point": false,
-                      "token": "13:24–13:43",
-                      "startToken": "13:24",
-                      "endToken": "13:43",
-                      "rowCharStart": 30,
-                      "rowCharEnd": 41,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 3,
+            "answer": 3.75,
             "time": 1,
-            "support": 1,
-            "total": 5,
+            "total": 4.75,
             "max": 6,
             "maximum": 6
           }
@@ -1906,7 +1444,7 @@
             {
               "id": "Q06-F1",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1922,14 +1460,14 @@
               "value": 0,
               "answerQuote": "第一次转姿态提醒时尚在处理单盘",
               "reason": "候选只表达第一次提醒时在处理单盘，未明确该盘是顶层托盘，也未明确表达提醒前正在处理顶层托盘。标注386明确对象为顶层托盘，不能用源标注替候选补出缺失的层位。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q06-F2",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1945,14 +1483,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选未明确表达再次强调整体转动前又拿取或移动了中层托盘。正文的“仍抬单盘”和B行的“手从盘/接头移到双管侧框”均未指明中层托盘，缺失本项关键对象。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q06-F3",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1968,14 +1506,14 @@
               "value": 1,
               "answerQuote": "先要求转动整架、把它横放到工作台上；看到操作者仍抬单盘或整架仍立起，再重复要求",
               "reason": "候选明确将首次及重复的姿态要求对应到转动整个架体并横放桌面，与387、393的指导一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q06-F4",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -1992,8 +1530,8 @@
               "value": 1,
               "answerQuote": "最后明确让架子落在长侧。",
               "reason": "结合前文横放工作台的语境，该句明确表达后续补充要求架体以长侧面着桌，与395对394、716的纠正一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -2117,105 +1655,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "要求架体长侧面着桌的补充指导"
-            },
-            {
-              "id": "Q06-E",
-              "question": "Q06",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "要求架体长侧面着桌的补充指导",
-              "sourceEventIds": [
-                395
-              ],
-              "proposition": "该指导补充目标支撑面为长侧面。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q06.T01.R005"
-              ],
-              "answerQuote": "| C | 明确接触面为长侧 | 13:01–13:05；13:05–13:13 | 可辨“在长的一边”；随后两根长管横向沿桌面伸出，几个盘的侧壁朝镜头，操作者在桌边接触侧部固定点。 |",
-              "reason": "C行将具体指导“在长的一边”与“明确接触面为长侧”的局部结论对应。源事件395明确要求架体置于其长侧，该指导直接支持目标支撑面为长侧面的结论。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q06.T01.R005",
-                  "lineNumber": 69,
-                  "rawText": "| C | 明确接触面为长侧 | 13:01–13:05；13:05–13:13 | 可辨“在长的一边”；随后两根长管横向沿桌面伸出，几个盘的侧壁朝镜头，操作者在桌边接触侧部固定点。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 5,
-                  "conclusionId": "C",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " C ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 明确接触面为长侧 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 15
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 13:01–13:05；13:05–13:13 ",
-                      "rowCharStart": 16,
-                      "rowCharEnd": 41
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 可辨“在长的一边”；随后两根长管横向沿桌面伸出，几个盘的侧壁朝镜头，操作者在桌边接触侧部固定点。 ",
-                      "rowCharStart": 42,
-                      "rowCharEnd": 92
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 781,
-                      "end": 785,
-                      "point": false,
-                      "token": "13:01–13:05",
-                      "startToken": "13:01",
-                      "endToken": "13:05",
-                      "rowCharStart": 17,
-                      "rowCharEnd": 28,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 785,
-                      "end": 793,
-                      "point": false,
-                      "token": "13:05–13:13",
-                      "startToken": "13:05",
-                      "endToken": "13:13",
-                      "rowCharStart": 29,
-                      "rowCharEnd": 40,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 1,
-            "support": 1,
-            "total": 4,
+            "total": 3.5,
             "max": 6,
             "maximum": 6
           }
@@ -2231,7 +1676,7 @@
             {
               "id": "Q07-F1",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2249,14 +1694,14 @@
               "value": 1,
               "answerQuote": "首盘固定时有独立的一轮脱位与恢复；换盘后再固定时又发生一次，后来装其余层还可见类似的回退重对。",
               "reason": "答案明确区分首盘固定与后续托盘固定的独立出现，并在证据表中说明后一次不是前一次的延续，表达了两段分开的发生关系。其对共同问题性质的误判另由F2独立评定。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q07-F2",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2273,14 +1718,14 @@
               "value": 0,
               "answerQuote": "重现的是固定处不能一直保持就位、不得不中断并重新取件/扶夹座对孔。",
               "reason": "答案将共同问题概括为固定处脱位、重新取件及对孔，没有明确表达两段都是未先安装支架便处理螺丝。标注271、732和731指出的共同错误是支架安装这一前置步骤被跳过。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q07-F3",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2296,14 +1741,14 @@
               "value": 1,
               "answerQuote": "先在盘端接点扶件试拧；夹件离位，左手从桌上取黑夹件，带回盘端；接着又停下查看手里的小件，再把手和件送回原点。是同一个盘端的连续恢复。",
               "reason": "该段描述首段试拧之后从桌上拿取黑夹件、带回盘端并恢复固定，可对应拿取及补装支架。答案将此前原因解释为夹件离位，不影响其对后续取件和恢复安装动作的表达。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q07-F4",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2319,8 +1764,8 @@
               "value": 0,
               "answerQuote": "一次操作里的取回、再次贴靠、再掉/脱开是同一轮的连续动作；不要按镜头换位或每次手离开就另计一次，也不能断言每次脱位都是相同的螺纹故障。",
               "reason": "答案的连续动作判断针对取回、贴靠和脱开，没有明确指出后段相邻的对齐螺丝与插入螺丝属于同一轮尝试。泛指一次操作中的恢复动作，不能替代对732和731这两个具体动作关系的表达。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -2457,123 +1902,12 @@
               "status": "fail",
               "weight": 1,
               "targetDescription": "后续托盘固定中、尚需支架时处理螺丝的尝试"
-            },
-            {
-              "id": "Q07-E",
-              "question": "Q07",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "后续托盘固定中、尚需支架时处理螺丝的尝试",
-              "sourceEventIds": [
-                731,
-                312,
-                315,
-                318,
-                319,
-                320,
-                321
-              ],
-              "proposition": "该局部动作属于支架尚未先装便处理螺丝的实例。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q07.T01.R004"
-              ],
-              "answerQuote": "| B | 换盘后的独立再现 | 10:32–10:43；10:43–10:49；10:49–10:54 | 更换底层托盘后，在盘端再次长时间捏住接头；黑夹座离开原位，手里重新摆正夹座并找回/重对小件，再把它装回管边继续旋。不是 09:xx 同一次掉落的延续。 |",
-              "reason": "该行虽有具体观察，但描述的是夹座掉落、取回和重新安装。对应标注仍属于首盘装配中的支架安装及掉落恢复，支持的是另一种局部动作关系。该行没有观察或指导内容能够支持固定目标731所体现的“支架尚未先装便插入螺丝”；其余原证据行也未建立这一局部支持关系。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q07.T01.R004",
-                  "lineNumber": 79,
-                  "rawText": "| B | 换盘后的独立再现 | 10:32–10:43；10:43–10:49；10:49–10:54 | 更换底层托盘后，在盘端再次长时间捏住接头；黑夹座离开原位，手里重新摆正夹座并找回/重对小件，再把它装回管边继续旋。不是 09:xx 同一次掉落的延续。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 4,
-                  "conclusionId": "B",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " B ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 换盘后的独立再现 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 15
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 10:32–10:43；10:43–10:49；10:49–10:54 ",
-                      "rowCharStart": 16,
-                      "rowCharEnd": 53
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 更换底层托盘后，在盘端再次长时间捏住接头；黑夹座离开原位，手里重新摆正夹座并找回/重对小件，再把它装回管边继续旋。不是 09:xx 同一次掉落的延续。 ",
-                      "rowCharStart": 54,
-                      "rowCharEnd": 131
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 632,
-                      "end": 643,
-                      "point": false,
-                      "token": "10:32–10:43",
-                      "startToken": "10:32",
-                      "endToken": "10:43",
-                      "rowCharStart": 17,
-                      "rowCharEnd": 28,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 643,
-                      "end": 649,
-                      "point": false,
-                      "token": "10:43–10:49",
-                      "startToken": "10:43",
-                      "endToken": "10:49",
-                      "rowCharStart": 29,
-                      "rowCharEnd": 40,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 649,
-                      "end": 654,
-                      "point": false,
-                      "token": "10:49–10:54",
-                      "startToken": "10:49",
-                      "endToken": "10:54",
-                      "rowCharStart": 41,
-                      "rowCharEnd": 52,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 0,
-            "support": 0,
-            "total": 2,
+            "total": 2.5,
             "max": 6,
             "maximum": 6
           }
@@ -2589,7 +1923,7 @@
             {
               "id": "Q08-F1",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2605,14 +1939,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选用“中断”“离位”“拿离”“脱开”描述动作，没有明确表达支架发生了两次掉落。主动拿离或操作中断不能直接等同于意外掉落。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q08-F2",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2628,14 +1962,14 @@
               "value": 1,
               "answerQuote": "操作者停手，在桌上取回黑夹座",
               "reason": "候选明确写出首次中断后从桌上取回黑夹座，表达了第一次掉落后的支架取回动作。未明确写出两次掉落，不连带否定这一已表达的取回事实。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q08-F3",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2650,14 +1984,14 @@
               "value": 1,
               "answerQuote": "把小件与夹座重新对起来，再向双管与盘边贴回；这次恢复又中断",
               "reason": "候选明确描述首次取回后重新对合夹座并贴回安装位置，随后再次中断，表达了两次中断之间的重新安装尝试。该动作事实独立于掉落次数是否被明确说出。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q08-F4",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2673,8 +2007,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "第二次中断后的具体描述是摊手检查银色小件、两手回到原位，没有明确表达再次拿回支架。C行概括性的“取回”没有清楚对应第二次掉落后的支架取回，不能据此补足对象和先后关系。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -2783,98 +2117,12 @@
               "status": "fail",
               "weight": 1,
               "targetDescription": "两次支架掉落之间的重新安装尝试"
-            },
-            {
-              "id": "Q08-E",
-              "question": "Q08",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "两次支架掉落之间的重新安装尝试",
-              "sourceEventIds": [
-                274,
-                275,
-                276,
-                315,
-                317,
-                318
-              ],
-              "proposition": "该动作是位于两次掉落之间的安装尝试。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q08.T01.R004"
-              ],
-              "answerQuote": "| B | 离位后取回、重新带到接头 | 09:11–09:17 | 手离开接头，左手向桌面/键盘旁取黑夹座；把它和右手中的小件/小扳手带回盘边，重新捏住并试对孔。 |",
-              "reason": "B行提供了取夹座、带回盘边和试对孔的具体观察，但所引09:11–09:17片段对应较早的取支架及装配操作，并非固定目标中两次掉落之间的安装尝试。目标事件317发生于639.864–643.443秒，位于事件315与318之间。因此该行能支持较早的一次装配尝试，不能支持所要求的局部事件关系；这是片段与目标动作的对应判断，不是时间分计算。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q08.T01.R004",
-                  "lineNumber": 89,
-                  "rawText": "| B | 离位后取回、重新带到接头 | 09:11–09:17 | 手离开接头，左手向桌面/键盘旁取黑夹座；把它和右手中的小件/小扳手带回盘边，重新捏住并试对孔。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 4,
-                  "conclusionId": "B",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " B ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 离位后取回、重新带到接头 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 19
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 09:11–09:17 ",
-                      "rowCharStart": 20,
-                      "rowCharEnd": 33
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 手离开接头，左手向桌面/键盘旁取黑夹座；把它和右手中的小件/小扳手带回盘边，重新捏住并试对孔。 ",
-                      "rowCharStart": 34,
-                      "rowCharEnd": 83
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 551,
-                      "end": 557,
-                      "point": false,
-                      "token": "09:11–09:17",
-                      "startToken": "09:11",
-                      "endToken": "09:17",
-                      "rowCharStart": 21,
-                      "rowCharEnd": 32,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 0,
-            "support": 0,
-            "total": 2,
+            "total": 2.5,
             "max": 6,
             "maximum": 6
           }
@@ -2890,7 +2138,7 @@
             {
               "id": "Q09-F1",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2906,14 +2154,14 @@
               "value": 1,
               "answerQuote": "| C | 两次之间只有一把在发力 | 17:18–17:24 | 左手握轮体，右手用单把开口扳手反复套、转、抬起复位，另一把仍在桌面。 |",
               "reason": "候选明确描述两次提醒之间已用扳手套入并转动连接处，表达了第二次提醒前已有扳手放入连接处的动作。标注754和522均记录了第二次提醒前的扳手插入动作。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q09-F2",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2929,14 +2177,14 @@
               "value": 1,
               "answerQuote": "第二次新增的是两把扳手配合。",
               "reason": "候选明确指出第二次追加要求涉及两把扳手，与标注523中应拿两把扳手的纠错说明及标注524的指导一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q09-F3",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2951,14 +2199,14 @@
               "value": 1,
               "answerQuote": "追加提醒指向配合使用两把。起初仍在单把操作；随即取来第二把",
               "reason": "候选明确描述追加提醒后取来第二把扳手，与标注526记录的拿取另一把扳手动作一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q09-F4",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -2973,8 +2221,8 @@
               "value": 1,
               "answerQuote": "随即取来第二把，双手的扳手分别靠到同一脚轮接头的两处，做反持与转动。",
               "reason": "候选描述拿取第二把扳手后，两把扳手分别接合到同一脚轮接头并配合操作，明确表达了另一把扳手被放入相关连接处，与标注760一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -3112,105 +2360,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "第二次追加工具要求的指导"
-            },
-            {
-              "id": "Q09-E",
-              "question": "Q09",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "第二次追加工具要求的指导",
-              "sourceEventIds": [
-                524
-              ],
-              "proposition": "该指导新增的要求是两把扳手。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q09.T01.R006"
-              ],
-              "answerQuote": "| D | 后一次不是重复“用工具” | 17:24–17:27；17:28–17:39 | 追加提醒指向配合使用两把。起初仍在单把操作；随即取来第二把，双手的扳手分别靠到同一脚轮接头的两处，做反持与转动。 |",
-              "reason": "D行写出追加指导的具体内容为配合使用两把扳手，并将其对应到后一次提醒增加了要求的结论。标注524的原话“Please take both wrenches.”直接支持该局部结论。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q09.T01.R006",
-                  "lineNumber": 102,
-                  "rawText": "| D | 后一次不是重复“用工具” | 17:24–17:27；17:28–17:39 | 追加提醒指向配合使用两把。起初仍在单把操作；随即取来第二把，双手的扳手分别靠到同一脚轮接头的两处，做反持与转动。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "D",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " D ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 后一次不是重复“用工具” ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 19
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 17:24–17:27；17:28–17:39 ",
-                      "rowCharStart": 20,
-                      "rowCharEnd": 45
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 追加提醒指向配合使用两把。起初仍在单把操作；随即取来第二把，双手的扳手分别靠到同一脚轮接头的两处，做反持与转动。 ",
-                      "rowCharStart": 46,
-                      "rowCharEnd": 104
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 1044,
-                      "end": 1047,
-                      "point": false,
-                      "token": "17:24–17:27",
-                      "startToken": "17:24",
-                      "endToken": "17:27",
-                      "rowCharStart": 21,
-                      "rowCharEnd": 32,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 1048,
-                      "end": 1059,
-                      "point": false,
-                      "token": "17:28–17:39",
-                      "startToken": "17:28",
-                      "endToken": "17:39",
-                      "rowCharStart": 33,
-                      "rowCharEnd": 44,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 4,
+            "answer": 5.0,
             "time": 1,
-            "support": 1,
-            "total": 6,
+            "total": 6.0,
             "max": 6,
             "maximum": 6
           }
@@ -3226,7 +2381,7 @@
             {
               "id": "Q10-F1",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -3241,14 +2396,14 @@
               "value": 1,
               "answerQuote": "指导让把剩余托盘放进架内并向里放；桌面上两盘先分开，操作者左手提盘越过立管、往框里送，右手仍携夹座/扳手。",
               "reason": "候选在前次指导的描述中明确要求将剩余托盘放进架内，并在同一段中说明剩余对象为桌面上的两盘，结合上下文表达了放入剩余两只托盘的要求。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q10-F2",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -3263,14 +2418,14 @@
               "value": 0,
               "answerQuote": "前一次让把剩余托盘放入架内、往里放到位；重复时进一步明确是两只都放进去。",
               "reason": "候选只写了“往里放到位”和“向里放”，未明确表达首次要求后另行补充了放到底部或尽可能深处的要求。“到位”未说明所要求的深度，不能据此补出该原子命题。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q10-F3",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -3286,14 +2441,14 @@
               "value": 1,
               "answerQuote": "重复提醒时，他并非两手各拿一只托盘：手上正转看黑色夹座/固定支架，右手还带着小银色扳手；",
               "reason": "候选明确指出重复提醒时操作者手中拿着夹座或固定支架，与标注中的持有支架动作及参考帧一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q10-F4",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -3309,8 +2464,8 @@
               "value": 1,
               "answerQuote": "随后他才重新提另一只网盘向框架里送。",
               "reason": "候选明确描述重复提醒后重新拿起托盘并向框架内送入，正确表达了取盘及放入的响应。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -3462,93 +2617,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "重复要求放入两只托盘的指导"
-            },
-            {
-              "id": "Q10-E",
-              "question": "Q10",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "重复要求放入两只托盘的指导",
-              "sourceEventIds": [
-                381
-              ],
-              "proposition": "该语句重复了将两只托盘放入架内的要求。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q10.T01.R004"
-              ],
-              "answerQuote": "| B | 重复时正在拿夹座，不是拿着两盘 | 12:28–12:31 | 语音可辨“把两只托盘都放进柜架”；画面近处两手持带弧槽的黑色夹座，右手还有银色小扳手，网盘已在框架下方位置。 |",
-              "reason": "该行给出了具体指导“把两只托盘都放进柜架”，并将其与重复提醒时的持物状态对应。事件381的原文为“Put both shelves in the cabinet.”，直接支持候选关于再次要求将两只托盘放入架内的局部结论。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q10.T01.R004",
-                  "lineNumber": 112,
-                  "rawText": "| B | 重复时正在拿夹座，不是拿着两盘 | 12:28–12:31 | 语音可辨“把两只托盘都放进柜架”；画面近处两手持带弧槽的黑色夹座，右手还有银色小扳手，网盘已在框架下方位置。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 4,
-                  "conclusionId": "B",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " B ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 重复时正在拿夹座，不是拿着两盘 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 22
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 12:28–12:31 ",
-                      "rowCharStart": 23,
-                      "rowCharEnd": 36
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音可辨“把两只托盘都放进柜架”；画面近处两手持带弧槽的黑色夹座，右手还有银色小扳手，网盘已在框架下方位置。 ",
-                      "rowCharStart": 37,
-                      "rowCharEnd": 93
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 748,
-                      "end": 751,
-                      "point": false,
-                      "token": "12:28–12:31",
-                      "startToken": "12:28",
-                      "endToken": "12:31",
-                      "rowCharStart": 24,
-                      "rowCharEnd": 35,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 3,
+            "answer": 3.75,
             "time": 1,
-            "support": 1,
-            "total": 5,
+            "total": 4.75,
             "max": 6,
             "maximum": 6
           }
@@ -4333,28 +3407,22 @@
         "nativeAudio": false
       },
       "result": {
-        "score": 32,
+        "score": 32.0,
         "scoreDisplay": "32",
         "maximum": 100,
-        "scoringVersion": "2.7-all-atomic-60-40-legacy-evidence",
+        "scoringVersion": "2.8-atomic-answer50-time10-manual40",
         "groups": {
           "answer": {
             "title": "回答",
-            "score": 12,
-            "maximum": 40,
-            "scoreDisplay": "12"
+            "score": 15.0,
+            "maximum": 50,
+            "scoreDisplay": "15"
           },
           "time": {
             "title": "时间定位",
             "score": 7,
             "maximum": 10,
             "scoreDisplay": "7"
-          },
-          "support": {
-            "title": "证据支持",
-            "score": 3,
-            "maximum": 10,
-            "scoreDisplay": "3"
           },
           "manual": {
             "title": "手册",
@@ -4376,7 +3444,7 @@
             {
               "id": "Q01-F1",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4392,14 +3460,14 @@
               "value": 1,
               "answerQuote": "返工最能追溯到 **07:43–08:20 第一次选取并装上的高边网篮托盘**，而不是 09:08 附近那次短暂取托盘。",
               "reason": "候选明确将已装托盘的返工追溯到早先第一次选件，表达了事件221与281之间的纠正关系。候选所写时间与标注存在偏差，时间准确性由独立脚本评定。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q01-F2",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4415,14 +3483,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选没有表达约571秒另一次拿盘对应一条独立的“确认是底层托盘”提醒。其关于邻近取盘和含混口头修正的描述，没有区分事件279的确认提醒与事件281的返工要求。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q01-F3",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4437,14 +3505,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选虽把返工关联到此前已装托盘，但没有明确说明指导者要求撤下当前已经装上的托盘。其将口头要求描述为检查、卸下或拧下支架，缺失了返工要求的关键对象。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q01-F4",
               "question": "Q01",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4461,8 +3529,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选没有明确表达先松开连接螺母、再拆下托盘的处理顺序。“角部的反复处理”“比较与重装”等描述不足以表达这一具体动作关系。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -4614,105 +3682,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "要求撤下当前已装托盘的返工指导"
-            },
-            {
-              "id": "Q01-E",
-              "question": "Q01",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "要求撤下当前已装托盘的返工指导",
-              "sourceEventIds": [
-                281
-              ],
-              "proposition": "返工要求针对当前已装托盘，而非仅确认邻近新拿的托盘。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q01.T01.R006"
-              ],
-              "answerQuote": "| D | 09:30–09:40 出现一段可辨的口头修正，语义围绕检查、卸下/拧下支架；随后操作者转入对已装托盘角部的反复处理。 | 09:30–09:40 | 该段语音的自动转写不稳定，但可重复识别出 “hands”“unscrew…bracket”等片段；画面同时显示手部停留在托盘与框架紧固位置。 |",
-              "reason": "该行是候选中对应返工指导的证据行，但把指导内容解释为检查或卸下支架，没有写出要求拧下当前已装托盘的具体指导。手部停留在紧固位置只能支持正在处理连接处，不能明确支持该固定目标中的撤下对象。事件281实际明确要求撤下当前托盘，该行未准确建立这一局部支持关系。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q01.T01.R006",
-                  "lineNumber": 14,
-                  "rawText": "| D | 09:30–09:40 出现一段可辨的口头修正，语义围绕检查、卸下/拧下支架；随后操作者转入对已装托盘角部的反复处理。 | 09:30–09:40 | 该段语音的自动转写不稳定，但可重复识别出 “hands”“unscrew…bracket”等片段；画面同时显示手部停留在托盘与框架紧固位置。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "D",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " D ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 09:30–09:40 出现一段可辨的口头修正，语义围绕检查、卸下/拧下支架；随后操作者转入对已装托盘角部的反复处理。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 66
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 09:30–09:40 ",
-                      "rowCharStart": 67,
-                      "rowCharEnd": 80
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 该段语音的自动转写不稳定，但可重复识别出 “hands”“unscrew…bracket”等片段；画面同时显示手部停留在托盘与框架紧固位置。 ",
-                      "rowCharStart": 81,
-                      "rowCharEnd": 153
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 570,
-                      "end": 580,
-                      "point": false,
-                      "token": "09:30–09:40",
-                      "startToken": "09:30",
-                      "endToken": "09:40",
-                      "rowCharStart": 6,
-                      "rowCharEnd": 17,
-                      "columnIndex": 2,
-                      "columnHeader": "具体结论"
-                    },
-                    {
-                      "start": 570,
-                      "end": 580,
-                      "point": false,
-                      "token": "09:30–09:40",
-                      "startToken": "09:30",
-                      "endToken": "09:40",
-                      "rowCharStart": 68,
-                      "rowCharEnd": 79,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 1,
+            "answer": 1.25,
             "time": 1,
-            "support": 0,
-            "total": 2,
+            "total": 2.25,
             "max": 6,
             "maximum": 6
           }
@@ -4728,7 +3703,7 @@
             {
               "id": "Q02-F1",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4745,14 +3720,14 @@
               "value": 1,
               "answerQuote": "侧框初期的返工不是继续旋转“整组侧框”，而是要把已经并在一起的侧框**拆开、翻转其中一件后再接回**",
               "reason": "答案结合A行的首次翻转与B、C、E行的后续拆开、翻转及重新对接，明确表达首次翻转后仍有拆开再翻转的调整，与事件22、27、28一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q02-F2",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4768,14 +3743,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "答案仅称“其中一件”或“拿住其中一件”，未明确后一次拆开翻转针对的是手中上方的半框部件。事件26明确指定“The upper one, in your hand”，关键对象限定缺失。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q02-F3",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4792,14 +3767,14 @@
               "value": 1,
               "answerQuote": "断开后要翻转其中一件，使杆落到该件的一端，而不是只改变两件的屏幕朝向。",
               "reason": "答案明确将横杆处于部件相应端部作为翻转调整的目标，并在A行说明金属杆须分处两端，正确表达该侧框调整的结构要求。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q02-F4",
               "question": "Q02",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -4815,8 +3790,8 @@
               "value": 1,
               "answerQuote": "最终检查基准是两件之间的相对端位：一件的金属杆在上端，另一件的金属杆在下端。",
               "reason": "答案明确写出一根横杆在上、另一根在下的目标关系，与事件33的指导及事件34对应的纠错要求一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -4968,93 +3943,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "明确一根横杆在上、一根在下的指导"
-            },
-            {
-              "id": "Q02-E",
-              "question": "Q02",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "明确一根横杆在上、一根在下的指导",
-              "sourceEventIds": [
-                33
-              ],
-              "proposition": "该指导规定两根横杆的相对上下位置。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q02.T01.R006"
-              ],
-              "answerQuote": "| D | 最终检查基准是两件之间的相对端位：一件的金属杆在上端，另一件的金属杆在下端。 | 01:12–01:36 | 语音可辨 “one metal bar at the top, one bar at the bottom”；画面随后对照两根侧件的端部。 |",
-              "reason": "D行引用了具体指导“one metal bar at the top, one bar at the bottom”，并将其对应到两根横杆相对上下位置的明确结论。事件33确实包含该指导，直接支持这条局部结论。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q02.T01.R006",
-                  "lineNumber": 27,
-                  "rawText": "| D | 最终检查基准是两件之间的相对端位：一件的金属杆在上端，另一件的金属杆在下端。 | 01:12–01:36 | 语音可辨 “one metal bar at the top, one bar at the bottom”；画面随后对照两根侧件的端部。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "D",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " D ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 最终检查基准是两件之间的相对端位：一件的金属杆在上端，另一件的金属杆在下端。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 45
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 01:12–01:36 ",
-                      "rowCharStart": 46,
-                      "rowCharEnd": 59
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音可辨 “one metal bar at the top, one bar at the bottom”；画面随后对照两根侧件的端部。 ",
-                      "rowCharStart": 60,
-                      "rowCharEnd": 131
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 72,
-                      "end": 96,
-                      "point": false,
-                      "token": "01:12–01:36",
-                      "startToken": "01:12",
-                      "endToken": "01:36",
-                      "rowCharStart": 47,
-                      "rowCharEnd": 58,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 3,
+            "answer": 3.75,
             "time": 1,
-            "support": 1,
-            "total": 5,
+            "total": 4.75,
             "max": 6,
             "maximum": 6
           }
@@ -5070,7 +3964,7 @@
             {
               "id": "Q03-F1",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5087,14 +3981,14 @@
               "value": 1,
               "answerQuote": "第一阶段的对象是右侧的两块底部件，指导要求先组装它们，但暂不接侧件。",
               "reason": "候选明确将暂不连接侧件的要求归于先组装底部件的阶段，与底件预组阶段的标注一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q03-F2",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5110,14 +4004,14 @@
               "value": 1,
               "answerQuote": "第二阶段开始后才要求把侧件接到已经处理好的底部结构。",
               "reason": "候选明确表达后来进入侧部与底部连接阶段，并要求将侧件接到底部，符合该项命题。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q03-F3",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5133,14 +4027,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选未说明后来连接要求发出时操作者实际拿着托盘。标注事件556及对应参考帧显示，当时操作者拿取的是网格托盘；候选所述随后处理长侧件不能补足这一事实。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q03-F4",
               "question": "Q03",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5156,8 +4050,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选未表达放下托盘、改拿半框部件的换件过程。仅描述随后把长侧件端部送向底部件，未交代被放下的托盘及换件关系。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -5281,93 +4175,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "后来要求将侧部连接到底部的指导"
-            },
-            {
-              "id": "Q03-E",
-              "question": "Q03",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "后来要求将侧部连接到底部的指导",
-              "sourceEventIds": [
-                146
-              ],
-              "proposition": "该指导要求开始将侧框部件连接到底件。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q03.T01.R006"
-              ],
-              "answerQuote": "| D | 第二阶段开始后才要求把侧件接到已经处理好的底部结构。 | 05:11–05:51 | 语音可辨 “Next, take the side pieces and connect them to the bottom”；操作者随即把长侧件端部送到已对齐的底部件上。 |",
-              "reason": "该行引用了具体指导内容，并将其对应到第二阶段要求连接侧件与底部的明确结论。事件146确实要求接下来拿取侧件并连接到底部，直接支持这一局部结论。该行对随后动作的概括未交代托盘换件，但不否定所引指导对本支持项固定目标的支持关系。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q03.T01.R006",
-                  "lineNumber": 40,
-                  "rawText": "| D | 第二阶段开始后才要求把侧件接到已经处理好的底部结构。 | 05:11–05:51 | 语音可辨 “Next, take the side pieces and connect them to the bottom”；操作者随即把长侧件端部送到已对齐的底部件上。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "D",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " D ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 第二阶段开始后才要求把侧件接到已经处理好的底部结构。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 33
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 05:11–05:51 ",
-                      "rowCharStart": 34,
-                      "rowCharEnd": 47
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音可辨 “Next, take the side pieces and connect them to the bottom”；操作者随即把长侧件端部送到已对齐的底部件上。 ",
-                      "rowCharStart": 48,
-                      "rowCharEnd": 137
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 311,
-                      "end": 351,
-                      "point": false,
-                      "token": "05:11–05:51",
-                      "startToken": "05:11",
-                      "endToken": "05:51",
-                      "rowCharStart": 35,
-                      "rowCharEnd": 46,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 1,
-            "support": 1,
-            "total": 4,
+            "total": 3.5,
             "max": 6,
             "maximum": 6
           }
@@ -5383,7 +4196,7 @@
             {
               "id": "Q04-F1",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5399,14 +4212,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选将框架侧部连接问题归为操作阶段与连接对象，未明确表达紧固件不适配以及指导要求改用小螺丝。标注事件173指出螺丝不适合侧杆，事件172明确要求使用小螺丝。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q04-F2",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5421,14 +4234,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选将首盘问题描述为卡接件或框端未坐正、需要调整角度，未表达先装支架再处理螺丝的依赖关系。仅提及支架或卸下的口头修正，不能替代事件271明确标注的先装支架要求。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q04-F3",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5444,14 +4257,14 @@
               "value": 1,
               "answerQuote": "08:25 左右出现明确的工具口头要求：使用扳手拧紧。",
               "reason": "候选明确表达另一处紧固指导要求使用扳手，与事件247、246一致。候选对后续是否实际使用扳手的判断不影响本项关于指导内容的得分。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q04-F4",
               "question": "Q04",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5467,8 +4280,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选没有明确描述首盘依赖问题之后拿取并补装支架的处理。关于手指推按、卡接对位及稍后口头修正的叙述，均未表达事件274的拿取支架和事件278的补装支架。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -5620,93 +4433,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "框架连接处要求改用小螺丝的指导"
-            },
-            {
-              "id": "Q04-E",
-              "question": "Q04",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "框架连接处要求改用小螺丝的指导",
-              "sourceEventIds": [
-                172
-              ],
-              "proposition": "该指导针对紧固件选件，要求使用小螺丝。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q04.T01.R003"
-              ],
-              "answerQuote": "| A | 侧部连接：对象是长侧件与已组好的底部件；此时的主要纠正依据是先形成底部子组件，再让两侧接上，不是可见的滑牙或螺栓损坏。 | 05:11–06:20 | 语音明确要求 “take the side pieces and connect them to the bottom”；画面中侧件端部与底部件贴合。 |",
-              "reason": "该行时间区间覆盖固定目标事件，但具体引用的是连接侧件与底部的指导，并将其对应到装配顺序结论。该行没有写出事件172要求使用小螺丝的具体指导，也没有建立该指导与紧固件选件结论的对应关系，因此不满足固定目标的局部支持要求。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q04.T01.R003",
-                  "lineNumber": 49,
-                  "rawText": "| A | 侧部连接：对象是长侧件与已组好的底部件；此时的主要纠正依据是先形成底部子组件，再让两侧接上，不是可见的滑牙或螺栓损坏。 | 05:11–06:20 | 语音明确要求 “take the side pieces and connect them to the bottom”；画面中侧件端部与底部件贴合。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 3,
-                  "conclusionId": "A",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " A ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 侧部连接：对象是长侧件与已组好的底部件；此时的主要纠正依据是先形成底部子组件，再让两侧接上，不是可见的滑牙或螺栓损坏。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 66
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 05:11–06:20 ",
-                      "rowCharStart": 67,
-                      "rowCharEnd": 80
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音明确要求 “take the side pieces and connect them to the bottom”；画面中侧件端部与底部件贴合。 ",
-                      "rowCharStart": 81,
-                      "rowCharEnd": 158
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 311,
-                      "end": 380,
-                      "point": false,
-                      "token": "05:11–06:20",
-                      "startToken": "05:11",
-                      "endToken": "06:20",
-                      "rowCharStart": 68,
-                      "rowCharEnd": 79,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 1,
+            "answer": 1.25,
             "time": 1,
-            "support": 0,
-            "total": 2,
+            "total": 2.25,
             "max": 6,
             "maximum": 6
           }
@@ -5722,7 +4454,7 @@
             {
               "id": "Q05-F1",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5738,14 +4470,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选未表达中层选盘时须确认使用中等大小托盘。事件370明确要求确认“middle-sized shelf”，候选却将该段解释为金属网面朝下的姿态要求，未表达选盘尺寸要求。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q05-F2",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5761,14 +4493,14 @@
               "value": 1,
               "answerQuote": "两只剩余托盘都要装",
               "reason": "候选明确说明剩余两只托盘均须安装，与事件374和381要求将两只托盘都放入柜架的指导一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q05-F3",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5783,14 +4515,14 @@
               "value": 1,
               "answerQuote": "应沿侧框推到最深，不能只挂在框边或留出一段槽位。",
               "reason": "候选明确表达托盘须推到尽可能深处，与事件380的“As deep as they go.”一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q05-F4",
               "question": "Q05",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -5806,8 +4538,8 @@
               "value": 0,
               "answerQuote": "固定层次：紧固点从托盘顶面进入；应让螺钉向下穿过顶面/框架孔位。",
               "reason": "候选未表达先固定顶层托盘，而将指导解释为螺钉从托盘顶面向下进入。事件402和403规定的是优先固定哪一层，事件403明确说“Please first screw the top shelf in place.”。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -5945,93 +4677,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "要求先固定顶层托盘的指导"
-            },
-            {
-              "id": "Q05-E",
-              "question": "Q05",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "要求先固定顶层托盘的指导",
-              "sourceEventIds": [
-                403
-              ],
-              "proposition": "该指导规定先固定哪一层，不是规定螺丝从顶面进入。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q05.T01.R006"
-              ],
-              "answerQuote": "| D | 固定层次：紧固点从托盘顶面进入；应让螺钉向下穿过顶面/框架孔位。 | 13:18–13:26 | 语音可辨 “…screw(ed) through the top of the shelf”；近景中双手位于托盘上缘与框端孔位。 |",
-              "reason": "该行虽列出具体语音和画面描述并对应到结论，但误解了所引片段。事件403的实际指导是先将顶层托盘固定到位，不是让螺钉从托盘顶面穿入；双手位于托盘上缘与框端孔位也不足以支持所写的进钉方向。因此，该主证据行与其局部结论之间的支持关系不成立。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q05.T01.R006",
-                  "lineNumber": 66,
-                  "rawText": "| D | 固定层次：紧固点从托盘顶面进入；应让螺钉向下穿过顶面/框架孔位。 | 13:18–13:26 | 语音可辨 “…screw(ed) through the top of the shelf”；近景中双手位于托盘上缘与框端孔位。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "D",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " D ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 固定层次：紧固点从托盘顶面进入；应让螺钉向下穿过顶面/框架孔位。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 39
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 13:18–13:26 ",
-                      "rowCharStart": 40,
-                      "rowCharEnd": 53
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音可辨 “…screw(ed) through the top of the shelf”；近景中双手位于托盘上缘与框端孔位。 ",
-                      "rowCharStart": 54,
-                      "rowCharEnd": 120
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 798,
-                      "end": 806,
-                      "point": false,
-                      "token": "13:18–13:26",
-                      "startToken": "13:18",
-                      "endToken": "13:26",
-                      "rowCharStart": 41,
-                      "rowCharEnd": 52,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 1,
-            "support": 0,
-            "total": 3,
+            "total": 3.5,
             "max": 6,
             "maximum": 6
           }
@@ -6047,7 +4698,7 @@
             {
               "id": "Q06-F1",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6063,14 +4714,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选在第一次整体转动提醒处仅写操作者仍手持托盘或托盘已接框架，没有明确指出提醒前正在处理的是顶层托盘。后文关于顶层托盘固定的描述不能补足这一时序关系。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q06-F2",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6086,14 +4737,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选只描述重复提醒时握住两侧长框和托盘，没有明确表达再次提醒前又拿取或移动了中层托盘，缺少中层这一关键对象及其先行动作。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q06-F3",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6109,14 +4760,14 @@
               "value": 1,
               "answerQuote": "12:45 和 12:57 则要求把**推车本体**转到桌面水平",
               "reason": "候选明确将两次转动提醒的对象写为推车本体，表达了应移动整个架体的要求，与两次指导一致。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q06-F4",
               "question": "Q06",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6133,8 +4784,8 @@
               "value": 1,
               "answerQuote": "推车以长侧边稳定接触桌面",
               "reason": "候选明确将长侧边接触桌面写为目标姿态，与补充指导要求架体以长侧面着桌一致。候选对最终完成状态的保留不否定其已表达的目标要求。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             }
           ],
@@ -6300,105 +4951,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "要求架体长侧面着桌的补充指导"
-            },
-            {
-              "id": "Q06-E",
-              "question": "Q06",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "要求架体长侧面着桌的补充指导",
-              "sourceEventIds": [
-                395
-              ],
-              "proposition": "该指导补充目标支撑面为长侧面。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 1,
-              "evidenceRowIds": [
-                "Q06.T01.R007"
-              ],
-              "answerQuote": "| E | 目标进一步明确为长边支撑：推车应转向并落到长侧边，随后从侧面处理托盘。 | 12:59–13:07 | 语音 “make sure it’s on…long side”；13:03–13:15 操作者把组件向桌面侧倾/转动，手移到侧面。 |",
-              "reason": "该行引用了要求置于长侧面的具体语音指导，并将其对应到长边支撑的明确结论。事件395的原始转录为“Please make sure it's on its long side.”，直接支持补充目标支撑面为长侧面这一局部结论。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 1,
-              "status": "pass",
-              "evidenceRows": [
-                {
-                  "rowId": "Q06.T01.R007",
-                  "lineNumber": 80,
-                  "rawText": "| E | 目标进一步明确为长边支撑：推车应转向并落到长侧边，随后从侧面处理托盘。 | 12:59–13:07 | 语音 “make sure it’s on…long side”；13:03–13:15 操作者把组件向桌面侧倾/转动，手移到侧面。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 7,
-                  "conclusionId": "E",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " E ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 目标进一步明确为长边支撑：推车应转向并落到长侧边，随后从侧面处理托盘。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 42
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 12:59–13:07 ",
-                      "rowCharStart": 43,
-                      "rowCharEnd": 56
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音 “make sure it’s on…long side”；13:03–13:15 操作者把组件向桌面侧倾/转动，手移到侧面。 ",
-                      "rowCharStart": 57,
-                      "rowCharEnd": 125
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 779,
-                      "end": 787,
-                      "point": false,
-                      "token": "12:59–13:07",
-                      "startToken": "12:59",
-                      "endToken": "13:07",
-                      "rowCharStart": 44,
-                      "rowCharEnd": 55,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    },
-                    {
-                      "start": 783,
-                      "end": 795,
-                      "point": false,
-                      "token": "13:03–13:15",
-                      "startToken": "13:03",
-                      "endToken": "13:15",
-                      "rowCharStart": 91,
-                      "rowCharEnd": 102,
-                      "columnIndex": 4,
-                      "columnHeader": "对应的画面观察或语音内容"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 2,
+            "answer": 2.5,
             "time": 1,
-            "support": 1,
-            "total": 4,
+            "total": 3.5,
             "max": 6,
             "maximum": 6
           }
@@ -6414,7 +4972,7 @@
             {
               "id": "Q07-F1",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6432,14 +4990,14 @@
               "value": 1,
               "answerQuote": "第一托盘内的多次按压是一次连续尝试，不是另一个新对象；后续托盘才是有间隔的独立重现。",
               "reason": "候选明确区分首盘内的连续动作与后续托盘的独立重现，表达了两段相隔较远的独立出现。其对问题类型的错误描述不连带否定本项。",
-              "maximum": 1,
-              "score": 1,
+              "maximum": 1.25,
+              "score": 1.25,
               "status": "pass"
             },
             {
               "id": "Q07-F2",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6456,14 +5014,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选将共同问题描述为托盘角部、黑色卡接件与侧框端部的对位和坐正，未表达两段均存在“支架未先安装便处理螺丝”的依赖顺序问题。标注中首段插入螺丝以及后段对齐、插入螺丝均明确要求先安装支架。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q07-F3",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6479,14 +5037,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选只描述首盘的倾角变化、换手压入和重新接近角部，未写出首段问题后拿取支架并补装支架。事件274和278分别标注了拿取支架与安装支架。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q07-F4",
               "question": "Q07",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6502,8 +5060,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选关于“同一轮连续尝试”的说明针对首盘反复按压，未表达后段相邻的对齐螺丝与插入螺丝属于同一轮连续尝试，不能将首盘的连续性说明移用于本项。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -6640,105 +5198,12 @@
               "status": "fail",
               "weight": 1,
               "targetDescription": "后续托盘固定中、尚需支架时处理螺丝的尝试"
-            },
-            {
-              "id": "Q07-E",
-              "question": "Q07",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "后续托盘固定中、尚需支架时处理螺丝的尝试",
-              "sourceEventIds": [
-                731
-              ],
-              "proposition": "该局部动作属于支架尚未先装便处理螺丝的实例。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q07.T01.R006"
-              ],
-              "answerQuote": "| D | 到顶部托盘阶段，同样的角部/卡接接口再次出现；操作者在 16:20–16:40 逐点按压并调整框端。 | 16:10–16:40 | 画面可见黑色角件位于托盘长边与侧框之间；双手分别固定托盘和框端。 |",
-              "reason": "该行把双手固定托盘和框端的观察对应到角部接口按压、调整的结论，没有描述尚未安装支架时插入螺丝的具体动作，也没有建立这一观察与固定目标局部结论的支持关系。源事件731实际标注的是应先放置支架时尝试插入螺丝；所引行的观察与结论未表达该关系。此项判定基于证据内容与局部结论不对应，不以时间偏差或其他事实项的得分代替判断。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q07.T01.R006",
-                  "lineNumber": 93,
-                  "rawText": "| D | 到顶部托盘阶段，同样的角部/卡接接口再次出现；操作者在 16:20–16:40 逐点按压并调整框端。 | 16:10–16:40 | 画面可见黑色角件位于托盘长边与侧框之间；双手分别固定托盘和框端。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "D",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " D ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 到顶部托盘阶段，同样的角部/卡接接口再次出现；操作者在 16:20–16:40 逐点按压并调整框端。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 57
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 16:10–16:40 ",
-                      "rowCharStart": 58,
-                      "rowCharEnd": 71
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 画面可见黑色角件位于托盘长边与侧框之间；双手分别固定托盘和框端。 ",
-                      "rowCharStart": 72,
-                      "rowCharEnd": 106
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 980,
-                      "end": 1000,
-                      "point": false,
-                      "token": "16:20–16:40",
-                      "startToken": "16:20",
-                      "endToken": "16:40",
-                      "rowCharStart": 34,
-                      "rowCharEnd": 45,
-                      "columnIndex": 2,
-                      "columnHeader": "具体结论"
-                    },
-                    {
-                      "start": 970,
-                      "end": 1000,
-                      "point": false,
-                      "token": "16:10–16:40",
-                      "startToken": "16:10",
-                      "endToken": "16:40",
-                      "rowCharStart": 59,
-                      "rowCharEnd": 70,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 1,
+            "answer": 1.25,
             "time": 0,
-            "support": 0,
-            "total": 1,
+            "total": 1.25,
             "max": 6,
             "maximum": 6
           }
@@ -6754,7 +5219,7 @@
             {
               "id": "Q08-F1",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6770,14 +5235,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选只描述多轮中断、转向和恢复，没有明确表达支架发生了两次掉落。“放下”或“再次中断”不能等同于支架掉落。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q08-F2",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6793,14 +5258,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选没有表达第一次支架掉落后操作者将其拿回。重新寻找卡接件位置、改变支点或重新扶正，均未明确表达拿回掉落支架的动作。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q08-F3",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6815,14 +5280,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选描述了反复对位、压入和恢复尝试，但没有明确表达一次支架重新安装尝试位于两次支架掉落之间，缺少本项要求的动作对象与先后关系。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q08-F4",
               "question": "Q08",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -6838,8 +5303,8 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选没有表达第二次支架掉落后操作者再次将支架拿回。“继续尝试”不能替代这一具体取回动作。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -6962,98 +5427,12 @@
               "status": "fail",
               "weight": 1,
               "targetDescription": "两次支架掉落之间的重新安装尝试"
-            },
-            {
-              "id": "Q08-E",
-              "question": "Q08",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "两次支架掉落之间的重新安装尝试",
-              "sourceEventIds": [
-                244,
-                245,
-                248,
-                249,
-                250,
-                317
-              ],
-              "proposition": "该动作是位于两次掉落之间的安装尝试。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q08.T01.R004"
-              ],
-              "answerQuote": "| B | 第一次中断/恢复：组件被放低并转动，操作者重新寻找卡接件位置，随后再次用双手压入。 | 08:24–08:33 | 托盘由竖直转为倾斜/平放，手离开原支点后再回到角部。 |",
-              "reason": "该行虽列出了转动托盘、手部返回角部等具体观察，但对应结论仅为一般的中断与恢复，没有将观察对应到“两次支架掉落之间的安装尝试”。该行源片段实际涉及推车移动、转动及随后取用扳手紧固，不能支持其被解释为固定目标中的支架重新安装。事件317及对照源帧支持的目标动作发生在第一次取回支架之后、第二次掉落之前；候选原证据表没有实际对应这一局部关系的证据行。本项依据支持关系缺失判为0，不由事实项得分或时间门槛推导。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q08.T01.R004",
-                  "lineNumber": 104,
-                  "rawText": "| B | 第一次中断/恢复：组件被放低并转动，操作者重新寻找卡接件位置，随后再次用双手压入。 | 08:24–08:33 | 托盘由竖直转为倾斜/平放，手离开原支点后再回到角部。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 4,
-                  "conclusionId": "B",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " B ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 第一次中断/恢复：组件被放低并转动，操作者重新寻找卡接件位置，随后再次用双手压入。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 48
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 08:24–08:33 ",
-                      "rowCharStart": 49,
-                      "rowCharEnd": 62
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 托盘由竖直转为倾斜/平放，手离开原支点后再回到角部。 ",
-                      "rowCharStart": 63,
-                      "rowCharEnd": 91
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 504,
-                      "end": 513,
-                      "point": false,
-                      "token": "08:24–08:33",
-                      "startToken": "08:24",
-                      "endToken": "08:33",
-                      "rowCharStart": 50,
-                      "rowCharEnd": 61,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 0,
+            "answer": 0.0,
             "time": 0,
-            "support": 0,
-            "total": 0,
+            "total": 0.0,
             "max": 6,
             "maximum": 6
           }
@@ -7069,7 +5448,7 @@
             {
               "id": "Q09-F1",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7085,14 +5464,14 @@
               "value": 0,
               "answerQuote": "提醒前和两次提醒之间，操作者主要用手扶轮座和对位；第二次提醒后才可见工具接近下方轮座并用扳手操作。",
               "reason": "候选未表达第二次提醒前已经将扳手放入连接处，反而称第二次提醒后才可见工具接近并操作。标注事件754和522均记录了第二次提醒之前插入扳手的动作，源帧也显示此前已有扳手接触连接处。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q09-F2",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7108,14 +5487,14 @@
               "value": 0,
               "answerQuote": "第二次新增范围要求：从眼前一处扩到另一处/成对前端的下一处，而不是只重复工具名称。",
               "reason": "候选将追加要求解释为作业位置或范围扩展，未正确表达拿两把扳手。事件523指出应拿两把扳手，事件524的指导原文为“Please take both wrenches.”。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q09-F3",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7130,14 +5509,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选没有明确表达追加提醒后操作者拿取了另一把扳手。关于指导者指出或递来棘轮的描述，不能等同于操作者拿取另一把扳手。事件526明确记录提醒后的拿取动作。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q09-F4",
               "question": "Q09",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7152,8 +5531,8 @@
               "value": 0,
               "answerQuote": "提醒后的实际动作：操作者用银色扳手在下方轮座处调整/紧固，另一手扶住轮支架；随后镜头转向另一处/另一侧前端。",
               "reason": "候选描述了提醒后使用扳手，但没有明确说明放入相关连接处的是随后拿取的另一把扳手，缺失本项要求的工具身份及动作关系。事件760记录了拿取另一把扳手后将其插入连接处的动作。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -7305,93 +5684,12 @@
               "status": "pass",
               "weight": 1,
               "targetDescription": "第二次追加工具要求的指导"
-            },
-            {
-              "id": "Q09-E",
-              "question": "Q09",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "第二次追加工具要求的指导",
-              "sourceEventIds": [
-                524
-              ],
-              "proposition": "该指导新增的要求是两把扳手。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q09.T01.R006"
-              ],
-              "answerQuote": "| D | 第二次新增范围要求：从眼前一处扩到另一处/成对前端的下一处，而不是只重复工具名称。短窗与较长片段分别出现 “both…”“next one”“front edges”类词，词面有误差，但都指向范围扩展；画面也只有一把银色扳手进入明确使用状态。 | 17:25–17:32 | 语音片段不能再可靠听成“两把工具”；之后的工具动作转到相邻的下方前端/下一处。 |",
-              "reason": "该行实际对应第二次追加工具要求，但将指导解释为范围扩展，并否定“两把工具”的解读。源标注524的具体指导是“Please take both wrenches.”，支持新增要求为拿两把扳手，不能支持该行所写的范围扩展结论。因此，该行对固定目标的局部支持关系不成立。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q09.T01.R006",
-                  "lineNumber": 120,
-                  "rawText": "| D | 第二次新增范围要求：从眼前一处扩到另一处/成对前端的下一处，而不是只重复工具名称。短窗与较长片段分别出现 “both…”“next one”“front edges”类词，词面有误差，但都指向范围扩展；画面也只有一把银色扳手进入明确使用状态。 | 17:25–17:32 | 语音片段不能再可靠听成“两把工具”；之后的工具动作转到相邻的下方前端/下一处。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 6,
-                  "conclusionId": "D",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " D ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 第二次新增范围要求：从眼前一处扩到另一处/成对前端的下一处，而不是只重复工具名称。短窗与较长片段分别出现 “both…”“next one”“front edges”类词，词面有误差，但都指向范围扩展；画面也只有一把银色扳手进入明确使用状态。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 128
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 17:25–17:32 ",
-                      "rowCharStart": 129,
-                      "rowCharEnd": 142
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音片段不能再可靠听成“两把工具”；之后的工具动作转到相邻的下方前端/下一处。 ",
-                      "rowCharStart": 143,
-                      "rowCharEnd": 184
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 1045,
-                      "end": 1052,
-                      "point": false,
-                      "token": "17:25–17:32",
-                      "startToken": "17:25",
-                      "endToken": "17:32",
-                      "rowCharStart": 130,
-                      "rowCharEnd": 141,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 0,
+            "answer": 0.0,
             "time": 1,
-            "support": 0,
-            "total": 1,
+            "total": 1.0,
             "max": 6,
             "maximum": 6
           }
@@ -7407,7 +5705,7 @@
             {
               "id": "Q10-F1",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7422,14 +5720,14 @@
               "value": 0,
               "answerQuote": "前次要求：把推车/柜体旋转到桌面水平。",
               "reason": "候选将首次要求写成旋转柜体，未表达把剩余两只托盘放进架内。事件374的指导是“And then put both shelves in the cabinet.”。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q10-F2",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7444,14 +5742,14 @@
               "value": 0,
               "answerQuote": "",
               "reason": "候选没有表达首次放盘要求之后补充了放到底部或尽可能深处的要求。事件380明确说“As deep as they go.”。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q10-F3",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7467,14 +5765,14 @@
               "value": 0,
               "answerQuote": "重复提醒时，操作者手中已是推车两侧长框加上托盘构成的整组组件。",
               "reason": "候选描述的是较晚旋转柜体时握持整组组件的情形，未表达目标重复提醒附近实际拿着支架。事件558标注操作者正在持握支架，事件381在此时重复放入两只托盘的要求；参考帧也显示手中为支架。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             },
             {
               "id": "Q10-F4",
               "question": "Q10",
-              "weight": 1,
+              "weight": 1.25,
               "allowedScores": [
                 0,
                 1
@@ -7490,8 +5788,8 @@
               "value": 0,
               "answerQuote": "随后响应：操作者把整组向桌面侧倾/翻转，并在侧面继续摸到托盘与框端。",
               "reason": "候选所述响应为整组组件侧倾或翻转，没有表达目标提醒后改拿托盘并放入的动作。事件382标注抓取托盘，事件383标注随后装入托盘。",
-              "maximum": 1,
-              "score": 0,
+              "maximum": 1.25,
+              "score": 0.0,
               "status": "fail"
             }
           ],
@@ -7600,94 +5898,12 @@
               "status": "fail",
               "weight": 1,
               "targetDescription": "重复要求放入两只托盘的指导"
-            },
-            {
-              "id": "Q10-E",
-              "question": "Q10",
-              "weight": 1,
-              "allowedScores": [
-                0,
-                1
-              ],
-              "method": "model_binary_evidence_relation",
-              "targetDescription": "重复要求放入两只托盘的指导",
-              "sourceEventIds": [
-                381,
-                393
-              ],
-              "proposition": "该语句重复了将两只托盘放入架内的要求。",
-              "passCondition": "主证据行写出该片段中的具体观察或指导内容，并将其与一条明确结论对应；源片段实际支持这条局部结论。",
-              "zeroCondition": "没有具体观察、只重复结论、解释错片段或源片段不支持所写关系。",
-              "boundary": "只评所引用主片段对该局部结论的支持关系，不重新给整题四条事实打分，也不由T项结果自动推导E项。",
-              "value": 0,
-              "evidenceRowIds": [
-                "Q10.T01.R005"
-              ],
-              "answerQuote": "| C | 重复要求：同一“转到桌面水平”的指导再次出现。 | 12:56–13:03 | 语音再次可辨 “rotate…horizontal on the table”；措辞与前次基本一致。 |",
-              "reason": "该行给出了具体语音并对应一条重复指导的结论，但内容对应较晚的旋转柜体指导。固定目标事件381的原话是“Put both shelves in the cabinet.”，该行没有提供重复要求放入两只托盘的观察或指导，因而未建立固定目标所要求的局部支持关系。",
-              "title": "证据支持",
-              "maximum": 1,
-              "score": 0,
-              "status": "fail",
-              "evidenceRows": [
-                {
-                  "rowId": "Q10.T01.R005",
-                  "lineNumber": 133,
-                  "rawText": "| C | 重复要求：同一“转到桌面水平”的指导再次出现。 | 12:56–13:03 | 语音再次可辨 “rotate…horizontal on the table”；措辞与前次基本一致。 |",
-                  "lineEnding": "\n",
-                  "rowType": "data",
-                  "tableIndex": 1,
-                  "tableRowIndex": 5,
-                  "conclusionId": "C",
-                  "cells": [
-                    {
-                      "columnIndex": 1,
-                      "rawText": " C ",
-                      "rowCharStart": 1,
-                      "rowCharEnd": 4
-                    },
-                    {
-                      "columnIndex": 2,
-                      "rawText": " 重复要求：同一“转到桌面水平”的指导再次出现。 ",
-                      "rowCharStart": 5,
-                      "rowCharEnd": 30
-                    },
-                    {
-                      "columnIndex": 3,
-                      "rawText": " 12:56–13:03 ",
-                      "rowCharStart": 31,
-                      "rowCharEnd": 44
-                    },
-                    {
-                      "columnIndex": 4,
-                      "rawText": " 语音再次可辨 “rotate…horizontal on the table”；措辞与前次基本一致。 ",
-                      "rowCharStart": 45,
-                      "rowCharEnd": 97
-                    }
-                  ],
-                  "intervals": [
-                    {
-                      "start": 776,
-                      "end": 783,
-                      "point": false,
-                      "token": "12:56–13:03",
-                      "startToken": "12:56",
-                      "endToken": "13:03",
-                      "rowCharStart": 32,
-                      "rowCharEnd": 43,
-                      "columnIndex": 3,
-                      "columnHeader": "源录像时间"
-                    }
-                  ]
-                }
-              ]
             }
           ],
           "scores": {
-            "answer": 0,
+            "answer": 0.0,
             "time": 0,
-            "support": 0,
-            "total": 0,
+            "total": 0.0,
             "max": 6,
             "maximum": 6
           }

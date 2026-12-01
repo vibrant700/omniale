@@ -6,25 +6,24 @@
 
 ## 当前公开结果
 
-当前页面展示 **GPT-6.2-Sol · xhigh + Codex，60／100** 与 **DeepSeek v4.1 Flash · max + Codex，32／100**，可在同页切换查看原始交付与逐项评分，默认展示Sol。
+当前页面展示 **GPT-6.2-Sol · xhigh + Codex，59.25／100** 与 **DeepSeek v4.1 Flash · max + Codex，32／100**，可在同页切换查看原始交付与逐项评分，默认展示Sol。
 
 | 项目 | GPT-6.2-Sol xhigh | DeepSeek v4.1 Flash max |
 |---|---:|---:|
-| 回答事实 | 25／40 | 12／40 |
+| 回答事实 | 31.25／50 | 15／50 |
 | 时间定位 | 8／10 | 7／10 |
-| 证据支持 | 7／10 | 3／10 |
 | 手册图文 | 20／40 | 10／40 |
 | M02 关键问题覆盖度 | 4／10（2项通过） | 4／10（2项通过） |
 | M04 操作可执行性 | 8／10（4项通过） | 4／10（2项通过） |
 | M07 标注教学价值 | 6／10（3项通过） | 2／10（1项通过） |
 | M08 过程表达清晰度 | 2／10（1项通过） | 0／10（0项通过） |
-| 总分 | **60／100** | **32／100** |
+| 总分 | **59.25／100** | **32／100** |
 
-当前协议为 `2.7-all-atomic-60-40-legacy-evidence`：40条事实、10个时间项、10个证据支持项、20个手册图文项，共80个0/1判断。事实、时间、支持每项1分，手册每项2分；`总分 = ΣF + ΣT + ΣE + 2×ΣM`。各题最高6分，手册四组各10分。不使用partial、错误单位、整体等级或关键错误归零。完整40条事实、20条手册条件、计分边界与设计依据见公开的 `SCORING.zh-CN.md`。
+当前协议为 `2.8-atomic-answer50-time10-manual40`：40条事实、10个时间项、20个手册图文项，共70个0/1判断。事实每项1.25分、时间每项1分、手册每项2分；`总分 = 1.25×ΣF + ΣT + 2×ΣM`。各题最高6分（回答5分＋时间1分），手册四组各10分。不使用partial、错误单位、整体等级或关键错误归零。完整40条事实、20条手册条件、计分边界与设计依据见公开的 `SCORING.zh-CN.md`。
 
-主评GPT-6.1-Sol（high）依据原数据集标注与源画面，判断90分的事实语义、证据关系和手册图文；既有Gemini 3.1 Pro Preview源音频听音观察作辅助，冲突时以原标注为准。脚本确定10分的时间命中，并做结构、固定权重、资源与已声明哈希检查和汇总，不另计分。二元分数仍包含模型内容判断；权重与通过门槛是设计选择，未进行真人跟做或音视频输入消融。
+主评GPT-6.1-Sol（high）依据原数据集标注与源画面，判断90分的事实语义和手册图文；既有Gemini 3.1 Pro Preview源音频听音观察作辅助，冲突时以原标注为准。脚本确定10分的时间命中，并做结构、固定权重、资源与已声明哈希检查和汇总，不另计分。二元分数仍包含模型内容判断；权重与通过门槛是设计选择，未进行真人跟做或音视频输入消融。
 
-当前两次实际提交没有唯一主证据或20秒长度要求，时间项从每题原始证据表“源录像时间”列的全部明确区间匹配：任一区间覆盖固定事件中点（端点各容差1秒）即为1。多区间、宽区间更易命中；Sol Q04及DeepSeek Q03/Q04存在超过20秒的命中区间。当前结果没有套用未来单一主区间的20秒门槛，公开题面、模板、题包保留实际受测版本。证据支持另行检查片段中的具体观察能否支持所写局部结论，不由时间命中自动给分。
+当前两次实际提交没有唯一主证据或20秒长度要求，时间项从每题原始证据表“源录像时间”列的全部明确区间匹配：任一区间覆盖固定事件中点（端点各容差1秒）即为1。公式为 `s−δ≤m≤e+δ`：`s,e`来自Agent提交，`m=(a+b)/2`来自HoloAssist标注真值区间`[a,b]`，`δ=1秒`是评测设定的容差。多区间、宽区间更易命中；Sol Q04及DeepSeek Q03/Q04存在超过20秒的命中区间。当前结果没有套用未来单一主区间的20秒门槛，公开题面、模板、题包保留实际受测版本。证据描述保留为答题内容和判分依据，不独立重复计分。
 
 | 运行基本情况 | GPT-6.2-Sol xhigh | DeepSeek v4.1 Flash max |
 |---|---:|---:|
@@ -42,16 +41,16 @@
 
 发布文件位于 `docs/assembly-manual/`，布局名仍为report-v2，URL不变。页面按委托、输入资料、评分规则、受测结果和实际交付组织；交付、十题评分和20项手册判定可在同一结果区域查看。
 
-- `index.html`、`case.css`、`app.js`：展示界面与交互，资源缓存标记为 `atomic-6040-20261201`。
+- `index.html`、`case.css`、`app.js`：展示界面与交互，缓存标记随界面更新。
 - `data-v2.json`：保留文件名，当前 `schemaVersion` 为3。顶层包含 `source`、`scoring`、`defaultSystem` 和 `systems`；默认 `sol62-xhigh`，当前公开两个结果。
-- `scoring.weights`：`{answer:40,time:10,support:10,manual:40}`；逐题含四个事实项、一个T和一个E，`scores`为 `answer/time/support/total`，每题满分6分。`result.groups`以同样四组汇总。
+- `scoring.weights`：`{answer:50,time:10,manual:40}`；逐题含四个事实项和一个T，`scores`为 `answer/time/total`，每题满分6分。`result.groups`以同样三组汇总。
 - `systems[systemId].manual`：`items`保存20个固定ID的0/1判断、权重2、页码与图文依据；`dimensions`每组固定5个 `itemIds`，通过数乘2，满分10分。原始 `delivery` 与非计分 `deliveryChecks` 分别保存下载资源和交付检查。
 - `execution-v2.json`：保留原有运行数据与schema 2，按相同 `systems[systemId]` 键组织统计和步骤；节选保留原始 `itemId`，不公开未审核原始运行日志。
 - `TASK.zh-CN.md`、`questions.md`、`answers-template.md`：实际受测委托与模板；`SCORING.zh-CN.md`为当前完整评分说明。
 - `public-task.zip`：实际受测题面、问题、空白模板、录像下载说明及来源许可，不含标答、评分材料或大体积录像。
 - `results/sol62-xhigh/`、`results/deepseek41flash-max/`：各自原始 `manual.pdf`、`manual.docx`、`answers.md`、`editable-delivery.zip`，以及 `pages/`和 `review/`预览；原交付不随评分更新改写。
 
-`docs/assembly-manual/`的数据是公开展示的权威来源，`cases/`不重复保存另一份公开结果。界面源文件位于 `report-v2-template/{index.html,case.css,app.js}`。`build_report_v2.py`验证schema 3评分数据、schema 2运行数据、80项0/1值、固定权重、汇总、资源路径与已声明资产哈希，再恢复模板，不调用API或改写分数。
+`docs/assembly-manual/`的数据是公开展示的权威来源，`cases/`不重复保存另一份公开结果。界面源文件位于 `report-v2-template/{index.html,case.css,app.js}`。`build_report_v2.py`验证schema 3评分数据、schema 2运行数据、70项0/1值、固定权重、汇总、资源路径与已声明资产哈希，再恢复模板，不调用API或改写分数。
 
 在仓库根目录运行：
 

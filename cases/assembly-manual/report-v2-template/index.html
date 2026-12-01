@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
-  <meta name="description" content="OmniALE装配录像理解与图解手册：80个0/1原子项，问题与证据60分、手册40分。查看Sol 60分与DeepSeek 32分的真实交付及详细依据。">
+  <meta name="description" content="OmniALE装配录像理解与图解手册：70个0/1原子项，问题与证据60分、手册40分。查看Sol 59.25分与DeepSeek 32分的真实交付及详细依据。">
   <meta property="og:title" content="装配录像理解与图解手册 · OmniALE">
   <meta property="og:description" content="18分31秒音视频 → 十题回答 → 可用的图解操作手册。查看真实交付与详细评分。">
   <meta property="og:image" content="https://vibrant700.github.io/omniale/assembly-manual/assets/poster.jpg">
   <title>装配录像理解与图解手册 · OmniALE</title>
-  <link rel="stylesheet" href="case.css?v=atomic-dropdowns-20261201">
+  <link rel="stylesheet" href="case.css?v=atomic-501040-20261201">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%23255750'/%3E%3Ctext x='12' y='46' font-size='42' fill='white'%3Ea%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -45,29 +45,27 @@
 
   <section id="scoring" class="section">
     <div class="section-heading"><h2><span>02</span>评分标准</h2><a href="SCORING.zh-CN.md">完整评分说明 ↗</a></div>
-    <p>固定80个原子项，只判0或1。问题与证据占60分，最终手册占40分；每一分都能追溯到具体要求和交付依据。</p>
-    <div class="formula">总分 <span>＝</span> 回答 <b>40</b> <span>＋</span> 时间 <b>10</b> <span>＋</span> 支持 <b>10</b> <span>＋</span> 手册 <b>40</b></div>
+    <p>固定70个原子项，只判0或1。问题与证据占60分，最终手册占40分；每一分都能追溯到具体要求和交付依据。</p>
+    <div class="formula">总分 <span>＝</span> 回答 <b>50</b> <span>＋</span> 时间 <b>10</b> <span>＋</span> 手册 <b>40</b></div>
     <div class="table-wrap"><table class="metric-overview"><thead><tr><th>项目</th><th>计分</th><th>怎样判断</th><th>为什么检查</th></tr></thead><tbody>
-      <tr><td><a href="#rubric-facts" data-open-rubric="rubric-facts"><b>回答事实</b> ↓</a></td><td class="num">40项×1＝40分</td><td>模型逐条对照原标注。明确表达正确对象、动作或关系得1；缺失、错误或未消解的直接矛盾得0。</td><td>检查是否理解事件，允许等价表达，不按关键词命中给分。</td></tr>
+      <tr><td><a href="#rubric-facts" data-open-rubric="rubric-facts"><b>回答事实</b> ↓</a></td><td class="num">40项×1.25＝50分</td><td>模型逐条对照原标注。明确表达正确对象、动作或关系得1；缺失、错误或未消解的直接矛盾得0。</td><td>检查是否理解事件，允许等价表达，不按关键词命中给分。</td></tr>
       <tr><td><a href="#rubric-time" data-open-rubric="rubric-time"><b>时间定位</b> ↓</a></td><td class="num">10项×1＝10分</td><td>脚本从原答源时间列提取区间。固定参考事件的中点落在任一区间内得1，区间两端各允许1秒误差。</td><td>检查能否在长录像里找到事件；与结论是否解释正确分开计算。</td></tr>
-      <tr><td><a href="#rubric-support" data-open-rubric="rubric-support"><b>证据支持</b> ↓</a></td><td class="num">10项×1＝10分</td><td>模型检查具体画面或语音观察是否支持对应局部结论。实际支持得1；空泛、错读或不支持得0。</td><td>检验推理是否有来源，避免“答案正确但引用无关”的情况。</td></tr>
       <tr><td><a href="#rubric-manual" data-open-rubric="rubric-manual"><b>手册原子项</b> ↓</a></td><td class="num">20项×2＝40分</td><td>模型逐页对照固定图文条件，满足得1再乘2分；正文提名不能代替图内正确指认。</td><td>检查理解是否转化为可查阅的操作要求、有效标注和过程说明。</td></tr>
     </tbody></table></div>
     <p class="note"><b>确定性计分10分，模型二元判断90分。</b>脚本另外校验0/1值、字段、文件哈希并汇总，但这些检查不另计分。二元化使判断边界明确，不等于全部变成客观测量。</p>
-    <article class="rubric-block"><h3>2.1 问题与证据 <span>每题6分 · 十题60分</span></h3><p>每题四条不同事实各1分，时间和证据支持各1分。六项独立判断：时间命中但解释错误，可以时间得1、支持得0；某条事实错误也不自动否定其他有依据的结论。</p><p>例如“两把扳手”的要求、提醒前是否已使用工具、提醒后是否补取另一把，是不同命题。每项保留原答引用及标注依据；四条事实是预先固定的代表性要求，不追加未列出的扣分。</p><details class="disclosure compact"><summary>时间匹配原理与本页采用的口径</summary><p>以原标注事件起止时间的中点为固定锚点，检查原答时间区间是否覆盖该点，容差为±1秒。采用中点匹配，便于保留必要上下文，也避免用区间重合比例惩罚较短事件。</p><p>本页两组提交允许每题多段证据，未要求唯一主区间，也未设20秒上限；评分直接使用其原时间列，不替模型裁剪或补写。Sol的Q04、DeepSeek的Q03和Q04依靠超过20秒的区间命中。较宽或较多区间更容易命中，因此这10分只代表固定事件的时间覆盖，不证明语义解释正确。</p></details></article>
+    <article class="rubric-block"><h3>2.1 问题与证据 <span>每题6分 · 十题60分</span></h3><p>每题四条不同事实各1.25分，时间定位1分。五项独立判断，均只判0或1再乘权重；某条事实错误不自动否定其他事实。证据描述用于追溯回答依据，不另设重复的语义支持分。</p><p>例如“两把扳手”的要求、提醒前是否已使用工具、提醒后是否补取另一把，是不同命题。每项保留原答引用及标注依据；四条事实是预先固定的代表性要求，不追加未列出的扣分。</p><details class="disclosure compact"><summary>时间匹配原理与本页采用的口径</summary><p>以原标注事件起止时间的中点为固定锚点，检查原答时间区间是否覆盖该点。完整公式：<code>s−δ ≤ (a+b)/2 ≤ e+δ</code>。</p><div class="table-wrap"><table><thead><tr><th>量</th><th>来自哪里</th><th>性质</th></tr></thead><tbody><tr><td><code>a、b</code></td><td>HoloAssist目标事件的标注起止时间</td><td>标注真值</td></tr><tr><td><code>(a+b)/2</code></td><td>由标注起止时间计算的事件中点</td><td>真值派生的比较锚点</td></tr><tr><td><code>s、e</code></td><td>Agent在原答“源录像时间”列提交的区间起点、终点</td><td>被测输出</td></tr><tr><td><code>δ＝1秒</code></td><td>评测协议规定的端点容差</td><td>评测参数</td></tr></tbody></table></div><p>例如标注为40–44秒，中点42秒；Agent交41–43秒，则40 ≤ 42 ≤ 44，时间项通过。这里只检查是否覆盖中点，不衡量预测区间边界与标注边界有多接近。</p><p>本页两组提交允许每题多段证据，未要求唯一主区间，也未设20秒上限；评分直接使用其原时间列，不替模型裁剪或补写。Sol的Q04、DeepSeek的Q03和Q04依靠超过20秒的区间命中。较宽或较多区间更容易命中，因此这10分只代表固定事件的时间覆盖，不证明语义解释正确。</p></details></article>
     <p class="note rubric-hint">点击下方分类列出全部小项，再点击具体小项查看得1条件、得0条件与判断方式。所有模型使用同一套标准。</p>
-    <details class="disclosure rubric-group" id="rubric-facts"><summary>回答事实 · 40项 · 40分 <span>展开全部小项</span></summary><div id="rubric-facts-list"></div></details>
+    <details class="disclosure rubric-group" id="rubric-facts"><summary>回答事实 · 40项 · 50分 <span>展开全部小项</span></summary><div id="rubric-facts-list"></div></details>
     <details class="disclosure rubric-group" id="rubric-time"><summary>时间定位 · 10项 · 10分 <span>展开全部小项</span></summary><div id="rubric-time-list"></div></details>
-    <details class="disclosure rubric-group" id="rubric-support"><summary>证据支持 · 10项 · 10分 <span>展开全部小项</span></summary><div id="rubric-support-list"></div></details>
     <article class="rubric-block"><h3>2.2 手册 <span>20项 · 四组各10分</span></h3><div class="table-wrap"><table><thead><tr><th>分组</th><th>满分</th><th>固定检查内容</th></tr></thead><tbody id="rubric-dimensions"></tbody></table></div><p><b>手册分＝通过项数×2。</b>每组五项只用于汇总，不再按整体印象或问题严重性分档。每项给出通过条件、范围边界、实际页码和图文依据；同一计分命题只列一次。</p><p class="note">例如“发生两次掉落”与“两次之间有安装尝试”分别检查次数和顺序，不能由一项失败推导另一项失败。可编辑、导出一致和基本可读性作为交付检查，不另计分。全部20项条件可在下方展开；各模型的实际判定见“测试结果 → 手册20项”。</p></article>
     <details class="disclosure rubric-group" id="rubric-manual"><summary>手册原子项 · 20项 · 40分 <span>展开全部小项</span></summary><div id="rubric-manual-list"></div></details>
-    <details class="disclosure"><summary>事实依据、评委分工与指标原理</summary><p>事实依据来自<a href="https://holoassist.github.io/" target="_blank" rel="noopener">HoloAssist</a>的动作、错误、纠正、Conversation转录、源时间及关联关系，并对照源画面。GPT-6.1-Sol（high）完成语义及图文的0/1判定；Gemini 3.1 Pro Preview既有源音频观察只作辅助。主评不接收历史分数或旧评语，手册20项另经一次逐项复核。</p><p>四部分分别对应理解、定位、证据支持和交付转化，避免一项总括分掩盖具体问题。这套量表针对本任务制定，权重和时间容差属于设计选择；它衡量列出的要求，不是对全部文档质量或真实培训效果的穷尽验证。未进行真人跟做或单模态消融。</p></details>
+    <details class="disclosure"><summary>事实依据、评委分工与指标原理</summary><p>事实依据来自<a href="https://holoassist.github.io/" target="_blank" rel="noopener">HoloAssist</a>的动作、错误、纠正、Conversation转录、源时间及关联关系，并对照源画面。GPT-6.1-Sol（high）完成语义及图文的0/1判定；Gemini 3.1 Pro Preview既有源音频观察只作辅助。主评不接收历史分数或旧评语，手册20项另经一次逐项复核。</p><p>三部分分别对应理解、定位和交付转化，避免一项总括分掩盖具体问题。这套量表针对本任务制定，权重和时间容差属于设计选择；它衡量列出的要求，不是对全部文档质量或真实培训效果的穷尽验证。未进行真人跟做或单模态消融。</p></details>
   </section>
 
   <section id="results" class="section">
     <h2><span>03</span>测试结果</h2>
     <p>下表对应实际完成的运行与原始交付。选择模型后，交付预览、逐题评分、手册问题和执行过程同步切换。</p>
-    <div class="table-wrap"><table class="results-table"><thead><tr><th>模型与框架</th><th>总分 /100</th><th>回答 /40</th><th>时间 /10</th><th>支持 /10</th><th>手册 /40</th><th>详细结果</th></tr></thead><tbody id="systems-table"><tr><td colspan="7">正在载入结果…</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="results-table"><thead><tr><th>模型与框架</th><th>总分 /100</th><th>回答 /50</th><th>时间 /10</th><th>手册 /40</th><th>详细结果</th></tr></thead><tbody id="systems-table"><tr><td colspan="6">正在载入结果…</td></tr></tbody></table></div>
     <p class="note">原始交付保留原样；全部按固定0/1原子项计分。窄屏可左右滑动表格查看分项。</p>
     <div class="selection-bar"><label for="result-system">当前查看</label><select id="result-system" disabled></select><span id="system-status" aria-live="polite">正在载入…</span></div>
     <div id="run-config" class="run-config"></div>
@@ -77,7 +75,7 @@
       <div class="manual-toolbar"><label for="manual-page">手册页面</label><select id="manual-page"></select><div class="page-arrows"><button id="prev-page" aria-label="上一页">←</button><span id="page-label" aria-live="polite"></span><button id="next-page" aria-label="下一页">→</button></div></div>
       <figure class="manual-preview"><a id="page-full" href="#" target="_blank" rel="noopener"><img id="manual-image" alt="实际提交的手册" width="990" height="1400"></a><figcaption>原始交付保持原样；点击页面可查看大图。</figcaption></figure>
     </div>
-    <div id="pane-qa" class="tab-panel" role="tabpanel" aria-labelledby="tab-qa" hidden><div class="panel-heading"><h3>逐题回答与判分</h3><p>每题6分＝四条事实各1分＋时间1分＋支持1分。展开查看完整原答、每项0/1判定及其实际依据。</p></div><div id="qa-summary" class="table-wrap"></div><div id="qa-list"></div></div>
+    <div id="pane-qa" class="tab-panel" role="tabpanel" aria-labelledby="tab-qa" hidden><div class="panel-heading"><h3>逐题回答与判分</h3><p>每题6分＝四条事实各1.25分＋时间1分。展开查看完整原答、每项0/1判定及其实际依据。</p></div><div id="qa-summary" class="table-wrap"></div><div id="qa-list"></div></div>
     <div id="pane-manual" class="tab-panel" role="tabpanel" aria-labelledby="tab-manual" hidden><div class="panel-heading"><h3>手册20个固定原子项</h3><p id="manual-score-intro"></p></div><div id="manual-score-table" class="table-wrap"></div><div id="manual-errors"></div></div>
   </section>
 
@@ -88,6 +86,6 @@
   <footer><div><a href="../">← OmniALE案例目录</a><a href="data-v2.json">完整公开评分数据 ↗</a><a href="https://github.com/vibrant700/omniale/tree/main/cases/assembly-manual">案例源码 ↗</a></div><p>素材：<a href="https://holoassist.github.io/">HoloAssist</a> · z057-june-28-22-rashult_assemble · 公开变调版本 · <a href="CDLA-Permissive-2.0.txt">CDLA-Permissive-2.0</a>。案例改编与评分不表示经过原数据集作者审核。</p></footer>
 </main>
 <div id="load-error" role="alert" hidden></div>
-<script src="app.js?v=atomic-dropdowns-20261201"></script>
+<script src="app.js?v=atomic-501040-20261201"></script>
 </body>
 </html>

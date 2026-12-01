@@ -4,13 +4,14 @@ No private run files or API calls are needed. This script does not change scores
 """
 import hashlib
 import json
+import math
 import shutil
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parent
 SITE = CASE.parents[1] / 'docs' / 'assembly-manual'
-VERSION = '2.7-all-atomic-60-40-legacy-evidence'
-WEIGHTS = {'answer': 40, 'time': 10, 'support': 10, 'manual': 40}
+VERSION = '2.8-atomic-answer50-time10-manual40'
+WEIGHTS = {'answer': 50, 'time': 10, 'manual': 40}
 QUESTION_IDS = {f'Q{i:02d}' for i in range(1, 11)}
 DIMENSION_IDS = ('M02', 'M04', 'M07', 'M08')
 REFERENCES = {
@@ -45,11 +46,24 @@ def indexed(items, expected_ids, label):
     return by_id
 
 
+def quarter_score(value, label):
+    """Scores use exact quarters, so equality needs no rounding tolerance."""
+    assert type(value) in (int, float), label
+    assert value >= 0, label
+    if type(value) is float:
+        assert math.isfinite(value) and (value * 4).is_integer(), label
+    return value
+
+
+def score_display(value):
+    return f'{value:g}'
+
+
 def binary(item, expected_id, weight):
     assert item['id'] == expected_id, expected_id
     assert type(item['value']) is int and item['value'] in (0, 1), expected_id
-    assert item['weight'] == item['maximum'] == weight, expected_id
-    assert item['score'] == item['value'] * weight, expected_id
+    assert quarter_score(item['weight'], expected_id) == quarter_score(item['maximum'], expected_id) == weight, expected_id
+    assert quarter_score(item['score'], expected_id) == item['value'] * weight, expected_id
     assert item['status'] == ('pass' if item['value'] else 'fail'), expected_id
     assert item['reason'].strip(), expected_id
     return item['score']
@@ -85,12 +99,12 @@ def validate_report():
     scoring = data['scoring']
     assert scoring['version'] == VERSION
     assert scoring['weights'] == WEIGHTS
-    assert scoring['maximum'] == 100 and scoring['atomsCount'] == 80
+    assert scoring['maximum'] == 100 and scoring['atomsCount'] == 70
     assert scoring['allowedAtomValues'] == [0, 1]
     assert scoring['deterministicPoints'] == 10 and scoring['modelJudgedPoints'] == 90
     assert scoring['qa'] == {
-        'questionsCount': 10, 'answerAtomsPerQuestion': 4, 'perAnswerAtom': 1,
-        'timeAtomsPerQuestion': 1, 'supportAtomsPerQuestion': 1, 'perQuestion': 6,
+        'questionsCount': 10, 'answerAtomsPerQuestion': 4, 'perAnswerAtom': 1.25,
+        'timeAtomsPerQuestion': 1, 'perQuestion': 6,
     }
     assert scoring['manual'] == {
         'perAtom': 2, 'atomsCount': 20, 'dimensions': 4,
@@ -115,18 +129,17 @@ def validate_report():
         for question_id, question in questions.items():
             facts = indexed(question['qaChecks'],
                             {f'{question_id}-F{i}' for i in range(1, 5)}, question_id)
-            answer = sum(binary(item, item_id, 1) for item_id, item in facts.items())
+            answer = sum(binary(item, item_id, 1.25) for item_id, item in facts.items())
             evidence = indexed(question['evidenceChecks'],
-                               {question_id + '-T', question_id + '-E'}, question_id)
+                               {question_id + '-T'}, question_id)
             time = binary(evidence[question_id + '-T'], question_id + '-T', 1)
-            support = binary(evidence[question_id + '-E'], question_id + '-E', 1)
             validate_time(evidence[question_id + '-T'], question_id, data['source']['duration'])
             scores = question['scores']
-            expected = {'answer': answer, 'time': time, 'support': support,
-                        'total': answer + time + support}
-            assert all(type(scores[k]) is int and scores[k] == v for k, v in expected.items()), question_id
+            expected = {'answer': answer, 'time': time, 'total': answer + time}
+            assert set(scores) == set(expected) | {'max', 'maximum'}, question_id
+            assert all(quarter_score(scores[k], question_id) == v for k, v in expected.items()), question_id
             assert scores['maximum'] == scores['max'] == 6, question_id
-            for group in ('answer', 'time', 'support'):
+            for group in ('answer', 'time'):
                 group_sums[group] += expected[group]
 
         manual = system['manual']
@@ -145,10 +158,10 @@ def validate_report():
             assert dimension['itemIds'] == fixed_ids, dim_id
             passed = sum(items[item_id]['value'] for item_id in fixed_ids)
             assert dimension['passedCount'] == passed, dim_id
-            assert dimension['score'] == passed * 2, dim_id
+            assert quarter_score(dimension['score'], dim_id) == passed * 2, dim_id
             assert dimension['weight'] == dimension['maximum'] == dimension['max'] == 10, dim_id
         manual_score = sum(item['score'] for item in items.values())
-        assert manual['score'] == manual_score == sum(d['score'] for d in dimensions.values()), key
+        assert quarter_score(manual['score'], key) == manual_score == sum(d['score'] for d in dimensions.values()), key
         assert manual['maximum'] == 40, key
         group_sums['manual'] = manual_score
 
@@ -157,11 +170,11 @@ def validate_report():
         assert set(result['groups']) == set(WEIGHTS), key
         for group, maximum in WEIGHTS.items():
             value = result['groups'][group]
-            assert type(value['score']) is int and value['score'] == group_sums[group], (key, group)
+            assert quarter_score(value['score'], (key, group)) == group_sums[group], (key, group)
             assert value['maximum'] == maximum, (key, group)
-            assert value['scoreDisplay'] == str(value['score']), (key, group)
-        assert type(result['score']) is int and result['score'] == sum(group_sums.values()), key
-        assert result['scoreDisplay'] == str(result['score']), key
+            assert value['scoreDisplay'] == score_display(value['score']), (key, group)
+        assert quarter_score(result['score'], key) == sum(group_sums.values()), key
+        assert result['scoreDisplay'] == score_display(result['score']), key
 
         delivery = system['delivery']
         assert delivery['pages'] == len(delivery['pageImages']) == len(delivery['pageTopics']), key
@@ -174,7 +187,7 @@ def validate_report():
         for path in (delivery['pageImages'] + [delivery['answers'], delivery['report']]
                      + [i['src'] for i in manual.get('reviewImages', [])]):
             asset(path)
-        print(f"{key}: {result['scoreDisplay']}/100, 80 binary items, {delivery['pages']} pages; validated")
+        print(f"{key}: {result['scoreDisplay']}/100, 70 binary items, {delivery['pages']} pages; validated")
     return data
 
 
