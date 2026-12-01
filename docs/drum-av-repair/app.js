@@ -63,7 +63,7 @@ function renderRegion() {
     [number(r.scores.total), '本段得分 / 18'],
     [number(r.scores.correspondence), '演奏与声音对应 / 10'],
     [number(r.scores.blending), '自然衔接 / 4'],
-    [number(r.scores.quality), '同源音色与伪影 / 4']
+    [number(r.scores.quality), '音频制作质量 / 4']
   ].map(([v,k]) => `<div><strong>${v}</strong><span>${k}</span></div>`).join('');
   $('#region-analysis').replaceChildren(...r.analysis.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
   document.querySelectorAll('[data-region]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.region) === selected ? 'true' : 'false'));
@@ -143,4 +143,4 @@ function tick() {
   }
   requestAnimationFrame(tick);
 }
-fetch('assets/case-data.json?v=20261128g', { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(data => { caseData = data; setMode('independent'); renderRegion(); tick(); }).catch(() => { status.textContent = '对照数据加载失败，请刷新页面。'; });
+fetch('assets/case-data.json?v=20261201', { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(data => { caseData = data; setMode('independent'); renderRegion(); tick(); }).catch(() => { status.textContent = '对照数据加载失败，请刷新页面。'; });

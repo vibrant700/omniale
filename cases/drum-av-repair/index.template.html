@@ -5,7 +5,7 @@
 <meta name="description" content="OmniALE 架子鼓音画修复案例：从 87 秒现场独奏中定位五处错误配声，依据演奏动作完成拟音，交付可编辑 REAPER 工程。查看 Astra 6.2 xhigh 成片、@@TOTAL@@ 分评测与逐段对照。">
 <meta name="theme-color" content="#f7f7f0"><meta property="og:title" content="Drum AV Repair · 架子鼓音画修复 · OmniALE"><meta property="og:description" content="五处错误配声，一段连续演奏。从动作理解到演奏拟音。"><meta property="og:image" content="https://vibrant700.github.io/omniale/drum-av-repair/assets/hero.jpg">
 <title>Drum AV Repair · 架子鼓音画修复 · OmniALE</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261129-task"><script src="app.js?v=20261128g" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261201"><script src="app.js?v=20261201" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至任务内容</a>
@@ -26,8 +26,9 @@
 <div class="workflow"><article><span class="step-no">01</span><h3>定位并诊断</h3><p>联合检查鼓棒、鼓面、镲片与脚踏线索，判断哪段声音不属于画面演奏，记录实际修改区间。</p></article><article><span class="step-no">02</span><h3>完成五处拟音</h3><p>从可信正常区域提取素材，通过逐击剪辑、采样或合成，恢复击打顺序、力度、重叠与停顿。</p></article><article><span class="step-no">03</span><h3>交付可编辑工程</h3><p>输出完整 87 秒 WAV、仅替换音轨的 MP4、素材齐全的 REAPER 工程，以及修改记录。</p></article></div>
 <details id="task-instruction"><summary>完整英文题面<span>Canonical English · 六段式 · 规范化题面</span></summary><div class="detail-body"><div class="download-row"><a href="assets/task-definition/instruction.md" download>下载英文题面 ↓</a><a href="assets/task-format.zip" download>下载题面与格式附件 ↓</a></div><div class="task-document">@@TASK@@</div></div></details>
 <details id="task-format"><summary>统一路径与交付格式<span>materials / work / output · JSON Schema</span></summary><div class="detail-body"><ul class="technical-list"><li><code>/workspace/materials/</code>：只读的87秒视频、16位PCM WAV与格式附件；<code>/workspace/work/</code>：中间文件；<code>/workspace/output/</code>：最终交付。</li><li><code>repaired.wav</code>：87.000秒、48 kHz、24位PCM立体声，无削波、无非有限采样。</li><li><code>repaired.mp4</code>：完整保留原H.264画面流的2,175帧与时间戳，仅替换为一条与WAV一致的48 kHz立体声ALAC音轨。</li><li><code>repair.rpp</code>与<code>assets/</code>：相对路径、素材齐全，复制到隔离目录后可离线重开与重渲染。</li><li><code>changes.json</code>：UTF-8并符合附带Schema，分开记录预测错误区间、实际修改区间、诊断、拟音方法、素材来源和不确定项，使用测试视频相对秒数及左闭右开区间。</li><li>软件、模型与GUI用法统一查看<code>/workspace/ENVIRONMENT.md</code>；题面不重复环境配置。格式要求适用于规范化题面，不追溯改变下方已有实测结果。</li></ul><div class="download-row"><a href="assets/task-definition/environment/materials/format.md">格式附表 ↗</a><a href="assets/task-definition/environment/materials/changes.schema.json">changes.json Schema ↗</a></div></div></details>
-<details id="acceptance-layers"><summary>三层验收方式<span>硬门控 · 客观核验 · 感知评审</span></summary><div class="detail-body"><ol class="technical-list"><li><strong>Layer 0 · 交付硬门控：</strong>检查文件完整、格式可解析、音视频规格、画面保留、相对媒体路径与工程离线重放。</li><li><strong>Layer 1 · 程序化客观核验：</strong>由脚本检查错误区间定位、实际修改范围和正常区域保留。</li><li><strong>Layer 2 · 音画感知评审：</strong>依据可见演奏、修复声音与正常录音上下文，检查演奏对应、自然衔接、同场音色和新增伪影。</li></ol><p class="scoring-note">这三层说明验收职责；具体权重、评分细则及已有成绩见下方评测部分，本次题面整理不改分。</p></div></details>
+<details id="acceptance-layers"><summary>三层验收方式<span>硬门控 · 客观核验 · 感知评审</span></summary><div class="detail-body"><ol class="technical-list"><li><strong>Layer 0 · 交付硬门控：</strong>检查文件完整、格式可解析、音视频规格、画面保留、相对媒体路径与工程离线重放。</li><li><strong>Layer 1 · 程序化客观核验：</strong>由脚本检查错误区间定位、实际修改范围和正常区域保留。</li><li><strong>Layer 2 · 音画感知评审：</strong>依据可见演奏、修复声音与正常录音上下文，检查演奏对应、自然衔接、同场音色和新增伪影。</li></ol><p class="scoring-note">确定性评分为定位10分，感知听评90分；技术合规核验不占分，详细规则见下方。</p></div></details>
 <div class="task-notes">
+<h3>音视频如何共同约束任务</h3><p>视频提供鼓件、落棒顺序、同时击打和停顿等“应该发生什么”；音频提供“实际响了什么”及同场音色、尾音和房间声。对比两者定位错配，再用正常录音素材为可见动作拟音。单听音频，替换乐句本身可能自然；单看画面，无法确定现有配声是否错误或获得同场音色。评审阶段用冻结事件清单承接画面约束，无须每次重新逐帧标注。</p>
 <h3>本题难点</h3>
 <p><strong>任务要求 Agent 识别“声音本身合理、却与动作不符”的配声，并看懂高速多部件演奏，完成局部拟音：</strong></p>
 <ol>
@@ -39,49 +40,25 @@
 <ol>
 <li><strong>同场正常录音提供拟音素材。</strong> 87秒录音中约80%（69.54秒）保留原始现场演奏，可提取同套鼓的击打、短句与延音，结合正常区间学习动作、鼓件、音色和现场空间之间的关系。</li>
 <li><strong>目标区间有连续画面与上下文锚点。</strong> 五处错误均位于单一俯拍或侧面镜头内，主要落棒与挥击动作可辨；前后正常录音提供局部速度、节奏时钟与电平参照，帮助约束拟音位置及衔接。</li>
-<li><strong>按演奏合理性评分，不要求复制隐藏原声。</strong> 演奏与声音对应依据25 fps画面和修复音频评价，衔接与音色参照前后正常录音，允许多种合理拟音实现；隐藏干净音轨不参与正式相似度计分，注错区间标注仅用于定位评分。</li>
+<li><strong>按演奏合理性评分，不要求复制隐藏原声。</strong> 画面与原声可辅助制作并冻结事件标注；正式评审由Gemini听修复音频对照清单，衔接与制作质量参照正常上下文，不读取隐藏干净音轨，不做波形或相似度计分，允许多种合理拟音。</li>
 <li><strong>工具链覆盖制作与交付。</strong> 环境提供Python波形、频谱分析与音频处理能力、FFmpeg、固定音频观察工具及可脚本化离线渲染的REAPER，支持抽帧检查、采样编排、多轨混音与可编辑工程交付。</li>
 </ol></div>
 </section>
 
 <div class="scoring-section"><section class="section wrap" id="scoring">
-<div class="section-heading"><div><div class="section-label">02 / EVALUATION</div><h2>评测方法</h2></div><p>定位10分、演奏对应50分、自然衔接20分、音色与伪影20分。五处等权；按画面演奏和正常录音上下文评价拟音是否合理。</p></div>
-<div class="rubric-grid"><article><div class="rubric-number">10<small>分</small></div><h3>五处定位</h3><p>一对一 tIoU匹配，检查漏报、多报与边界偏差。</p><span class="rubric-tag">程序计算</span></article><article><div class="rubric-number">50<small>分</small></div><h3>演奏与声音对应</h3><p>每处时序4分、鼓件结构4分、动态2分；对应真实可辨动作。</p><span class="rubric-tag">GEMINI</span></article><article><div class="rubric-number">20<small>分</small></div><h3>自然衔接与连续性</h3><p>每处进入1分、退出1分、段内连续性2分；保留停顿与尾声。</p><span class="rubric-tag">GEMINI</span></article><article><div class="rubric-number">20<small>分</small></div><h3>同源音色与伪影</h3><p>每处同场音色2分、无新增伪影2分；与正常录音自然融合。</p><span class="rubric-tag">GEMINI</span></article></div>
-<p class="scoring-note">定位10分由脚本计算，其余子项由Gemini评审。25 fps满帧图每帧40 ms，结合实际修复音频判断；前后各1.5秒正常录音提供衔接与音色参照。干净参考用于观众试听，隐藏核心原声不参与正式计分。</p>
-<details><summary>详细评分规则<span>10 ＋ 50 ＋ 20 ＋ 20 ＝ 100 分</span></summary><div class="detail-body scoring-detail">
-<p class="rubric-intro">四个大项分别计分，五处等权；每处演奏对应10分、自然衔接4分、音色与伪影4分。定位由脚本计算；Gemini 按各子项满分直接给分，采用0.25或0.5分步长。每项扣分须有时间戳、可见动作与听觉证据；隐藏干净原声不参与感知评分。</p>
-<section class="rule-block" aria-labelledby="rule-localization"><div class="rule-heading"><div class="section-label">A / LOCALIZATION</div><h4 id="rule-localization">五处定位 <span>10 分</span></h4></div>
-<div class="table-scroll"><table class="rule-table"><thead><tr><th scope="col">子项</th><th scope="col">满分</th><th scope="col">评分方</th><th scope="col">评分规则</th><th scope="col">权重与分档依据</th></tr></thead><tbody>
-<tr><td>错误区间定位</td><td>10（总计）</td><td>确定性脚本</td><td>预测与五个注错区间一对一匹配，最大化 tIoU 之和 W；预测数为 P，得分＝10 × 2W / (5 + P)。</td><td>定位是修复的前提，保留10分；不设二元命中阈值，连续 tIoU反映边界偏差，一对一匹配与分母同时惩罚漏报、多报及重复报告。</td></tr>
-</tbody></table></div></section>
-<section class="rule-block" aria-labelledby="rule-performance"><div class="rule-heading"><div class="section-label">B / PERFORMANCE CORRESPONDENCE</div><h4 id="rule-performance">演奏与声音对应 <span>50 分 · 每处 10 分 × 5</span></h4></div>
-<div class="table-scroll"><table class="rule-table"><thead><tr><th scope="col">子项</th><th scope="col">满分</th><th scope="col">评分方</th><th scope="col">评分规则</th><th scope="col">权重与分档依据</th></tr></thead><tbody>
-<tr><td>动作与声音时序</td><td>4</td><td>Gemini</td><td>直接按4分评分。清楚可见的落击、触皮、镲片首次起摆应及时发声并保留停顿。少量次要或快细分漏配、偏差扣0.5–1.0分；多处可辨主拍漏配、明显空档或大段脱节扣1.5–2.5分；完全脱节得0分。</td><td>时序与鼓件结构各占20分，体现演奏对应的核心要求。25 fps每帧40 ms；不将30 ms或起音F1作为同步硬阈值，不对遮挡、画外脚踏或不可辨极密滚奏强行逐击扣分。</td></tr>
-<tr><td>鼓件与声部结构</td><td>4</td><td>Gemini</td><td>直接按4分评分。检查军鼓、通鼓、左右大镲切换、双臂同时击打、过门顺序及单打转滚奏。仅轻击细节略简化扣0.5分；明确漏掉一类可见鼓件或大镲、过门层次模糊扣1.0–2.0分；主要鼓件严重不符扣2.5–4.0分。</td><td>与时序等权；局部细节简化和主要声部缺失影响不同，按结构后果分档。时序评价何时发声，本项评价鼓件及声部结构；同一漏配不重复扣相同后果。</td></tr>
-<tr><td>重轻音与动态</td><td>2</td><td>Gemini</td><td>直接按2分评分。检查可辨挥棒幅度、轻重击、弱奏与高潮轮廓。微动态略平扣0.5分；明显动态塌陷、高潮发虚或强弱反转扣1.0–1.5分；完全平板无动态得0分。</td><td>动态共10分，低于时序和结构，因为从画面判断力度的不确定性更高。按可辨强弱关系评分，不要求复刻未知原声的精确幅值。</td></tr>
-</tbody></table></div></section>
-<section class="rule-block" aria-labelledby="rule-transition"><div class="rule-heading"><div class="section-label">C / TRANSITIONS & CONTINUITY</div><h4 id="rule-transition">自然衔接与连续性 <span>20 分 · 每处 4 分 × 5</span></h4></div>
-<div class="table-scroll"><table class="rule-table"><thead><tr><th scope="col">子项</th><th scope="col">满分</th><th scope="col">评分方</th><th scope="col">评分规则</th><th scope="col">权重与分档依据</th></tr></thead><tbody>
-<tr><td>进入接缝</td><td>1</td><td>Gemini</td><td>切片本地1.50s进入拟音段：无硬切、爆音、响度或声场突变得1分；轻微电平或空间收紧得0.5–0.75分；明显响度骤降、硬切或质感跳变得0分。</td><td>入口、出口各占5分，分别检查。前后各1.5秒正常录音提供现场基线，按缺陷严重程度分档；这些是听感锚点，不是波形数值阈值。</td></tr>
-<tr><td>退出接缝</td><td>1</td><td>Gemini</td><td>在切片本地1.50+D秒退出拟音段：无明确接缝得1分；轻微电平或空间变化得0.5–0.75分；明显硬切、截尾、响度或质感跳变得0分。</td><td>出口与入口等权；独立检查回到正常录音时的连续性。原演奏本有的强拍、停顿和镲片衰减不作为编辑错误。</td></tr>
-<tr><td>段内拼接连续性</td><td>2</td><td>Gemini</td><td>段内连贯如一次完整演奏得2分；局部轻微拼贴感或干硬感得1.0–1.5分；高速段明显切碎断裂、脱节或异常空隙得0–0.5分。</td><td>段内持续时间长于单个边界，占10分，与两端接缝合计等权。评价剪辑连接；持续机械重复和异常叠层归伪影项。</td></tr>
-</tbody></table></div></section>
-<section class="rule-block" aria-labelledby="rule-timbre"><div class="rule-heading"><div class="section-label">D / TIMBRE & ARTIFACTS</div><h4 id="rule-timbre">同源音色与无新增伪影 <span>20 分 · 每处 4 分 × 5</span></h4></div>
-<div class="table-scroll"><table class="rule-table"><thead><tr><th scope="col">子项</th><th scope="col">满分</th><th scope="col">评分方</th><th scope="col">评分规则</th><th scope="col">权重与分档依据</th></tr></thead><tbody>
-<tr><td>同源音色与空间</td><td>2</td><td>Gemini</td><td>以前后正常录音为基线：鼓组音色、房间混响和通透度一致得2分；基本贴合、略少现场呼吸感得1.5–1.75分；明显偏干、偏薄或偏闷得1.0–1.25分；明显浑浊拥挤或不像同一录音得0–0.75分。</td><td>音色与伪影各占10分。分档依同场音色和空间差异的程度制定；不评绝对棚录音质，源片已有压缩和底噪不扣分，不用隐藏原声相似度设阈值。</td></tr>
-<tr><td>无新增处理伪影</td><td>2</td><td>Gemini</td><td>无新增伪影得2分；偶有轻微重复采样感得1.25–1.5分；可辨拼贴重复或叠层混叠得0.75–1.0分；明显机关枪式机械重复或严重失真得0–0.5分。</td><td>按新增问题的可辨性、持续性和严重程度分档，区分偶发重复与明显机械重复；只扣修复新增问题，与边界或异常空隙分别记录证据。</td></tr>
-</tbody></table></div></section><p class="scoring-note">单处感知分＝时序＋结构＋动态＋进入接缝＋退出接缝＋段内连续性＋音色空间＋无新增伪影，满分18分；五处直接求和，再加定位分，满分100分。各子项直接计分，不作量表换算。RMS差、原声起音F1和频谱相似度只作诊断；技术规格、画面保留、正常区域保护与工程离线重放单列核验。</p>
-<a class="file-link" href="assets/scoring.md">下载完整评分细则 ↗</a></div></details>
-<details id="gemini-prompt"><summary>Gemini 评审提示词<span>单处 18 分 · 无隐藏原声 · 时间戳证据</span></summary><div class="detail-body"><p class="scoring-note">评审提示词采用时序4分、结构4分、动态2分的直接评分格式，逐项输出分数及时间戳证据。</p><div class="download-row"><a class="file-link" href="assets/gemini-judge-prompt.zh-CN.md" download>下载评审提示词（Markdown）↓</a></div><div class="task-document">@@GEMINI_PROMPT@@</div></div></details>
+<div class="section-heading"><div><div class="section-label">02 / EVALUATION</div><h2>评测方法</h2></div><p>定位10分、演奏对应50分、自然衔接20分、音频制作质量20分。五处等权，评价声音是否表现演奏并融入正常录音。</p></div>
+<div class="rubric-grid"><article><div class="rubric-number">10<small>分</small></div><h3>五处定位</h3><p>一对一tIoU匹配，计算时间区间重叠与边界准确度。</p><span class="rubric-tag">确定性脚本 · 10%</span></article><article><div class="rubric-number">50<small>分</small></div><h3>演奏与声音对应</h3><p>逐项听评冻结事件清单，联合检查时刻与鼓件；每处10分。</p><span class="rubric-tag">GEMINI · 50%</span></article><article><div class="rubric-number">20<small>分</small></div><h3>自然衔接与连续性</h3><p>每处进入、退出、段内无硬断裂、乐句过渡各1分。</p><span class="rubric-tag">GEMINI · 20%</span></article><article><div class="rubric-number">20<small>分</small></div><h3>音频制作质量</h3><p>每处频响、空间、无机械重复、无叠层或处理伪影各1分。</p><span class="rubric-tag">GEMINI · 20%</span></article></div>
+<p class="scoring-note"><strong>确定性评分10分，模型听评90分。</strong> 代码负责汇总，不把感知判断变成客观指标。正式评分不读取隐藏干净音轨；标注可由原声辅助制作。下方干净参考仅供观众试听。</p>
+<details open id="scoring-rules"><summary>详细评分规则与原理<span>谁评 · 怎么算 · 为什么这样评</span></summary><div class="detail-body scoring-detail">@@SCORING_DETAIL@@<div class="download-row"><a class="file-link" href="assets/scoring.md">完整评分细则 ↗</a><a class="file-link" href="https://github.com/vibrant700/omniale/blob/main/cases/drum-av-repair/score_case.py" target="_blank" rel="noopener">分数汇总源码 ↗</a></div></div></details>
+<details id="gemini-prompt"><summary>Gemini 评审提示词<span>单处18分 · 事件清单 · 正常上下文</span></summary><div class="detail-body"><p class="scoring-note">依据保存规则整理的评分模板，逐事件及B/M项记录得分和时间戳证据；历史分数不作为裁判输入。</p><div class="download-row"><a class="file-link" href="assets/gemini-judge-prompt.zh-CN.md" download>下载评审模板（Markdown）↓</a></div><div class="task-document">@@GEMINI_PROMPT@@</div></div></details>
 </section></div>
 
 <section class="section wrap" id="results">
-<p class="scoring-note">下列65.33分为已归档评审结果，原始子项与计算记录见分项评分JSON；上方公开的是最新直接评分量表。</p>
 <div class="section-heading"><div><div class="section-label">03 / MODEL RESULT</div><h2>模型评测结果</h2></div><p>模型使用全新上下文完成定位与拟音。输入只有 87 秒损坏视频和对应 WAV，交付后统一核验与评分。</p></div>
 <div class="result-summary"><div class="score"><small>总分 / 100</small><strong>@@TOTAL@@</strong><span>四大项综合评分</span></div><div class="model"><h3>GPT-6.2 Astra <span class="chip">xhigh · Codex</span></h3><p>87 秒单阶段音画修复 · 2026-11-28 · 官方 Codex CLI 0.142.4</p><div class="metric-grid"><div><b>78 分 48 秒</b><span>解题耗时</span></div><div><b>151 次</b><span>原生工具调用</span></div><div><b>5 / 5</b><span>错误区间命中</span></div><div><b>173 项</b><span>工程媒体引用</span></div></div></div></div>
 <div class="result-grid"><figure><video id="full-result" controls playsinline preload="none" poster="assets/result-poster.jpg" aria-label="Astra完成的87秒修复成片"><source src="assets/repaired-preview.mp4" type="video/mp4"></video><figcaption>完整修复成片 · 87.000 秒 · 852 × 480 / 25 fps · 浏览器试听版。无损母版与工程可在下方下载。</figcaption></figure><div class="breakdown"><h4>分项得分</h4>@@BARS@@<div class="check-list"><span>2,175 帧保持一致</span><span>48 kHz 立体声</span><span>无削波、无非法采样</span><span>素材使用相对路径</span><span>正常区域保留 99.986%</span><span>离线渲染逐样本一致</span></div></div></div>
 <div class="download-row"><a href="assets/repaired.wav" download>无损音轨 WAV ↓</a><a href="assets/reaper-project.zip" download>REAPER 工程与素材 ↓</a><a href="assets/changes.json">修改记录 ↗</a><a href="assets/score-summary.json">分项评分 JSON ↗</a></div>
-<div class="table-scroll score-table"><table><caption>五处拟音等权，每处 18 分；定位单独计入总分。</caption><thead><tr><th>区间</th><th>测试视频时间</th><th>演奏对应 / 10</th><th>衔接 / 4</th><th>音色 / 4</th><th>小计 / 18</th></tr></thead><tbody>@@SCORE_ROWS@@</tbody></table></div>
+<div class="table-scroll score-table"><table><caption>五处拟音等权，每处 18 分；定位单独计入总分。</caption><thead><tr><th>区间</th><th>测试视频时间</th><th>演奏对应 / 10</th><th>衔接 / 4</th><th>音频制作质量 / 4</th><th>小计 / 18</th></tr></thead><tbody>@@SCORE_ROWS@@</tbody></table></div>
 </section>
 
 <section class="section wrap compare-section" id="comparison">

@@ -8,10 +8,11 @@ paired audiovisual evidence and production workflow. Task difficulty and
 solvability appear at the bottom of the task-definition section.
 
 The four peer score categories are localization (10), performance correspondence
-(50), transitions and continuity (20), and timbre consistency and added
-artifacts (20). The displayed Astra score is 65.33/100, taken from the user's
-reviewed release bundle. Subjective grades were supplied by the user's Gemini
-evaluation; this builder does not request or change judgments.
+(50), transitions and continuity (20), and audio production quality (20).
+The displayed Astra score is 61.99/100 (9.99 + 31 + 13 + 8). Saved Gemini
+judgments are frozen in review-outcomes.json; score_case.py validates and
+aggregates them without a new model call or scale conversion. Only localization
+is deterministic scoring (10 points); 90 points are model judgments.
 
 ## Build
 
@@ -32,3 +33,8 @@ Original performance: Daniel Glass / Drumeo; source video
 https://www.bilibili.com/video/BV1h5411b7CF?p=34 .
 
 Layout reference: https://starivers152.github.io/OmniALE/thor-arm-transfer/ .
+
+Recompute the published result: `python score_case.py`. The public prompt is a
+template reconstructed from saved rules, not a verbatim historical API request.
+Audiobox Aesthetics is a conceptual reference for production quality; its
+CE/CU/PC/PQ predictor is not used by this case.

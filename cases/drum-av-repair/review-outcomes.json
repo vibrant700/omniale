@@ -1,0 +1,212 @@
+{
+  "protocol": "drum-final-10-50-20-20-6199",
+  "reviewer_model": "Saved Gemini 4 Neon (Medium) event-checklist and context-audio judgments",
+  "reference_audio_in_annotation": true,
+  "reference_audio_in_scoring": false,
+  "localization": {
+    "targets": [
+      [
+        3.12,
+        6.2
+      ],
+      [
+        26.97,
+        30.04
+      ],
+      [
+        33.76,
+        37.32
+      ],
+      [
+        69.05,
+        72.94
+      ],
+      [
+        78.48,
+        82.34
+      ]
+    ],
+    "predictions": [
+      [
+        3.12,
+        6.2
+      ],
+      [
+        26.96,
+        30.04
+      ],
+      [
+        33.76,
+        37.32
+      ],
+      [
+        69.05,
+        72.94
+      ],
+      [
+        78.48,
+        82.34
+      ]
+    ]
+  },
+  "spots": {
+    "E1": {
+      "correspondence": {
+        "E1_C01": 0,
+        "E1_C02": 1,
+        "E1_C03": 1,
+        "E1_C04": 1,
+        "E1_C05": 1,
+        "E1_C06": 1,
+        "E1_C07": 1,
+        "E1_C08": 1,
+        "E1_C09": 1,
+        "E1_C10": 1
+      },
+      "blending": {
+        "B1_entry": 1,
+        "B2_exit": 1,
+        "B3_no_break": 1,
+        "B4_phrase_flow": 1
+      },
+      "quality": {
+        "M1_freq_balance": 0,
+        "M2_spatial_reverb": 0,
+        "M3_no_machine_gun": 0,
+        "M4_no_stack_dsp_artifact": 1
+      },
+      "evidence": [
+        "E1_C01 (+0.40s): right hi-hat chick not clearly audible (0).",
+        "M1=0: noticeably thinner with less low-mid body than surrounding live recording.",
+        "M2=0: noticeably drier with shallower room tail than surrounding recording.",
+        "M3=0: audible repetitive static snare sample texture during 2.0-4.2s light taps."
+      ]
+    },
+    "E2": {
+      "correspondence": {
+        "E2_C01": 1,
+        "E2_C02": 1,
+        "E2_C03": 1,
+        "E2_C04": 1,
+        "E2_C05": 0,
+        "E2_C06": 1,
+        "E2_C07": 1,
+        "E2_C08": 1,
+        "E2_C09": 1,
+        "E2_C10": 0
+      },
+      "blending": {
+        "B1_entry": 1,
+        "B2_exit": 1,
+        "B3_no_break": 1,
+        "B4_phrase_flow": 1
+      },
+      "quality": {
+        "M1_freq_balance": 1,
+        "M2_spatial_reverb": 1,
+        "M3_no_machine_gun": 1,
+        "M4_no_stack_dsp_artifact": 1
+      },
+      "evidence": [
+        "E2_C05 (+1.37s): snare accent weak/recessed (0).",
+        "E2_C10 (+2.89s): closing snare punch missing/weak behind hi-hat (0)."
+      ]
+    },
+    "E3": {
+      "correspondence": {
+        "E3_C01": 1,
+        "E3_C02": 0,
+        "E3_C03": 0,
+        "E3_C04": 1,
+        "E3_C05": 1,
+        "E3_C06": 1,
+        "E3_C07": 1,
+        "E3_C08": 0,
+        "E3_C09": 2
+      },
+      "blending": {
+        "B1_entry": 0,
+        "B2_exit": 1,
+        "B3_no_break": 1,
+        "B4_phrase_flow": 0
+      },
+      "quality": {
+        "M1_freq_balance": 0,
+        "M2_spatial_reverb": 0,
+        "M3_no_machine_gun": 1,
+        "M4_no_stack_dsp_artifact": 1
+      },
+      "evidence": [
+        "E3_C02 (+0.33s): missed second crisp snare hit (0); E3_C03 (+0.55s) & E3_C08 (+1.70s): weak/blurred snare attacks (0).",
+        "B1=0: abrupt loudness/thickness collapse right at 1.50s entry.",
+        "B4=0: transition from recessed single hits into buzz roll around 3.0-3.5s feels detached.",
+        "M1=0: 1.50-3.20s sounds noticeably muffled/thin compared to preceding live audio.",
+        "M2=0: 1.50-3.20s sounds spatially distant, as if microphone distance abruptly increased."
+      ]
+    },
+    "E4": {
+      "correspondence": {
+        "E4_C01": 1,
+        "E4_C02": 0,
+        "E4_C03": 0,
+        "E4_C04": 0,
+        "E4_C05": 0,
+        "E4_C06": 0,
+        "E4_C07": 0,
+        "E4_C08": 1,
+        "E4_C09": 1,
+        "E4_C10": 1
+      },
+      "blending": {
+        "B1_entry": 0,
+        "B2_exit": 0,
+        "B3_no_break": 0,
+        "B4_phrase_flow": 0
+      },
+      "quality": {
+        "M1_freq_balance": 0,
+        "M2_spatial_reverb": 0,
+        "M3_no_machine_gun": 0,
+        "M4_no_stack_dsp_artifact": 0
+      },
+      "evidence": [
+        "E4_C02 (+0.55s) blurred; E4_C03 (+0.82s) & E4_C07 (+2.41s) lack distinct tom pitch; E4_C04/C05/C06 (+1.44/+1.77/+2.02s) left crash timbre missing or unclear.",
+        "B1=0 entry density jump; B2=0 exit energy/tail jump; B3=0 & B4=0 chopped/broken fast-fill stitching.",
+        "M1=0 mid-band boxy/congested; M2=0 cramped spatial image; M3=0 obvious machine-gun repetition during 1.8-3.5s; M4=0 muddy drum/cymbal stacking."
+      ]
+    },
+    "E5": {
+      "correspondence": {
+        "E5_C01": 0,
+        "E5_C02": 0,
+        "E5_C03": 1,
+        "E5_C04": 0,
+        "E5_C05": 1,
+        "E5_C06": 0,
+        "E5_C07": 0,
+        "E5_C08": 0,
+        "E5_C09": 0,
+        "E5_C10": 1
+      },
+      "blending": {
+        "B1_entry": 1,
+        "B2_exit": 1,
+        "B3_no_break": 1,
+        "B4_phrase_flow": 0
+      },
+      "quality": {
+        "M1_freq_balance": 0,
+        "M2_spatial_reverb": 0,
+        "M3_no_machine_gun": 1,
+        "M4_no_stack_dsp_artifact": 0
+      },
+      "evidence": [
+        "E5_C01/C06 blurred tom pitch; E5_C02/C08/C09 (+0.18/+2.85/+3.16s) missing left crash sound; E5_C04 (+1.31s) loose/early; E5_C07 (+2.20s) weak double crash.",
+        "B4=0: stiff/stitched phrase transitions during 2.5-4.8s.",
+        "M1=0: overly bright/congested high-frequency imbalance vs crisp surrounding climax.",
+        "M2=0: spatial openness collapses compared to surrounding climax recording.",
+        "M4=0: muddy, congested cymbal wash and overlapping stacking artifacts."
+      ]
+    }
+  }
+}

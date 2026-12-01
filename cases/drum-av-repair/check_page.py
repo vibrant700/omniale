@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 import zipfile
+from score_case import calculate
 
 HERE=Path(__file__).resolve().parent;REPO=HERE.parents[1];SITE=REPO/'docs/drum-av-repair'
 
@@ -33,6 +34,14 @@ def main():
     score=json.loads((SITE/'assets/score-summary.json').read_text(encoding='utf-8'))
     assert data['total']==score['grand_total_100'] and len(data['regions'])==5
     assert sum(score['weights'].values())==100
+    assert score==calculate()
+    assert score['grand_total_100']==61.99
+    assert [score[k] for k in ['correspondence_50','blending_20','quality_20']]==[31,13,8]
+    assert (score['deterministic_points'],score['model_judged_points'])==(10,90)
+    assert score['perceptual_item_count']==89 and score['event_item_count']==49
+    assert '音视频如何共同约束任务' in doc and '原理与依据' in doc
+    assert all(s in doc for s in ['B1 ·','B4 ·','M1 ·','M4 ·','音频制作质量'])
+    assert not any(s in doc for s in ['65.33','0.25或0.5','PAM','探针','同源音色与无新增伪影'])
     assert not score['reference_audio_in_scored_metrics']
     for r in data['regions']:
         assert abs(sum(r['scores'][k] for k in ['correspondence','blending','quality'])-r['scores']['total'])<.006
