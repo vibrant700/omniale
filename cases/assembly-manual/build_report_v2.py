@@ -1,31 +1,21 @@
-"""Validate the reviewed schema 3 results, then restore the report-v2 UI.
+"""Validate the reviewed schema 4 results, then restore the report-v2 UI.
 
 No private run files or API calls are needed. This script does not change scores.
 """
 import hashlib
 import json
 import math
+import re
 import shutil
+from fractions import Fraction
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parent
 SITE = CASE.parents[1] / 'docs' / 'assembly-manual'
-VERSION = '2.8-atomic-answer50-time10-manual40'
+VERSION = '2.9-multievent-time'
 WEIGHTS = {'answer': 50, 'time': 10, 'manual': 40}
 QUESTION_IDS = {f'Q{i:02d}' for i in range(1, 11)}
 DIMENSION_IDS = ('M02', 'M04', 'M07', 'M08')
-REFERENCES = {
-    'Q01': (281, 577.347, 581.5),
-    'Q02': (33, 72.718, 76.665),
-    'Q03': (146, 311.982, 317.4),
-    'Q04': (172, 354.888, 357.412),
-    'Q05': (403, 799.788, 803.4),
-    'Q06': (395, 782.429, 784.494),
-    'Q07': (731, 953.095, 954.625),
-    'Q08': (317, 639.864, 643.443),
-    'Q09': (524, 1044.982, 1046.918),
-    'Q10': (381, 749.4, 751.559),
-}
 
 
 def load(name):
@@ -55,8 +45,23 @@ def quarter_score(value, label):
     return value
 
 
-def score_display(value):
-    return f'{value:g}'
+def number(value, label):
+    assert type(value) in (int, float) and math.isfinite(value), label
+    return value
+
+
+def close(value, expected, label):
+    assert math.isclose(number(value, label), float(expected), rel_tol=0, abs_tol=1e-9), label
+
+
+def validate_display(value, score, label):
+    assert isinstance(value, str) and re.fullmatch(r'\d+(?:\.\d{1,2})?', value), label
+    assert abs(float(value) - float(score)) <= 0.005000001, label
+
+
+def exact_fraction(value, expected, label):
+    assert isinstance(value, str) and re.fullmatch(r'\d+(?:/[1-9]\d*)?', value), label
+    assert Fraction(value) == expected, label
 
 
 def binary(item, expected_id, weight):
@@ -69,29 +74,120 @@ def binary(item, expected_id, weight):
     return item['score']
 
 
-def validate_time(item, question_id, duration):
-    event_id, start, end = REFERENCES[question_id]
-    assert item['reference'] == {'eventId': event_id, 'start': start, 'end': end}, item['id']
-    midpoint = (start + end) / 2
-    intervals = item['eligibleIntervals']
-    for interval in intervals:
-        assert interval['columnHeader'] == '源录像时间', item['id']
-        assert 0 <= interval['start'] <= interval['end'] <= duration, item['id']
-        assert interval['rowId'].startswith(question_id + '.'), item['id']
-        assert interval['lineNumber'] > 0 and interval['token'], item['id']
-    matched = [i for i in intervals if i['start'] - 1 <= midpoint <= i['end'] + 1]
-    assert item['matchedIntervals'] == matched, item['id']
-    assert item['value'] == int(bool(matched)), item['id']
-    # This diagnostic length filter never changes the official legacy result.
-    strict20 = int(any(i['end'] - i['start'] <= 20 for i in matched))
-    assert item['strict20Comparison'] == strict20, item['id']
-    assert item['legacyLengthAdapterAffected'] == bool(item['value'] and not strict20), item['id']
+def references(event, duration):
+    values = [event['reference'], *event.get('alternativeReferences', [])]
+    assert values and len({(r['start'], r['end']) for r in values}) == len(values), event['id']
+    for ref in values:
+        assert 0 <= number(ref['start'], event['id']) < number(ref['end'], event['id']) <= duration, event['id']
+    return values
+
+
+def interval_result(start, end, ref, duration):
+    """Independent arithmetic: never call the production score_time function."""
+    start, end = number(start, 'interval start'), number(end, 'interval end')
+    a, b = ref['start'], ref['end']
+    width = end - start
+    valid = 0 <= start < end
+    coverage = max(0, min(end, b) - max(start, a)) / (b - a) if valid else 0
+    maximum = 2 * (b - a) + 4
+    coverage_pass = valid and coverage >= 0.5 - 1e-12
+    width_pass = valid and width <= maximum + 1e-12
+    return {'coverage': coverage, 'width': width, 'maximumWidth': maximum,
+            'coveragePass': coverage_pass, 'widthPass': width_pass,
+            'pass': bool(0 <= start < end <= duration and coverage_pass and width_pass)}
+
+
+def timestamp(value):
+    assert isinstance(value, str) and re.fullmatch(r'\d+:\d{2}(?::\d{2})?(?:\.\d+)?', value), value
+    parts = value.split(':')
+    assert all(float(part) < 60 for part in parts[1:]), value
+    return sum(float(part) * 60 ** index for index, part in enumerate(reversed(parts)))
+
+
+def source_intervals(row, answer, question_id):
+    """Require each scored range to be an unchanged source-time table token."""
+    label = row['rowId']
+    assert label.startswith(question_id + '.') and row.get('rowType', 'data') == 'data', label
+    assert type(row['lineNumber']) is int and row['lineNumber'] > 0, label
+    assert row['rawText'] and row['rawText'] in answer, label
+    cells = {cell['columnIndex']: cell['rawText'] for cell in row.get('cells', [])}
+    result = []
+    for interval in row['intervals']:
+        if interval['columnHeader'] != '源录像时间':
+            continue
+        token = interval['token']
+        assert token and token in row['rawText'], label
+        assert interval['columnIndex'] in cells and token in cells[interval['columnIndex']], label
+        close(interval['start'], timestamp(interval['startToken']), (label, 'start'))
+        end_token = interval.get('endToken')
+        close(interval['end'], timestamp(end_token or interval['startToken']), (label, 'end'))
+        tokens = re.findall(r'\d+:\d{2}(?::\d{2})?(?:\.\d+)?', token)
+        assert tokens == [interval['startToken'], end_token] or (
+            tokens == [interval['startToken']] and end_token in (None, interval['startToken'])), label
+        result.append({'rowId': label, 'lineNumber': row['lineNumber'], 'token': token,
+                       'start': interval['start'], 'end': interval['end']})
+    return result
+
+
+def validate_time(item, truth, question_id, duration, event_count, answer):
+    label = item['id']
+    assert label == truth['id'], label
+    refs = references(truth, duration)
+    assert item['reference'] == truth['reference'], label
+    assert item.get('alternativeReferences', []) == truth.get('alternativeReferences', []), label
+    assert item['modality'] == truth['modality'] and item['modality'] in ('audio', 'video'), label
+    assert item['sourceEventIds'] == truth['sourceEventIds'] and item['sourceEventIds'], label
+    assert type(item['value']) is int and item['value'] in (0, 1), label
+    close(item['weight'], Fraction(1, event_count), label)
+    close(item['maximum'], Fraction(1, event_count), label)
+    close(item['score'], Fraction(item['value'], event_count), label)
+    assert item['reason'].strip(), label
+    if 'status' in item:
+        assert item['status'] == ('pass' if item['value'] else 'fail'), label
+    mapping = item['identityMapping']
+    assert mapping['judge'].lower() == 'gpt-6.1-sol' and mapping['timeBlind'] is True, label
+    assert isinstance(mapping['reason'], str) and mapping['reason'].strip(), label
+    row_ids = mapping['rowIds']
+    assert isinstance(row_ids, list) and len(row_ids) == len(set(row_ids)), label
+    rows = {row['rowId']: row for row in item['evidenceRows']}
+    assert len(rows) == len(item['evidenceRows']) and set(rows) == set(row_ids), label
+    intervals = [interval for row_id in row_ids
+                 for interval in source_intervals(rows[row_id], answer, question_id)]
+    expected = [{**interval, 'referenceIndex': index,
+                 **interval_result(interval['start'], interval['end'], ref, duration)}
+                for interval in intervals for index, ref in enumerate(refs)]
+    actual = item['intervalChecks']
+    assert len(actual) == len(expected), label
+    key = lambda row: (row['rowId'], row['lineNumber'], row['token'], row['start'], row['end'], row['referenceIndex'])
+    assert len({key(row) for row in actual}) == len(actual), label
+    for check, want in zip(sorted(actual, key=key), sorted(expected, key=key)):
+        for field in ('rowId', 'lineNumber', 'token', 'start', 'end', 'referenceIndex'):
+            assert check[field] == want[field], (label, field)
+        assert type(check['referenceIndex']) is int, label
+        for field in ('coverage', 'width', 'maximumWidth'):
+            close(check[field], want[field], (label, field))
+        for field in ('coveragePass', 'widthPass', 'pass'):
+            assert type(check[field]) is bool and check[field] == want[field], (label, field)
+        if 'sourceValid' in check:
+            assert type(check['sourceValid']) is bool and check['sourceValid'] == (
+                0 <= check['start'] < check['end'] <= duration), label
+    passed = [check for check in actual if check['pass']]
+    assert item['matchedIntervals'] == passed, label
+    assert item['value'] == int(bool(passed)), label
+    return Fraction(item['value'], event_count)
 
 
 def validate_report():
     data = load('data-v2.json')
     execution = load('execution-v2.json')
-    assert data['schemaVersion'] == 3
+    truth = load('time-events.json')
+    assert data['schemaVersion'] == truth['schemaVersion'] == 4
+    truth_questions = {q['question']: q for q in truth['questions']}
+    assert len(truth_questions) == len(truth['questions']) == 10 and set(truth_questions) == QUESTION_IDS
+    time_events = {qid: indexed(q['events'], {f'{qid}-T{i:02d}' for i in range(1, len(q['events']) + 1)}, qid)
+                   for qid, q in truth_questions.items()}
+    assert all(time_events.values())
+    time_count = sum(map(len, time_events.values()))
     assert execution['schemaVersion'] == 2
     assert data['defaultSystem'] == execution['defaultSystem']
     assert data['defaultSystem'] in data['systems']
@@ -99,24 +195,23 @@ def validate_report():
     scoring = data['scoring']
     assert scoring['version'] == VERSION
     assert scoring['weights'] == WEIGHTS
-    assert scoring['maximum'] == 100 and scoring['atomsCount'] == 70
+    assert scoring['maximum'] == 100 and scoring['atomsCount'] == 60 + time_count
+    assert scoring['timeEventsCount'] == time_count
     assert scoring['allowedAtomValues'] == [0, 1]
-    assert scoring['deterministicPoints'] == 10 and scoring['modelJudgedPoints'] == 90
+    assert scoring['deterministicPoints'] == 0 and scoring['hybridPoints'] == 10 and scoring['modelJudgedPoints'] == 90
     assert scoring['qa'] == {
         'questionsCount': 10, 'answerAtomsPerQuestion': 4, 'perAnswerAtom': 1.25,
-        'timeAtomsPerQuestion': 1, 'perQuestion': 6,
+        'timeAggregation': 'per_question_event_hit_ratio', 'perQuestion': 6,
     }
     assert scoring['manual'] == {
         'perAtom': 2, 'atomsCount': 20, 'dimensions': 4,
         'atomsPerDimension': 5, 'weightPerDimension': 10,
     }
     time_rule = scoring['timeRule']
-    assert time_rule['toleranceSeconds'] == 1
     assert time_rule['sourceColumn'] == '源录像时间'
-    assert time_rule['maximumIntervalSeconds'] is None
-    assert time_rule['requirePrimaryLabel'] is False
-    assert time_rule['submittedEvidenceOnly'] is True
-    assert time_rule['clipOrRewriteIntervals'] is False
+    assert time_rule['mappingBlindToTime'] is True
+    assert time_rule['minimumReferenceCoverage'] == 0.5
+    assert time_rule['maximumWidthMultiplier'] == 2 and time_rule['maximumWidthExtraSeconds'] == 4
     asset(data['source']['preview'])
     asset(data['source']['poster'])
     for name in ('TASK.zh-CN.md', 'questions.md', 'answers-template.md',
@@ -125,22 +220,30 @@ def validate_report():
 
     for key, system in data['systems'].items():
         questions = indexed(system['qa'], QUESTION_IDS, key + ' questions')
-        group_sums = dict.fromkeys(WEIGHTS, 0)
+        group_sums = dict.fromkeys(WEIGHTS, Fraction(0))
         for question_id, question in questions.items():
             facts = indexed(question['qaChecks'],
                             {f'{question_id}-F{i}' for i in range(1, 5)}, question_id)
             answer = sum(binary(item, item_id, 1.25) for item_id, item in facts.items())
-            evidence = indexed(question['evidenceChecks'],
-                               {question_id + '-T'}, question_id)
-            time = binary(evidence[question_id + '-T'], question_id + '-T', 1)
-            validate_time(evidence[question_id + '-T'], question_id, data['source']['duration'])
+            fixed_events = time_events[question_id]
+            evidence = indexed(question['evidenceChecks'], fixed_events, question_id)
+            time = sum((validate_time(item, fixed_events[item_id], question_id,
+                                     data['source']['duration'], len(fixed_events), question['candidateAnswer'])
+                        for item_id, item in evidence.items()), Fraction(0))
+            summary = question['timeSummary']
+            assert summary['events'] == len(fixed_events) and type(summary['events']) is int, question_id
+            assert summary['hits'] == sum(item['value'] for item in evidence.values()) and type(summary['hits']) is int, question_id
+            exact_fraction(summary['exactFraction'], time, question_id)
+            close(summary['score'], time, question_id)
             scores = question['scores']
             expected = {'answer': answer, 'time': time, 'total': answer + time}
             assert set(scores) == set(expected) | {'max', 'maximum'}, question_id
-            assert all(quarter_score(scores[k], question_id) == v for k, v in expected.items()), question_id
+            quarter_score(scores['answer'], question_id)
+            for field, value in expected.items():
+                close(scores[field], value, question_id)
             assert scores['maximum'] == scores['max'] == 6, question_id
             for group in ('answer', 'time'):
-                group_sums[group] += expected[group]
+                group_sums[group] += Fraction(expected[group])
 
         manual = system['manual']
         expected_items = {f'{dim}-{i:02d}' for dim in DIMENSION_IDS for i in range(1, 6)}
@@ -163,18 +266,22 @@ def validate_report():
         manual_score = sum(item['score'] for item in items.values())
         assert quarter_score(manual['score'], key) == manual_score == sum(d['score'] for d in dimensions.values()), key
         assert manual['maximum'] == 40, key
-        group_sums['manual'] = manual_score
+        group_sums['manual'] = Fraction(manual_score)
 
         result = system['result']
         assert result['scoringVersion'] == VERSION and result['maximum'] == 100, key
         assert set(result['groups']) == set(WEIGHTS), key
         for group, maximum in WEIGHTS.items():
             value = result['groups'][group]
-            assert quarter_score(value['score'], (key, group)) == group_sums[group], (key, group)
+            close(value['score'], group_sums[group], (key, group))
+            if group != 'time':
+                quarter_score(value['score'], (key, group))
+            else:
+                exact_fraction(value['exactFraction'], group_sums[group], (key, group))
             assert value['maximum'] == maximum, (key, group)
-            assert value['scoreDisplay'] == score_display(value['score']), (key, group)
-        assert quarter_score(result['score'], key) == sum(group_sums.values()), key
-        assert result['scoreDisplay'] == score_display(result['score']), key
+            validate_display(value['scoreDisplay'], value['score'], (key, group))
+        close(result['score'], sum(group_sums.values()), key)
+        validate_display(result['scoreDisplay'], result['score'], key)
 
         delivery = system['delivery']
         assert delivery['pages'] == len(delivery['pageImages']) == len(delivery['pageTopics']), key
@@ -187,7 +294,7 @@ def validate_report():
         for path in (delivery['pageImages'] + [delivery['answers'], delivery['report']]
                      + [i['src'] for i in manual.get('reviewImages', [])]):
             asset(path)
-        print(f"{key}: {result['scoreDisplay']}/100, 70 binary items, {delivery['pages']} pages; validated")
+        print(f"{key}: {result['scoreDisplay']}/100, 60 answer/manual binary items + {time_count} time events, {delivery['pages']} pages; validated")
     return data
 
 
