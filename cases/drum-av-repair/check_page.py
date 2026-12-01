@@ -35,13 +35,15 @@ def main():
     assert data['total']==score['grand_total_100'] and len(data['regions'])==5
     assert sum(score['weights'].values())==100
     assert score==calculate()
-    assert score['grand_total_100']==61.99
+    assert score['grand_total_100']==62.0 and score['localization_10']==10.0
+    assert score['localization_mean_ap']==1.0
+    assert len(score['localization_activitynet']['threshold_results'])==10
     assert [score[k] for k in ['correspondence_50','blending_20','quality_20']]==[31,13,8]
     assert (score['deterministic_points'],score['model_judged_points'])==(10,90)
     assert score['perceptual_item_count']==89 and score['event_item_count']==49
     assert '音视频如何共同约束任务' in doc and '原理与依据' in doc
     assert all(s in doc for s in ['B1 ·','B4 ·','M1 ·','M4 ·','音频制作质量'])
-    assert not any(s in doc for s in ['65.33','0.25或0.5','PAM','探针','同源音色与无新增伪影'])
+    assert not any(s in doc for s in ['65.33','61.99','20W/(5+P)','0.25或0.5','PAM','探针','同源音色与无新增伪影'])
     assert not score['reference_audio_in_scored_metrics']
     for r in data['regions']:
         assert abs(sum(r['scores'][k] for k in ['correspondence','blending','quality'])-r['scores']['total'])<.006
@@ -52,6 +54,9 @@ def main():
         assert set(z.namelist())=={'instruction.md','environment/materials/format.md','environment/materials/changes.schema.json'}
         assert z.read('instruction.md')==(SITE/'assets/task-definition/instruction.md').read_bytes()
         assert len(re.findall(r'^## ',z.read('instruction.md').decode('utf-8'),re.M))==6
+        schema=json.loads(z.read('environment/materials/changes.schema.json'))
+        assert 'confidence' in schema['$defs']['detection']['required']
+        assert schema['$defs']['interval']['required']==['start_s','end_s']
     assert 'id="acceptance-layers"' in doc and '统一路径与交付格式' in doc
     with zipfile.ZipFile(SITE/'assets/reaper-project.zip') as z:
         project=z.read('repair.rpp').decode('utf-8');names=set(z.namelist())

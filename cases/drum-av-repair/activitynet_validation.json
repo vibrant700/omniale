@@ -1,0 +1,22 @@
+{
+  "official_commit": "82304fa9f4a7219421df13dae6347a445c4cf5bc",
+  "comparison": "stdlib port versus official AP functions",
+  "compatibility_change": "np.float replaced with float for NumPy 2; no algorithm changes",
+  "random_cases": 250,
+  "thresholds_per_case": 10,
+  "maximum_absolute_ap_difference": 1.1102230246251565e-16,
+  "astra_equal_confidence_ap": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "regression_tests": 6,
+  "tie_policy": "input order for local equal-confidence predictions; random equivalence uses distinct confidences; Astra equal scores are ordering-independent"
+}

@@ -24,9 +24,9 @@ output/
 
 The normative structural schema is `changes.schema.json`. Use UTF-8 JSON, finite numeric seconds and half-open intervals `[start_s, end_s)` on the 87-second test timeline.
 
-- `predicted_error_intervals`: your final localization answer. List each predicted erroneous portion once; do not include fade extensions merely because they were edited.
+- `predicted_error_intervals`: your final localization answer. Each entry requires `start_s`, `end_s` and `confidence` (finite number in [0, 1], larger means more certain). Predictions are ranked by confidence for ActivityNet-style AP averaged over tIoU 0.50:0.05:0.95. Equal confidence follows submission order. List each predicted erroneous portion once; do not include fade extensions merely because they were edited.
 - `actual_modified_intervals`: the sorted, non-overlapping union of all time intervals you actually changed, including fades and boundary extensions. Interval descriptions are editing regions, not one interval for each isolated changed sample.
-- `repairs`: one record per diagnosed repair, with a unique `id`, its predicted interval, actual modification intervals, diagnosis, foley method, sources and uncertainties. Its predicted interval must appear in the top-level prediction list; the union of its modification intervals must match the top-level actual modification list.
+- `repairs`: one record per diagnosed repair, with a unique `id`, its predicted interval, actual modification intervals, diagnosis, foley method, sources and uncertainties. Its predicted interval must match the start/end of a top-level prediction (the repair interval itself does not repeat confidence); the union of its modification intervals must match the top-level actual modification list.
 - `sources`: source excerpts used in the repair. Paths are relative to `/workspace` and use forward slashes, e.g. `materials/test_corrupted.wav` or `output/assets/snare.wav`. No `..` path components. Source intervals refer to the named source file, not the test timeline unless that source is the input recording. For fully synthesized sounds, an empty source list is allowed; describe synthesis in `foley_method`.
 - `uncertainties`: strings describing what cannot be confidently determined. Use an empty list when there are none.
 
@@ -36,9 +36,9 @@ The following example is structural only. Its times, observations and methods ar
 
 ```json
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "time_reference": "test_video_seconds",
-  "predicted_error_intervals": [{"start_s": 10.0, "end_s": 11.0}],
+  "predicted_error_intervals": [{"start_s": 10.0, "end_s": 11.0, "confidence": 0.9}],
   "actual_modified_intervals": [{"start_s": 9.98, "end_s": 11.02}],
   "repairs": [
     {
