@@ -3,8 +3,8 @@
   "files": [
     {
       "file": "app.js",
-      "bytes": 5190,
-      "sha256": "892326800cf12c93c041a1ee06c661c941da8aa2a9e3cba6910c6da210ab10b0"
+      "bytes": 5378,
+      "sha256": "4cc93164ed3fd662e433de1f2f2935b6000e0b981099fa3e1ebec6fe1567947f"
     },
     {
       "file": "assets/agent-input.zip",
@@ -38,8 +38,8 @@
     },
     {
       "file": "assets/protocol.json",
-      "bytes": 2667,
-      "sha256": "899ace46de854d50ac1ce767ef018e1089d007ddb8fea0c06220d65a6b46c26e"
+      "bytes": 3412,
+      "sha256": "4195f22de50956d87d0e32af3262e19ac278e705a440fd3ad4b3fc2f926eb8d6"
     },
     {
       "file": "assets/reference/I1-poster.jpg",
@@ -78,8 +78,8 @@
     },
     {
       "file": "assets/SCORING.md",
-      "bytes": 5295,
-      "sha256": "057f529dbd930e64c9f49accb82101f32768ea74e18c5d389368d4d5e6085039"
+      "bytes": 9835,
+      "sha256": "e088983f566cf05251765037d053b33d9751738cc9ae557606841a97f8b2e80f"
     },
     {
       "file": "assets/TASK.md",
@@ -103,8 +103,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 27941,
-      "sha256": "324a1861c84dc289fedf4ca59c13a77fad0d101e347de5f9de998a4b59311463"
+      "bytes": 30922,
+      "sha256": "ba76681ec7f793d5ca8d61a33df856b6187f0409fd35853df50de181c319cd3d"
     },
     {
       "file": "models.json",
@@ -168,8 +168,8 @@
     },
     {
       "file": "results/astra62-xhigh/comparison/frame-data.json",
-      "bytes": 3984,
-      "sha256": "d825c57632d721c6709a04c583bdc01415d73c1498ed0aade813e2df015b2089"
+      "bytes": 5096,
+      "sha256": "cf63ab8033d6bc16a3229680777633a81cfc59f3bd007c87aace3048e8e7cfae"
     },
     {
       "file": "results/astra62-xhigh/delivery.zip",
@@ -243,8 +243,8 @@
     },
     {
       "file": "results/astra62-xhigh/geometry_metrics.json",
-      "bytes": 20050,
-      "sha256": "feea26b8aaa56433deb1e34743b849706beb37ead850f0ede581a3519994b871"
+      "bytes": 4792,
+      "sha256": "eb63ace368da898c834518279225bd6703777fb803de2560ba53105341c933de"
     },
     {
       "file": "results/astra62-xhigh/image_metrics.json",
@@ -293,13 +293,18 @@
     },
     {
       "file": "results/astra62-xhigh/score.json",
-      "bytes": 3240,
-      "sha256": "b6fec6d35f9c32d2d3a371e10f6ad261ee31866af0cc1909c05e0d72d4aeded3"
+      "bytes": 3803,
+      "sha256": "bbb581d0c3f4d052a9d9064b20d22539ccaa9fbf8dd7d18068568833161f1bac"
     },
     {
       "file": "results/astra62-xhigh/T1.mp4",
       "bytes": 1773274,
       "sha256": "0238166673a51815dde593b71d663fe1c2f3e545fd0fbf724bafa2d02e028c74"
+    },
+    {
+      "file": "results/astra62-xhigh/visual_metrics.json",
+      "bytes": 4414,
+      "sha256": "f8fd349b462b999d8ac5260fb8b88830c479bccdf096744f4a8b57ea92615290"
     },
     {
       "file": "style.css",

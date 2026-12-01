@@ -4,27 +4,24 @@
   "effort": "xhigh",
   "framework": "Codex",
   "result_scope": "objective_metrics_and_user_supplied_audio_review",
-  "scoring_revision": "phoenix-v3-iou30-f130-ssim20-audio20-r1",
+  "scoring_revision": "phoenix-geometry40-visual40-audio20-r1",
   "scores": {
-    "view_coverage": 15.750582420749389,
-    "geometry": 7.950242453219939,
-    "appearance": 1.5457623898983002,
-    "non_audio_subtotal": 25.246587263867628,
+    "geometry": 33.02117488573284,
+    "visual": 8.464300314157375,
+    "non_audio_subtotal": 41.48547519989022,
     "audio": 14.0,
-    "full_total_100": 39.246587263867625
+    "full_total_100": 55.48547519989022
   },
   "maxima": {
-    "view_coverage": 30,
-    "geometry": 30,
-    "appearance": 20,
+    "geometry": 40,
+    "visual": 40,
     "audio": 20,
     "non_audio_subtotal": 80,
     "full_total_100": 100
   },
   "task_weights": {
-    "view_coverage": 30,
-    "geometry": 30,
-    "appearance": 20,
+    "geometry": 40,
+    "visual": 40,
     "audio": 20
   },
   "frames": [
@@ -40,8 +37,10 @@
     179
   ],
   "raw": {
+    "mean_Chamfer_score": 0.825529372143321,
+    "mean_symmetric_surface_Chamfer": 0.0893609962379254,
+    "mean_normalized_Chamfer": 0.013763279562643574,
     "mean_IoU": 0.5250194140249796,
-    "mean_F1": 0.265008081773998,
     "mean_RGB_SSIM": 0.07728811949491501
   },
   "audio_review": {
@@ -52,7 +51,17 @@
     "calibration_controls_run": false,
     "raw_execution_trace_provided": false
   },
-  "protocol_sha256": "899ace46de854d50ac1ce767ef018e1089d007ddb8fea0c06220d65a6b46c26e",
+  "deterministic_points": 80,
+  "perceptual_review_points": 20,
+  "bbox_scored": false,
+  "posthoc_revision": true,
+  "upstream_reference": {
+    "repository": "https://github.com/rdi-berkeley/agents-last-exam",
+    "commit": "2e91edd3cd26baa35a38127c90c8e5241dfbe62f",
+    "task": "visual_media/blender_character_reconstruction_from_multiview_01",
+    "adaptation": "Borrow distance mapping and 70/30 SSIM+IoU combination; retain original Phoenix alpha surface sampling, foreground RGB SSIM of delivered T1 and four-view alpha IoU."
+  },
+  "protocol_sha256": "4195f22de50956d87d0e32af3262e19ac278e705a440fd3ad4b3fc2f926eb8d6",
   "submission_files_sha256": {
     "scene.blend": "0d489857880bd057b0eeaa2496b0aff67726a15eee8fc63195792c4eccc9d17e",
     "T1.mp4": "0238166673a51815dde593b71d663fe1c2f3e545fd0fbf724bafa2d02e028c74",

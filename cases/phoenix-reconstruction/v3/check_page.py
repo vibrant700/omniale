@@ -56,12 +56,24 @@ def main():
     for row in manifest['files']:
         path=site/row['file'];assert path.stat().st_size==row['bytes'] and hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256'],row['file']
     score=json.loads((site/'results/astra62-xhigh/score.json').read_text(encoding='utf-8'))
-    assert score['task_weights']=={'view_coverage':30,'geometry':30,'appearance':20,'audio':20}
+    assert score['task_weights']=={'geometry':40,'visual':40,'audio':20}
     assert score['result_scope']=='objective_metrics_and_user_supplied_audio_review'
-    assert set(score['scores'])=={'view_coverage','geometry','appearance','non_audio_subtotal','audio','full_total_100'}
-    assert round(score['scores']['non_audio_subtotal'],2)==25.25
-    assert score['scores']['audio']==14 and round(score['scores']['full_total_100'],2)==39.25
-    assert sum(score['scores'][k] for k in ['view_coverage','geometry','appearance','audio'])==score['scores']['full_total_100']
+    assert set(score['scores'])=={'geometry','visual','non_audio_subtotal','audio','full_total_100'}
+    assert round(score['scores']['non_audio_subtotal'],2)==41.49
+    assert score['scores']['audio']==14 and round(score['scores']['full_total_100'],2)==55.49
+    assert sum(score['scores'][k] for k in ['geometry','visual','audio'])==score['scores']['full_total_100']
+    assert score['deterministic_points']==80 and score['perceptual_review_points']==20 and score['bbox_scored'] is False
+    geometry=json.loads((site/'results/astra62-xhigh/geometry_metrics.json').read_text(encoding='utf-8'))
+    import math
+    assert len(geometry['frames'])==10
+    assert abs(40*sum(math.exp(-14*r['symmetric_mean_chamfer']/r['reference_diagonal']) for r in geometry['frames'])/10-score['scores']['geometry'])<1e-10
+    images=json.loads((site/'results/astra62-xhigh/image_metrics.json').read_text(encoding='utf-8'))
+    assert abs(score['raw']['mean_RGB_SSIM']-images['mean_SSIM'])<1e-12
+    assert abs(score['raw']['mean_IoU']-images['mean_IoU'])<1e-12
+    assert abs(40*(.7*max(0,min(1,images['mean_SSIM']))+.3*images['mean_IoU'])-score['scores']['visual'])<1e-10
+    assert all(phrase in text for phrase in ['AV 依赖','为什么这样评','Agents’ Last Exam','SSIM(x,y)','确定性脚本测量 80 分'])
+    assert '三维几何 F1' not in text and '39.25' not in text
+
     audio_dir=site/'results/astra62-xhigh/gemini-neon-audio'
     audio=json.loads((audio_dir/'audio-score.json').read_text(encoding='utf-8'))
     original=json.loads((audio_dir/'audio-review-original.json').read_text(encoding='utf-8'))
@@ -92,10 +104,11 @@ def main():
         page.goto(args.url,wait_until='domcontentloaded')
         assert page.title()=='凤凰角色重建与自主拟音 · OmniALE'
         page.wait_for_function("document.querySelector('[data-frame-metrics]').textContent.includes('I1')")
+        assert '表面 Chamfer d/D' in page.locator('[data-frame-metrics]').inner_text()
         assert page.locator('#task-context li').count()==6
         assert page.evaluate("document.querySelector('#task-context').previousElementSibling.matches('details')")
         assert page.locator('#task-context li').nth(5).inner_text().startswith('针对本题目标机位的重建，三个参考机位的覆盖是充分的')
-        assert page.locator('.leaderboard tbody tr td').all_text_contents()==['xhigh','Codex','15.75','7.95','1.55','14.00','39.25']
+        assert page.locator('.leaderboard tbody tr td').all_text_contents()==['xhigh','Codex','33.02','8.46','14.00','55.49']
         assert page.locator('#model-select option').count()==1
         page.select_option('#model-select','astra62-xhigh')
         assert page.locator('[data-model-panel]:visible').count()==3
@@ -108,7 +121,7 @@ def main():
         assert page.locator('[data-frame="0"]').get_attribute('aria-pressed')=='true'
         page.locator('[data-frame-link]').click();assert page.locator('dialog').is_visible()
         page.keyboard.press('Escape');assert not page.locator('dialog').is_visible()
-        assert page.locator('.result-downloads a[download]').count()==6
+        assert page.locator('.result-downloads a[download]').count()==7
         assert page.locator('#results').get_by_text('音效逐项评分 · 14 / 20',exact=True).count()==1
         assert page.locator('.result-scope').inner_text().endswith('声音报告未执行同步对照校准，未经人工复核。')
         for index in range(page.locator('video,audio').count()):
@@ -131,7 +144,7 @@ def main():
         root_url=args.url
         page.goto(root_url+'v3/',wait_until='domcontentloaded')
         page.wait_for_url('**/phoenix-reconstruction/',wait_until='domcontentloaded')
-        page.wait_for_function("document.querySelector('.score-display strong')?.textContent==='39.25'")
+        page.wait_for_function("document.querySelector('.score-display strong')?.textContent==='55.49'")
         assert page.locator('.site-return a').count()==1
         assert page.request.get(root_url+'v2/index.html').status==404
         assert page.request.get(root_url+'v3/assets/TASK.md').status==404

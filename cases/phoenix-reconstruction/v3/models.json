@@ -10,13 +10,28 @@
     "audio_review_dir": "evaluation/gemini-neon-audio/final-review",
     "audio_original_maximum": 10,
     "audio_score_adopted": true,
+    "objective_review_dir": "evaluation/reassessment-20261201-geometry40-visual40",
+    "audio_review_snapshot": "evaluation/reassessment-20261201-geometry40-visual40/audio-review-carried-forward-original.json",
     "audio_project": "Foley/Phoenix.rpp",
     "mix": "Prints/Phoenix_Full.wav",
     "stems": [
-      {"file":"Prints/01_Pressure.wav","title":"01 · Pressure"},
-      {"file":"Prints/02_Primaries.wav","title":"02 · Primaries"},
-      {"file":"Prints/03_Quills.wav","title":"03 · Quills"},
-      {"file":"Prints/04_Slipstream.wav","title":"04 · Slipstream"}
-    ]
+      {
+        "file": "Prints/01_Pressure.wav",
+        "title": "01 · Pressure"
+      },
+      {
+        "file": "Prints/02_Primaries.wav",
+        "title": "02 · Primaries"
+      },
+      {
+        "file": "Prints/03_Quills.wav",
+        "title": "03 · Quills"
+      },
+      {
+        "file": "Prints/04_Slipstream.wav",
+        "title": "04 · Slipstream"
+      }
+    ],
+    "audio_prompt_snapshot": "reviews/astra62-xhigh/prompt.md"
   }
 ]
