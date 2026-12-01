@@ -11,11 +11,11 @@ def evaluate_interval(start, end, reference):
     assert all(type(x) in (int, float) and isfinite(x) for x in (start, end, a, b))
     assert 0 <= a < b
     width = end - start
-    maximum_width = 2 * (b - a) + 4
     valid = 0 <= start < end
-    coverage = max(0, min(end, b) - max(start, a)) / (b - a) if valid else 0
-    coverage_pass = valid and coverage >= 0.5 - 1e-12
-    width_pass = valid and width <= maximum_width + 1e-12
-    return {'coverage': coverage, 'width': width, 'maximumWidth': maximum_width,
-            'coveragePass': coverage_pass, 'widthPass': width_pass,
-            'pass': coverage_pass and width_pass}
+    intersection = max(0, min(end, b) - max(start, a)) if valid else 0
+    union = width + (b - a) - intersection if valid else 0
+    tiou = intersection / union if valid else 0
+    tiou_pass = valid and tiou >= 0.5 - 1e-12
+    return {'intersection': intersection, 'union': union, 'tiou': tiou,
+            'width': width, 'threshold': 0.5, 'tiouPass': tiou_pass,
+            'pass': tiou_pass}

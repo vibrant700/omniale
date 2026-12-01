@@ -12,7 +12,7 @@ from pathlib import Path
 
 CASE = Path(__file__).resolve().parent
 SITE = CASE.parents[1] / 'docs' / 'assembly-manual'
-VERSION = '2.9-multievent-time'
+VERSION = '3.0-multievent-tiou50'
 WEIGHTS = {'answer': 50, 'time': 10, 'manual': 40}
 QUESTION_IDS = {f'Q{i:02d}' for i in range(1, 11)}
 DIMENSION_IDS = ('M02', 'M04', 'M07', 'M08')
@@ -83,18 +83,18 @@ def references(event, duration):
 
 
 def interval_result(start, end, ref, duration):
-    """Independent arithmetic: never call the production score_time function."""
+    """Independent ActivityNet-style tIoU arithmetic, without scorer imports."""
     start, end = number(start, 'interval start'), number(end, 'interval end')
     a, b = ref['start'], ref['end']
-    width = end - start
     valid = 0 <= start < end
-    coverage = max(0, min(end, b) - max(start, a)) / (b - a) if valid else 0
-    maximum = 2 * (b - a) + 4
-    coverage_pass = valid and coverage >= 0.5 - 1e-12
-    width_pass = valid and width <= maximum + 1e-12
-    return {'coverage': coverage, 'width': width, 'maximumWidth': maximum,
-            'coveragePass': coverage_pass, 'widthPass': width_pass,
-            'pass': bool(0 <= start < end <= duration and coverage_pass and width_pass)}
+    intersection = max(0, min(end, b) - max(start, a)) if valid else 0
+    union = (end - start) + (b - a) - intersection if valid else 0
+    tiou = intersection / union if valid else 0
+    tiou_pass = valid and tiou >= 0.5 - 1e-12
+    source_valid = bool(0 <= start < end <= duration)
+    return {'intersection': intersection, 'union': union, 'tiou': tiou, 'threshold': 0.5,
+            'tiouPass': tiou_pass, 'sourceValid': source_valid,
+            'pass': bool(source_valid and tiou_pass)}
 
 
 def timestamp(value):
@@ -164,13 +164,13 @@ def validate_time(item, truth, question_id, duration, event_count, answer):
         for field in ('rowId', 'lineNumber', 'token', 'start', 'end', 'referenceIndex'):
             assert check[field] == want[field], (label, field)
         assert type(check['referenceIndex']) is int, label
-        for field in ('coverage', 'width', 'maximumWidth'):
+        for field in ('intersection', 'union', 'tiou', 'threshold'):
             close(check[field], want[field], (label, field))
-        for field in ('coveragePass', 'widthPass', 'pass'):
+        for field in ('tiouPass', 'sourceValid', 'pass'):
             assert type(check[field]) is bool and check[field] == want[field], (label, field)
-        if 'sourceValid' in check:
-            assert type(check['sourceValid']) is bool and check['sourceValid'] == (
-                0 <= check['start'] < check['end'] <= duration), label
+        if 'width' in check:
+            close(check['width'], check['end'] - check['start'], (label, 'width'))
+        assert not {'coveragePass', 'widthPass', 'maximumWidth'} & set(check), label
     passed = [check for check in actual if check['pass']]
     assert item['matchedIntervals'] == passed, label
     assert item['value'] == int(bool(passed)), label
@@ -210,8 +210,8 @@ def validate_report():
     time_rule = scoring['timeRule']
     assert time_rule['sourceColumn'] == '源录像时间'
     assert time_rule['mappingBlindToTime'] is True
-    assert time_rule['minimumReferenceCoverage'] == 0.5
-    assert time_rule['maximumWidthMultiplier'] == 2 and time_rule['maximumWidthExtraSeconds'] == 4
+    assert time_rule['metric'] == 'temporal_iou' and time_rule['threshold'] == 0.5
+    assert not {'minimumReferenceCoverage', 'maximumWidthMultiplier', 'maximumWidthExtraSeconds'} & set(time_rule)
     asset(data['source']['preview'])
     asset(data['source']['poster'])
     for name in ('TASK.zh-CN.md', 'questions.md', 'answers-template.md',

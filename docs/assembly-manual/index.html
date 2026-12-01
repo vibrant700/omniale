@@ -9,7 +9,7 @@
   <meta property="og:description" content="18分31秒音视频 → 十题回答 → 可用的图解操作手册。查看真实交付与详细评分。">
   <meta property="og:image" content="https://vibrant700.github.io/omniale/assembly-manual/assets/poster.jpg">
   <title>装配录像理解与图解手册 · OmniALE</title>
-  <link rel="stylesheet" href="case.css?v=multievent-20261201">
+  <link rel="stylesheet" href="case.css?v=tiou50-20261201">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%23255750'/%3E%3Ctext x='12' y='46' font-size='42' fill='white'%3Ea%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -49,23 +49,25 @@
     <div class="formula">总分 <span>＝</span> 回答 <b>50</b> <span>＋</span> 时间 <b>10</b> <span>＋</span> 手册 <b>40</b></div>
     <div class="table-wrap"><table class="metric-overview"><thead><tr><th>项目</th><th>计分</th><th>怎样判断</th><th>为什么检查</th></tr></thead><tbody>
       <tr><td><a href="#rubric-facts" data-open-rubric="rubric-facts"><b>回答事实</b> ↓</a></td><td class="num">40项×1.25＝50分</td><td>模型逐条对照原标注。明确表达正确对象、动作或关系得1；缺失、错误或未消解的直接矛盾得0。</td><td>检查是否理解事件，允许等价表达，不按关键词命中给分。</td></tr>
-      <tr><td><a href="#rubric-time" data-open-rubric="rubric-time"><b>时间定位</b> ↓</a></td><td id="time-events-count">逐事件计分 · 共10分</td><td>先由隐藏时间的事件对应确定相关证据行，再由脚本检查原区间：真值覆盖率≥50%，宽度≤2倍真值时长＋4秒；两项均通过记1。</td><td>检查是否分别定位完整事件链，并避免无关区间借位命中或宽区间包围多个事件。</td></tr>
+      <tr><td><a href="#rubric-time" data-open-rubric="rubric-time"><b>时间定位</b> ↓</a></td><td id="time-events-count">逐事件计分 · 共10分</td><td>先由隐藏时间的事件对应确定相关证据行，再由脚本计算原区间与真值的时间交并比tIoU；tIoU≥0.5记1，否则记0。</td><td>检查是否分别定位完整事件链，并避免无关区间借位命中或宽区间包围多个事件。</td></tr>
       <tr><td><a href="#rubric-manual" data-open-rubric="rubric-manual"><b>手册原子项</b> ↓</a></td><td class="num">20项×2＝40分</td><td>模型逐页对照固定图文条件，满足得1再乘2分；正文提名不能代替图内正确指认。</td><td>检查理解是否转化为可查阅的操作要求、有效标注和过程说明。</td></tr>
     </tbody></table></div>
-    <p class="note"><b>模型直接判断90分，模型对应＋脚本计算的混合时间项10分。</b>时间项的覆盖率、宽度与汇总均为确定性计算，但事件与证据行的对应含模型判断，因此没有独立的纯确定性计分项。脚本另校验0/1值、字段、文件哈希，不另计分。</p>
+    <p class="note"><b>模型直接判断90分，模型对应＋脚本计算的混合时间项10分。</b>时间项的交集、并集、tIoU与汇总均为确定性计算，但事件与证据行的对应含模型判断，因此没有独立的纯确定性计分项。脚本另校验0/1值、字段、文件哈希，不另计分。</p>
     <article class="rubric-block"><h3>2.1 问题与证据 <span>每题6分 · 十题60分</span></h3>
       <p>每题四条回答事实各1.25分。时间定位预先列出该题需要的多个关键事件，分别取指导语音或可见动作的标注区间为真值；每事件只判0或1，本题时间分＝命中事件数÷该题事件总数，最高1分。每题权重相同，事件多的题不会额外增加满分。</p>
       <p>GPT-6.1-Sol先在看不到参考时间与提交时间的条件下，按对象、动作、阶段及前后关系，将事件与实际提交行对应；脚本只检查这些行原有的区间。无关行不能替代命中，不补写、不裁剪，也不将多个区间拼成一个。</p>
-      <details class="disclosure compact"><summary>逐事件覆盖与区间宽度怎样计算</summary>
+      <details class="disclosure compact"><summary>ActivityNet的tIoU度量怎样用于本任务</summary>
         <div class="table-wrap"><table><thead><tr><th>量／条件</th><th>定义</th><th>来源或作用</th></tr></thead><tbody>
-          <tr><td><code>[a,b]</code></td><td>目标事件的标注起止时间</td><td>HoloAssist音频语句或视频动作的参考真值</td></tr>
-          <tr><td><code>[s,e]</code></td><td>对应证据行中Agent实际提交的区间，且<code>s&lt;e</code></td><td>被测输出；保持原样</td></tr>
-          <tr><td>真值覆盖率</td><td><code>max(0,min(e,b)−max(s,a)) ÷ (b−a)</code></td><td>至少50%，检查实际覆盖的事件比例</td></tr>
-          <tr><td>区间宽度</td><td><code>e−s ≤ 2×(b−a)＋4秒</code></td><td>限制额外上下文，避免巨大区间包住所有事件</td></tr>
-          <tr><td>事件通过</td><td>同一已对应行中，至少一个原区间同时满足上述两项</td><td>得1，否则得0；有等价真值时任选一段通过，不重复增加分子</td></tr>
+          <tr><td><code>G=[a,b]</code></td><td>目标事件的标注起止时间</td><td>HoloAssist音频语句或视频动作的参考真值</td></tr>
+          <tr><td><code>I=[s,e]</code></td><td>对应证据行中Agent实际提交的区间，且<code>s&lt;e</code></td><td>被测输出；保持原样，须在录像范围内</td></tr>
+          <tr><td>交集时长</td><td><code>J=max(0,min(e,b)−max(s,a))</code></td><td>提交区间与事件实际重合的时长</td></tr>
+          <tr><td>并集时长</td><td><code>U=(e−s)+(b−a)−J</code></td><td>两个区间覆盖的总时长，重合部分只计一次</td></tr>
+          <tr><td>时间交并比</td><td><code>tIoU=J/U ≥0.5</code></td><td>漏掉事件会减少交集；区间过宽会增大并集，两者都会降低tIoU</td></tr>
+          <tr><td>事件通过</td><td>同一已对应行中，至少一个合法原区间达到门槛</td><td>得1，否则得0；有等价真值时任选一段通过，不重复增加分子</td></tr>
         </tbody></table></div>
-        <p>50%覆盖门槛、宽度系数2及额外4秒均为预先冻结的评测参数，不是真值，也不由当前模型的得分决定。该协议允许必要上下文，但不要求毫秒级边界一致。</p>
-        <p class="note">原运行的回答和交付保持原样，并按本页当前时间协议评分；原运行未被要求遵循新增的证据填写细则。模型对应仅确认引用的是哪一事件，不在时间项重新评价回答结论的正误。</p>
+        <p>真值100–104秒时，提交99–105秒的tIoU为4/6≈0.67，通过；提交102–106秒为2/6≈0.33，提交90–110秒为4/20＝0.2，均未通过。计算不加边界容差，也不裁剪或拼接提交区间。</p>
+        <p>这里借用<a href="https://github.com/activitynet/ActivityNet/blob/master/Evaluation/utils.py" target="_blank" rel="noopener">ActivityNet的tIoU定位度量</a>，统一以0.5为本任务的二元门槛。ActivityNet的<a href="https://github.com/activitynet/ActivityNet/blob/master/Evaluation/eval_detection.py" target="_blank" rel="noopener">完整检测评测</a>还按置信度排序、匹配预测并计算多阈值mAP；本页逐事件计分，不报告该mAP。</p>
+        <p class="note">原运行的回答和交付保持原样，并按本页当前时间协议评分；原运行未被要求遵循新增的证据填写细则。事件与证据行的身份对应先前已确定，tIoU计算不在时间项重新评价回答结论的正误。</p>
       </details>
     </article>
     <p class="note rubric-hint">点击下方分类列出全部小项，再点击具体小项查看得1条件、得0条件与判断方式。所有模型使用同一套标准。</p>
@@ -73,7 +75,7 @@
     <details class="disclosure rubric-group" id="rubric-time"><summary><b id="rubric-time-title">时间定位 · 逐事件 · 10分</b> <span>展开全部小项</span></summary><div id="rubric-time-list"></div></details>
     <article class="rubric-block"><h3>2.2 手册 <span>20项 · 四组各10分</span></h3><div class="table-wrap"><table><thead><tr><th>分组</th><th>满分</th><th>固定检查内容</th></tr></thead><tbody id="rubric-dimensions"></tbody></table></div><p><b>手册分＝通过项数×2。</b>每组五项只用于汇总，不再按整体印象或问题严重性分档。每项给出通过条件、范围边界、实际页码和图文依据；同一计分命题只列一次。</p><p class="note">例如“发生两次掉落”与“两次之间有安装尝试”分别检查次数和顺序，不能由一项失败推导另一项失败。可编辑、导出一致和基本可读性作为交付检查，不另计分。全部20项条件可在下方展开；各模型的实际判定见“测试结果 → 手册20项”。</p></article>
     <details class="disclosure rubric-group" id="rubric-manual"><summary>手册原子项 · 20项 · 40分 <span>展开全部小项</span></summary><div id="rubric-manual-list"></div></details>
-    <details class="disclosure"><summary>事实依据、评委分工与指标原理</summary><p>事实依据来自<a href="https://holoassist.github.io/" target="_blank" rel="noopener">HoloAssist</a>的动作、错误、纠正、Conversation转录、源时间及关联关系，并对照源画面。GPT-6.1-Sol（high）完成语义及图文的0/1判定；Gemini 3.1 Pro Preview既有源音频观察只作辅助。主评不接收历史分数或旧评语，手册20项另经一次逐项复核。</p><p>三部分分别对应理解、定位和交付转化，避免一项总括分掩盖具体问题。这套量表针对本任务制定，权重、覆盖门槛和宽度上限属于设计选择；它衡量列出的要求，不是对全部文档质量或真实培训效果的穷尽验证。未进行真人跟做或单模态消融。</p></details>
+    <details class="disclosure"><summary>事实依据、评委分工与指标原理</summary><p>事实依据来自<a href="https://holoassist.github.io/" target="_blank" rel="noopener">HoloAssist</a>的动作、错误、纠正、Conversation转录、源时间及关联关系，并对照源画面。GPT-6.1-Sol（high）完成语义及图文的0/1判定；Gemini 3.1 Pro Preview既有源音频观察只作辅助。主评不接收历史分数或旧评语，手册20项另经一次逐项复核。</p><p>三部分分别对应理解、定位和交付转化，避免一项总括分掩盖具体问题。这套量表针对本任务制定，权重、事件选择和tIoU通过门槛属于设计选择；它衡量列出的要求，不是对全部文档质量或真实培训效果的穷尽验证。未进行真人跟做或单模态消融。</p></details>
   </section>
 
   <section id="results" class="section">
@@ -100,6 +102,6 @@
   <footer><div><a href="../">← OmniALE案例目录</a><a href="data-v2.json">完整公开评分数据 ↗</a><a href="https://github.com/vibrant700/omniale/tree/main/cases/assembly-manual">案例源码 ↗</a></div><p>素材：<a href="https://holoassist.github.io/">HoloAssist</a> · z057-june-28-22-rashult_assemble · 公开变调版本 · <a href="CDLA-Permissive-2.0.txt">CDLA-Permissive-2.0</a>。案例改编与评分不表示经过原数据集作者审核。</p></footer>
 </main>
 <div id="load-error" role="alert" hidden></div>
-<script src="app.js?v=multievent-20261201"></script>
+<script src="app.js?v=tiou50-20261201"></script>
 </body>
 </html>
