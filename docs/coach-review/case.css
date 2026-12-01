@@ -138,3 +138,10 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding-top: 
   .quality-results th:nth-child(2) { width: 23%; white-space: normal; }
   .quality-results th:last-child, .quality-results td:last-child { min-width: 0; overflow-wrap: anywhere; }
 }
+
+/* Binary scoring tables keep both the criterion and its score visible on phones. */
+.atomic-quality,.atomic-sync { table-layout:fixed; }
+.atomic-quality th:first-child { width:82%;white-space:normal; }
+.atomic-quality td { width:18%; }
+.atomic-sync th,.atomic-sync td { white-space:normal;overflow-wrap:anywhere; }
+@media(max-width:640px){.atomic-quality th,.atomic-quality td,.atomic-sync th,.atomic-sync td{padding:9px 7px}.atomic-sync{font-size:12px}}

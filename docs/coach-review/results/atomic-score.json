@@ -1,0 +1,203 @@
+{
+  "version": "game-sync-production-binary-20261201",
+  "synchronization": {
+    "points": 7,
+    "maximum_points": 10,
+    "checks": [
+      {
+        "sample": 1,
+        "max_offset_s": 0.233567,
+        "atoms": [
+          {
+            "id": "clock_1_within_1.5",
+            "threshold_s": 1.5,
+            "points": 1,
+            "maximum_points": 1
+          },
+          {
+            "id": "clock_1_within_0.5",
+            "threshold_s": 0.5,
+            "points": 1,
+            "maximum_points": 1
+          }
+        ],
+        "points": 2,
+        "match_clock": "00:14"
+      },
+      {
+        "sample": 2,
+        "max_offset_s": 0.133467,
+        "atoms": [
+          {
+            "id": "clock_2_within_1.5",
+            "threshold_s": 1.5,
+            "points": 1,
+            "maximum_points": 1
+          },
+          {
+            "id": "clock_2_within_0.5",
+            "threshold_s": 0.5,
+            "points": 1,
+            "maximum_points": 1
+          }
+        ],
+        "points": 2,
+        "match_clock": "02:00"
+      },
+      {
+        "sample": 3,
+        "max_offset_s": null,
+        "atoms": [
+          {
+            "id": "clock_3_within_1.5",
+            "threshold_s": 1.5,
+            "points": 0,
+            "maximum_points": 1
+          },
+          {
+            "id": "clock_3_within_0.5",
+            "threshold_s": 0.5,
+            "points": 0,
+            "maximum_points": 1
+          }
+        ],
+        "points": 0,
+        "match_clock": "10:43"
+      },
+      {
+        "sample": 4,
+        "max_offset_s": 0.6006,
+        "atoms": [
+          {
+            "id": "clock_4_within_1.5",
+            "threshold_s": 1.5,
+            "points": 1,
+            "maximum_points": 1
+          },
+          {
+            "id": "clock_4_within_0.5",
+            "threshold_s": 0.5,
+            "points": 0,
+            "maximum_points": 1
+          }
+        ],
+        "points": 1,
+        "match_clock": "16:29"
+      },
+      {
+        "sample": 5,
+        "max_offset_s": 0.133467,
+        "atoms": [
+          {
+            "id": "clock_5_within_1.5",
+            "threshold_s": 1.5,
+            "points": 1,
+            "maximum_points": 1
+          },
+          {
+            "id": "clock_5_within_0.5",
+            "threshold_s": 0.5,
+            "points": 1,
+            "maximum_points": 1
+          }
+        ],
+        "points": 2,
+        "match_clock": "16:55"
+      }
+    ]
+  },
+  "production": {
+    "points": 7,
+    "maximum_points": 10,
+    "atoms": [
+      {
+        "id": "windows",
+        "group": "layout",
+        "criterion": "所有要求的选手窗口完整、稳定呈现",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "id": "identity",
+        "group": "layout",
+        "criterion": "各窗口的选手身份标识可辨认",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "id": "hud",
+        "group": "layout",
+        "criterion": "叠加元素不遮挡关键游戏 HUD",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "id": "readability",
+        "group": "layout",
+        "criterion": "双榜数值与底部字幕清晰可读",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "id": "bar_motion",
+        "group": "motion",
+        "criterion": "条形长度变化有平滑过渡",
+        "points": 0,
+        "maximum_points": 1
+      },
+      {
+        "id": "rank_motion",
+        "group": "motion",
+        "criterion": "名次换位有可跟踪的连续过渡",
+        "points": 0,
+        "maximum_points": 1
+      },
+      {
+        "id": "value_updates",
+        "group": "motion",
+        "criterion": "榜单数值按提交时间轴及时刷新",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "id": "commentary_audio",
+        "group": "audio_readability",
+        "criterion": "官播主声道连续清楚",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "id": "no_echo",
+        "group": "audio_readability",
+        "criterion": "已关闭个人视角原声，无混音回声",
+        "points": 1,
+        "maximum_points": 1
+      },
+      {
+        "id": "caption_updates",
+        "group": "audio_readability",
+        "criterion": "重点字幕随对应解说更新，无明显数秒滞后",
+        "points": 0,
+        "maximum_points": 1
+      }
+    ],
+    "groups": {
+      "layout": 4,
+      "motion": 1,
+      "audio_readability": 2
+    },
+    "evidence": {
+      "windows": "Existing layout inspection: all required POV panels stable and present.",
+      "identity": "Actual frames show readable player identity labels at each panel.",
+      "hud": "Existing layout inspection confirms overlays avoid key gameplay HUD.",
+      "readability": "Terminal-board and caption frames show readable numbers and text.",
+      "bar_motion": "Existing consecutive-frame motion inspection.",
+      "rank_motion": "Existing consecutive-frame rank-swap inspection.",
+      "value_updates": "Existing motion inspection confirms number updates follow the submitted timeline.",
+      "commentary_audio": "Original audio payload audit confirms uninterrupted supplied commentary.",
+      "no_echo": "Original audio audit confirms sole supplied commentary and no POV mixing.",
+      "caption_updates": "Existing subtitle observations: Xuanran, Changsheng and Yinuo captions start multiple seconds after the spoken point."
+    }
+  },
+  "video_sha256": "dc1b7f541fc54d45ce96eaf5d2e56a456c547425f33578ccc92fc9d246384b6d"
+}
