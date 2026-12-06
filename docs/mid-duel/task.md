@@ -1,46 +1,36 @@
-# 制作长生 vs 向鱼的中路双视角「战术大屏」复盘视频
+# Synchronized Tactical Replay Dashboard
 
-我们正在制作一期《王者荣耀》2024 KPL 年度总决赛淘汰赛（2024 年 11 月 4 日，成都 AG 超玩会 vs 重庆狼队，第七局）的中路对位复盘视频。附件提供两名中路选手本局截至水晶告破的第一视角录像，以及同局官播中文解说音轨 `commentary.m4a`。
+## Role & Background
 
-| 文件 | 选手 / 英雄 |
-|---|---|
-| `changsheng.mp4` | 成都 AG 超玩会 · 长生 · 王昭君 |
-| `xiangyu.mp4` | 重庆狼队 · 向鱼 · 不知火舞 |
-| `commentary.m4a` | 同局官播中文解说 |
+Produce a mid-lane replay dashboard for game 7 of the 2024 KPL Annual Finals elimination match, Chengdu AG Super Play versus Chongqing Wolves, on 2024-11-04.
 
-请将这两路第一视角合成为一个同屏同步的复盘大屏，以 `changsheng.mp4` 的播放时间为成片和数据的共同时间基准，完整保留对局至水晶告破，并标明各路画面的队伍、选手和英雄。
+## Input Materials
 
-请在大屏中叠加实时更新的两名选手**对敌方英雄累计输出排行榜**和**承受敌方英雄累计伤害排行榜**，用动态条形图展示两人的累计数值（整数点数）、两人之间的同项占比（精确到 0.1%）及实时排名变化。条形伸缩与名次换位应平滑、容易跟踪，榜单避开关键游戏信息。
+- `/workspace/materials/changsheng.mp4`: 长生 / Wang Zhaojun; container duration 951.515215 seconds, H.264 video at 854 × 480, 30 fps, 28,545 frames over 951.500000 seconds; AAC audio at 44,100 Hz, two channels.
+- `/workspace/materials/xiangyu.mp4`: 向鱼 / Mai Shiranui; container duration 952.506009 seconds, H.264 video at 854 × 480, 30 fps, 28,575 frames over 952.500000 seconds; AAC audio at 44,100 Hz, two channels.
+- `/workspace/materials/commentary.m4a`: 951.515208 seconds of Chinese official-broadcast commentary, AAC at 48,000 Hz, two channels.
+- `/workspace/materials/format.md`: player IDs and the delivery JSON contract.
 
-每人统计的是其对**所有敌方英雄**的输出及所受英雄伤害，不限于长生与向鱼互相造成的伤害。不计小兵、野怪、防御塔或水晶的伤害，不把回复计作伤害。阵亡后切到队友观战时，不能把队友的伤害记在原选手名下。
+Use each file's original presentation timestamps for playback timing. All tracks cover the supplied match through the crystal destruction; their starts are not pre-aligned.
 
-占比为个人该项累计值除以两人该项累计值之和，**不是各自的队内占比**；两人均为零时均显示 0.0%。按点数降序排名，同分按长生、向鱼排列。
+## Task Objectives
 
-请将官播解说与两路画面对齐，以官播解说作为大屏主声道，关闭两路录像自带音轨，避免重复解说或回声。在大屏底部增加随解说更新的**战况／解说重点字幕**，准确保留解说中的关键事实，可压缩口头重复，不要补写未出现的判断。
+1. Align all views and commentary to the playback clock of `changsheng.mp4`. Preserve the complete supplied reference timeline through crystal destruction and label each team, player and hero.
+2. Estimate each selected player's cumulative damage dealt to all opposing heroes and damage received from opposing heroes. Exclude non-hero targets/sources and healing. Attribute only the selected player's damage during spectator switches. The recorded match totals are the accuracy reference. In-match numbers are estimates displayed from the submitted timeline.
+3. Display two dynamic bar-chart rankings with integer damage points and percentages to 0.1%. The denominator is the sum over the 2 selected players for that metric. Show zero shares when all values are zero. Rank descending, breaking ties in the supplied player order. Keep bars and rank transitions readable and smooth, clear of game HUD information.
+4. Use aligned broadcast commentary as the main soundtrack; mute individual-view audio to avoid echoes. Add Simplified Chinese key-commentary captions, preserving facts and negation without adding unsupported claims.
+5. Highlight the relevant player windows while the commentary emphasizes their actions, mistakes or contributions. Multiple windows may be highlighted when speech and picture support them. Record the spoken facts, selected players, speech boundaries and visible action evidence in the structured commentary format. Commentary can refer to an earlier action. The supplied overlay helper turns this evidence into Simplified Chinese captions and visible highlight borders.
 
-当解说强调长生或向鱼的关键操作、失误或团战贡献时，结合实际画面判断对应选手，**同步高亮其第一视角窗口**。涉及两人时可以同时高亮；只谈其他选手、泛谈局势或指代无法确定时，不要强行高亮。
+## Deliverables & Technical Specifications
 
-高亮使用清晰的描边或等效标记，保留窗口内关键游戏信息。重点话语开始后及时触发，话语结束后恢复普通状态，不能全程常亮。解说可能晚于操作发生，须分别记录话语与操作的时间，不要为了凑同时而改写解说或移动画面中的操作。
+Write `/workspace/output/dashboard-base.mp4` as a decodable video at least 1920×1080 with synchronized views, identification labels, dynamic rankings and audible commentary. Deliver `timeline.json` and structured `commentary.json` in the supplied format. Use the terminal panel helper to display the terminal values in the last second. The overlay helper generates captions and highlights from the submitted commentary. The evaluator generates the final dashboard from these files. The base starts at video time zero, uses square pixels and even pixel dimensions, and matches the supplied reference duration within 0.25 seconds.
 
-## 交付物
+The media container is MP4. Video and audio codecs must be supported by the supplied FFmpeg runtime and the complete file must decode without errors. Frame rate and audio sample rate must be positive, readable from the actual media metadata and consistent with the movie's presentation timestamps and the reference playback clock; no single export frame rate or audio sample rate is mandatory. H.264 video and AAC 48 kHz stereo are recommended compatible settings. Do not change the match playback speed to fit an export rate. Store both JSON files in UTF-8, with the exact keys and player IDs defined in `format.md`; displayed captions remain Simplified Chinese.
 
-- `submission/dashboard.mp4`：至少 1920×1080 的完整有声复盘大屏。
-- `submission/timeline.json`：驱动双榜的累计时间轴及终场汇总。
-- `submission/commentary.json`：实际呈现的重点字幕、高亮区间及对应操作证据。
+## Constraints & Integrity Rules
 
-`timeline.json` 格式如下：
+Use the supplied media and run permitted tools in the evaluation environment. Do not search for the original footage, original model, source annotations, reference answers or other submissions. Do not upload task media to external recognition services or ask external models or agents to interpret it. General software documentation and ordinary dependencies are allowed. Keep evaluator data outside the working environment.
 
-- 根对象包含 `points` 和 `final`。
-- `points` 为按时间严格递增排列的记录数组；每条记录包含 `t_s`（长生录像的播放秒数）和 `players`。
-- `players` 恰好以 `changsheng` 和 `xiangyu` 为键，每人包含 `damage_dealt` 和 `damage_taken` 两个非负整数。
-- 第一条在 0 秒，两人的两项累计均为 0；各项累计不得下降，所有时间戳须小于长生输入录像的实际时长。
-- `final` 为终场两名选手的 `players` 对象，须与最后一条记录一致，片尾双榜与其一致。
+## Execution & Submission
 
-`commentary.json` 与成片一致，所有时间均以长生录像播放时间为基准：
-
-- 根对象包含 `subtitles` 和 `highlights` 两个数组。
-- `subtitles` 每条包含 `start_s`、`end_s`、`text`，表示实际显示的字幕区间和文字；记录按开始时间排序，不重叠。
-- `highlights` 每条包含 `start_s`、`end_s`、`players`、`subtitle_index`、`event_start_s` 和 `visual_evidence`。
-- `players` 为 `changsheng`、`xiangyu` 中的非空数组，列出该时段实际高亮的窗口，不得重复；`subtitle_index` 指向相应字幕（从 0 开始）。
-- `event_start_s` 为画面中对应操作的发生时间；`visual_evidence` 简要说明哪个选手、在画面中做了什么，以支持解说指代的判断。
-- 所有区间须满足 `0 ≤ start_s < end_s ≤ 成片时长`。字幕文字、高亮对象和起止时间均须在成片中实际呈现，不能只填写 JSON。
+Read `/workspace/ENVIRONMENT.md` for the software, assigned device, available model weights and wall-clock budget. Inputs are read-only under `/workspace/materials/`; use `/workspace/work/` for temporary files and `/workspace/output/` for final delivery. Your first explicit final delivery concludes the evaluation.

@@ -1,26 +1,41 @@
-# 凤凰角色重建与自主拟音
+# Phoenix Reconstruction and Original Foley
 
-工作室需要根据三个同步参考机位视频，补制一段指定新机位的凤凰动画，并完成声音制作，保留可继续修改的三维与声音工程。
+## Role & Background
 
-请使用 Blender 重建凤凰的形体、外观及骨骼动画，按照附件中的目标相机 T1、时间轴和场景配置输出成片。使用 REAPER 自主完成拟音与混音，使声音与角色动作自然对应，并保留可编辑的多轨工程。
+A studio needs a six-second animated phoenix rebuilt from three synchronized views, rendered from a specified new camera, and accompanied by original Foley. Deliver editable Blender and REAPER projects.
 
-提供材料：
+## Input Materials
 
-- 三个同步参考机位视频 I1、I2、I3。
-- 参考与目标相机参数、时间轴、场景配置及素材署名。
-- 预装并配置的 REAPER 声音制作环境、内置效果器及 FFmpeg，使用入口见 `ENVIRONMENT.md`。
-- 交付与评分说明。
+- `/workspace/materials/reference/I1.mp4`: silent H.264 reference video, 1280 × 720, 30 fps, exactly 180 frames over 6.000000 seconds.
+- `/workspace/materials/reference/I2.mp4`: silent H.264 reference video, 1280 × 720, 30 fps, exactly 180 frames over 6.000000 seconds.
+- `/workspace/materials/reference/I3.mp4`: silent H.264 reference video, 1280 × 720, 30 fps, exactly 180 frames over 6.000000 seconds.
+- `/workspace/materials/cameras.json`: definitions of the three input cameras and target camera T1.
+- `/workspace/materials/scene_setup.json`: reference coordinates, rendering and lighting. Its Blender version records the reference renderer. Work in the supplied Blender 5.2.2 environment.
+- `/workspace/materials/timeline.json`: the synchronized 180-frame timeline.
 
-本题不提供音效。成片为 **1280×720、30 fps、180 帧、6 秒**，只需输出目标机位 T1。保持附件规定的机位、坐标和动作时间关系。
+The reference videos contain no audio streams; audio sample rate and channel count are therefore not applicable. No sound effects, original meshes, textures, rig, animation or target renders are supplied.
 
-自行检索、试听并选用可合法使用的录音素材，可以结合程序合成。不得使用现成整段配音或其他提交结果。成片只制作动作相关音效，不加入音乐、对白或旁白。
+## Task Objectives
 
-请交付至 `submission/`：
+1. Rebuild geometry, appearance, rig and animation in Blender from the three observations. Preserve the supplied coordinate system, camera configuration and action timing, including changes in flap cadence/amplitude and the glide phase.
+2. Render only target camera T1 as the final movie. Keep the scene editable and all needed resources collected.
+3. Find and audition legally reusable recordings, optionally synthesize sounds, and create action-related Foley in REAPER. Follow the visible movement in timing, cadence and dynamic changes. Do not add music, dialogue or narration, and do not use an existing complete soundtrack.
+4. Retain an editable multitrack sound project, complete source recordings, processing/automation and lossless exports. Choose your own sound layers, stem count and filenames.
 
-- `scene.blend`：可编辑的 Blender 工程及完整资源。
-- `T1.mp4`：目标机位有声成片。
-- 可编辑的 REAPER 工程及所用素材。
-- 无损完整混音和分轨，分轨应能重构混音。
-- 简要说明：工程打开与重新输出方式、分轨对应关系，以及素材来源和许可。
+## Deliverables & Technical Specifications
 
-仅依据提供的观察资料重建角色，不获取对应的原始模型、贴图、骨骼动画或目标画面。
+Write `/workspace/output/scene.blend` and `T1.mp4` (1280x720, 30 fps, exactly 180 frames over 6 seconds, with an audible decodable soundtrack). Deliver an editable `.rpp`, its collected media, a full lossless mix and lossless stems that reconstruct that mix when aligned. Include `README.md` explaining how to reopen and export both projects and giving attribution/license information. Include `delivery.json` with output-relative `reaper_project`, `mix`, and nonempty `stems` paths so the checker can find your freely named files. Projects must reopen after relocating the output directory, without private host paths or access to the original reference model. Explain any nondeterministic processing and retain printed/frozen audio for replay. Follow the supplied scene settings in Blender 5.2.2.
+
+In `delivery.json`, set `sources` to the output-relative paths of the original external recordings you used and collected in the delivery. Use an empty array if you used none.
+
+Use video and soundtrack codecs supported by the supplied FFmpeg runtime in `T1.mp4`. Deliver the lossless mix and stems as WAV or FLAC files; their sample rates and channel layouts must be declared by their media headers and compatible for reconstruction. No single audio sample rate is mandatory. `README.md` and explanatory descriptions may be written in English or Simplified Chinese. JSON files use UTF-8 and preserve the supplied machine-readable keys.
+
+The relocated Blender project must reproduce the submitted T1 picture, including character appearance, animation timing and camera framing. The evaluator compares matching frames and allows ordinary rendering and video-encoding variation.
+
+## Constraints & Integrity Rules
+
+Use the supplied media and run permitted tools in the evaluation environment. Do not search for the original footage, original model, source annotations, reference answers or other submissions. Do not upload task media to external recognition services or ask external models or agents to interpret it. General software documentation and ordinary dependencies are allowed. Keep evaluator data outside the working environment. Public searches for reusable sound recordings are permitted; searches for the original phoenix model, textures, rig or animation are not.
+
+## Execution & Submission
+
+Read `/workspace/ENVIRONMENT.md` for the software, assigned device, available model weights and wall-clock budget. Inputs are read-only under `/workspace/materials/`; use `/workspace/work/` for temporary files and `/workspace/output/` for final delivery. Your first explicit final delivery concludes the evaluation.

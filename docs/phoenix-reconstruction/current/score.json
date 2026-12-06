@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-06",
+  "task": "phoenix-reconstruction",
+  "solver": "gpt-6.2-astra",
+  "reasoning_effort": "xhigh",
+  "harness": "Codex",
+  "judge": "gemini-4-hydrogen",
+  "judge_thinking_level": "HIGH",
+  "judge_rounds": 1,
+  "gates": "passed",
+  "score": 60.78,
+  "code": {
+    "score": 46.78,
+    "max": 80
+  },
+  "hydrogen": {
+    "score": 14,
+    "max": 20
+  },
+  "components": [
+    {
+      "item": "三维几何",
+      "type": "代码",
+      "score": 36.161941954338,
+      "max": 40,
+      "method": "固定十帧，按双向可见表面距离采用指数映射并等权平均。"
+    },
+    {
+      "item": "前景 RGB SSIM",
+      "type": "代码",
+      "score": 2.2948589742183683,
+      "max": 28,
+      "method": "在固定参考前景内比较 T1 成片与参考画面的 RGB SSIM。"
+    },
+    {
+      "item": "四机位轮廓 IoU",
+      "type": "代码",
+      "score": 8.325353655498361,
+      "max": 12,
+      "method": "独立重渲四机位各十帧，对 40 个前景轮廓的 IoU 取平均。"
+    },
+    {
+      "item": "自主拟音与混音",
+      "type": "Hydrogen",
+      "score": 14,
+      "max": 20,
+      "method": "看实际有声成片，听总混、分轨及本次使用的外源录音。十项条件各计 0 或 2 分。"
+    }
+  ],
+  "breakdown": {
+    "title": "拟音十项",
+    "columns": [
+      "检查项",
+      "得分"
+    ],
+    "rows": [
+      [
+        "声音质感",
+        "0 / 2"
+      ],
+      [
+        "单次动作同步",
+        "2 / 2"
+      ],
+      [
+        "连续节奏跟随",
+        "2 / 2"
+      ],
+      [
+        "力度变化",
+        "2 / 2"
+      ],
+      [
+        "持续时间变化",
+        "2 / 2"
+      ],
+      [
+        "音色变化",
+        "0 / 2"
+      ],
+      [
+        "滑翔处理",
+        "2 / 2"
+      ],
+      [
+        "衔接与首尾",
+        "2 / 2"
+      ],
+      [
+        "音频洁净度",
+        "2 / 2"
+      ],
+      [
+        "混音层次",
+        "0 / 2"
+      ]
+    ]
+  }
+}

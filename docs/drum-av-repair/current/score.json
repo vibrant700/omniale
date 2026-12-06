@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-06",
+  "task": "drum-av-repair",
+  "solver": "gpt-6.2-astra",
+  "reasoning_effort": "xhigh",
+  "harness": "Codex",
+  "judge": "gemini-4-hydrogen",
+  "judge_thinking_level": "HIGH",
+  "judge_rounds": 1,
+  "gates": "passed",
+  "score": 62.0,
+  "code": {
+    "score": 39.0,
+    "max": 60
+  },
+  "hydrogen": {
+    "score": 23,
+    "max": 40
+  },
+  "components": [
+    {
+      "item": "错误区间定位",
+      "type": "代码",
+      "score": 10.0,
+      "max": 10,
+      "method": "以 ActivityNet 时间检测 AP 计算。对 tIoU 0.50 到 0.95 的十个阈值取平均，再乘 10。"
+    },
+    {
+      "item": "击打时序同步",
+      "type": "代码",
+      "score": 29,
+      "max": 50,
+      "method": "从交付成片的音轨检测起音。各段先检查最优偏移绝对值 ≤ 45 ms 且 Pearson 相关峰 ≥ 0.15，再以 ±80 ms 对 50 个视觉击打时刻做一对一匹配。"
+    },
+    {
+      "item": "自然衔接",
+      "type": "Hydrogen",
+      "score": 15,
+      "max": 20,
+      "method": "逐段听入口、出口、段内连续性和乐句过渡。每段四项各 1 分。"
+    },
+    {
+      "item": "音频制作质量",
+      "type": "Hydrogen",
+      "score": 8,
+      "max": 20,
+      "method": "逐段听频响、空间、机械重复和叠层或处理伪影。每段四项全通过得 4 分，其余得 0 分。"
+    }
+  ],
+  "breakdown": {
+    "title": "逐段评分",
+    "columns": [
+      "区间",
+      "时序同步",
+      "自然衔接",
+      "制作质量"
+    ],
+    "rows": [
+      [
+        "E1",
+        "10 / 10",
+        "2 / 4",
+        "4 / 4"
+      ],
+      [
+        "E2",
+        "10 / 10",
+        "4 / 4",
+        "0 / 4"
+      ],
+      [
+        "E3",
+        "9 / 10",
+        "3 / 4",
+        "0 / 4"
+      ],
+      [
+        "E4",
+        "0 / 10",
+        "2 / 4",
+        "0 / 4"
+      ],
+      [
+        "E5",
+        "0 / 10",
+        "4 / 4",
+        "4 / 4"
+      ]
+    ]
+  }
+}
