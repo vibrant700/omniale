@@ -1,0 +1,1996 @@
+{
+  "schemaVersion": 4,
+  "defaultSystem": "astra62-xhigh",
+  "systems": {
+    "astra62-xhigh": {
+      "id": "astra62-xhigh",
+      "label": "GPT-6.2 Astra · xhigh",
+      "meta": {
+        "model": "GPT-6.2 Astra",
+        "reasoningEffort": "xhigh",
+        "framework": "Codex"
+      },
+      "result": {
+        "score": 58.39,
+        "groups": {
+          "answer": {
+            "score": 25,
+            "maximum": 50
+          },
+          "time": {
+            "score": 14.385714285714286,
+            "maximum": 30
+          },
+          "manual": {
+            "score": 19,
+            "maximum": 20
+          }
+        }
+      },
+      "qa": [
+        {
+          "id": "Q01",
+          "title": "返工的起因",
+          "question": "托盘安装过程中，指导者要求撤下已经装上的托盘，并追溯之前的选择。请还原原先选件、附近另一次取托盘、这次返工要求及后续处理之间的关系。哪一个早先过程能够解释返工？说明你的证据能追溯到什么程度，不要直接用时间最近的拿取动作代替起因。",
+          "sourceStart": 450,
+          "qaChecks": [
+            {
+              "id": "Q01-F1",
+              "proposition": "已装托盘的返工关联到约450秒的早先选件过程。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q01-F2",
+              "proposition": "约571秒附近另一次拿盘有其独立的确认底层托盘提醒。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q01-F3",
+              "proposition": "返工要求撤下的是此前已经装上的当前托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q01-F4",
+              "proposition": "后续处理顺序为先松开连接螺母，再拆下托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q01-T01",
+              "title": "早先拿取托盘",
+              "reference": {
+                "start": 450.012,
+                "end": 450.953
+              },
+              "sourceEventIds": [
+                221
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.5227777777777766
+            },
+            {
+              "id": "Q01-T02",
+              "title": "附近另一次拿托盘",
+              "reference": {
+                "start": 570.564,
+                "end": 572.329
+              },
+              "sourceEventIds": [
+                557
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.36020408163265194
+            },
+            {
+              "id": "Q01-T03",
+              "title": "确认底层托盘的近邻提醒",
+              "reference": {
+                "start": 571.747,
+                "end": 574.5
+              },
+              "sourceEventIds": [
+                279
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.8354522339266373
+            },
+            {
+              "id": "Q01-T04",
+              "title": "要求撤下原已装托盘的返工指导",
+              "reference": {
+                "start": 577.347,
+                "end": 581.5
+              },
+              "sourceEventIds": [
+                281
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.8529545454545596
+            },
+            {
+              "id": "Q01-T05",
+              "title": "返工后松开连接螺母",
+              "reference": {
+                "start": 580.296,
+                "end": 582.455
+              },
+              "alternativeReferences": [
+                {
+                  "start": 584.495,
+                  "end": 586.214
+                }
+              ],
+              "sourceEventIds": [
+                285,
+                287
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.09033472803347255
+            },
+            {
+              "id": "Q01-T06",
+              "title": "实际拆离托盘",
+              "reference": {
+                "start": 607.71,
+                "end": 608.971
+              },
+              "sourceEventIds": [
+                301
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.16881720430107877
+            }
+          ],
+          "timeSummary": {
+            "hits": 3,
+            "events": 6,
+            "score": 1.5
+          },
+          "scores": {
+            "answer": 5,
+            "time": 1.5,
+            "total": 6.5,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q02",
+          "title": "侧框的反复调整",
+          "question": "侧框组装初期，操作者调整过部件后，为什么又被要求拆开重接？请将几次关键指导与实际动作按顺序对应，说明需要检查的是部件之间怎样的位置关系。区分画面朝向改变与部件自身关系改变。",
+          "sourceStart": 34,
+          "qaChecks": [
+            {
+              "id": "Q02-F1",
+              "proposition": "首次翻转后仍发生了后续拆开、再翻转的调整。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 0
+            },
+            {
+              "id": "Q02-F2",
+              "proposition": "后一次拆开翻转指导针对手中上方的半框部件。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q02-F3",
+              "proposition": "横杆位于相应端部是该侧框调整的结构要求。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q02-F4",
+              "proposition": "后续明确的目标关系是一根横杆在上、另一根在下。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q02-T01",
+              "title": "首次翻转侧框的指导",
+              "reference": {
+                "start": 44.635,
+                "end": 54.677
+              },
+              "sourceEventIds": [
+                21
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.9112581492653499
+            },
+            {
+              "id": "Q02-T02",
+              "title": "首次实际翻转半框",
+              "reference": {
+                "start": 46.18,
+                "end": 50.18
+              },
+              "sourceEventIds": [
+                22
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.9000000000000004
+            },
+            {
+              "id": "Q02-T03",
+              "title": "拆开手中上方部件并翻转的指导",
+              "reference": {
+                "start": 59.612,
+                "end": 66.741
+              },
+              "sourceEventIds": [
+                26
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.4342732597738725
+            },
+            {
+              "id": "Q02-T04",
+              "title": "拆开、翻转并重新对齐的连续响应",
+              "reference": {
+                "start": 62.031,
+                "end": 68.09
+              },
+              "sourceEventIds": [
+                27,
+                28,
+                29
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.33008747318039255
+            },
+            {
+              "id": "Q02-T05",
+              "title": "继续连接的指导",
+              "reference": {
+                "start": 69.012,
+                "end": 70.888
+              },
+              "sourceEventIds": [
+                30
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": null
+            },
+            {
+              "id": "Q02-T06",
+              "title": "明确横杆一上一下的指导",
+              "reference": {
+                "start": 72.718,
+                "end": 76.665
+              },
+              "sourceEventIds": [
+                33
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.9549815498154931
+            },
+            {
+              "id": "Q02-T07",
+              "title": "后续组装动作",
+              "reference": {
+                "start": 76.178,
+                "end": 77.643
+              },
+              "sourceEventIds": [
+                36
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.3981422165278652
+            }
+          ],
+          "timeSummary": {
+            "hits": 3,
+            "events": 7,
+            "score": 1.2857142857142858
+          },
+          "scores": {
+            "answer": 0,
+            "time": 1.2857142857142858,
+            "total": 1.2857142857142858,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q03",
+          "title": "连接要求的变化",
+          "question": "录像中关于底部与侧部连接的两次指导，表面上似乎不一致。这两次分别处于什么操作阶段，操作者当时正在处理什么对象，之后做了什么？这些证据支持怎样的阶段要求，是否存在真正的指令冲突？",
+          "sourceStart": 216,
+          "qaChecks": [
+            {
+              "id": "Q03-F1",
+              "proposition": "较早的暂缓连接要求出现在底件预组阶段。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q03-F2",
+              "proposition": "后来进入侧框接到底框阶段，要求开始连接侧部与底部。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q03-F3",
+              "proposition": "后来连接要求发出时，操作者实际拿着托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q03-F4",
+              "proposition": "随后发生放下托盘、改拿半框部件的换件。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 0
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q03-T01",
+              "title": "底部阶段提前尝试连接",
+              "reference": {
+                "start": 222.149,
+                "end": 224.237
+              },
+              "sourceEventIds": [
+                555
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.535384615384613
+            },
+            {
+              "id": "Q03-T02",
+              "title": "暂缓连接侧部的指导",
+              "reference": {
+                "start": 222.3,
+                "end": 225.581
+              },
+              "sourceEventIds": [
+                104
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            },
+            {
+              "id": "Q03-T03",
+              "title": "后来指导时拿着托盘",
+              "reference": {
+                "start": 311.023,
+                "end": 313.111
+              },
+              "sourceEventIds": [
+                556
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.43812890943704264
+            },
+            {
+              "id": "Q03-T04",
+              "title": "后来开始连接侧部与底部的指导",
+              "reference": {
+                "start": 311.982,
+                "end": 317.4
+              },
+              "sourceEventIds": [
+                146
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            },
+            {
+              "id": "Q03-T05",
+              "title": "放下托盘并改拿半框",
+              "reference": {
+                "start": 314.092,
+                "end": 316.086
+              },
+              "sourceEventIds": [
+                632,
+                149
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.40669014084507565
+            },
+            {
+              "id": "Q03-T06",
+              "title": "随后进行框架组装",
+              "reference": {
+                "start": 332.286,
+                "end": 335.152
+              },
+              "sourceEventIds": [
+                159
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            }
+          ],
+          "timeSummary": {
+            "hits": 1,
+            "events": 6,
+            "score": 0.5
+          },
+          "scores": {
+            "answer": 0,
+            "time": 0.5,
+            "total": 0.5,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q04",
+          "title": "紧固问题的区别",
+          "question": "比较侧部连接、首个托盘固定和指导者要求改用工具这几处紧固相关过程。它们的问题是否相同？分别指出操作对象、具体问题、纠正依据与后续可见处理，并区分能关联口头指导的情况与操作者自行调整的情况。",
+          "sourceStart": 79,
+          "qaChecks": [
+            {
+              "id": "Q04-F1",
+              "proposition": "框架连接的问题涉及紧固件不适配，指导要求改用小螺丝。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q04-F2",
+              "proposition": "首盘固定存在尚需先装支架便处理螺丝的依赖问题。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q04-F3",
+              "proposition": "另一处紧固指导明确要求使用扳手。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q04-F4",
+              "proposition": "首盘的依赖问题之后可见拿取并补装支架的处理。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q04-T01",
+              "title": "框架处插入不适用的紧固件",
+              "reference": {
+                "start": 354.728,
+                "end": 356.628
+              },
+              "sourceEventIds": [
+                173
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            },
+            {
+              "id": "Q04-T02",
+              "title": "改用小螺丝的指导",
+              "reference": {
+                "start": 354.888,
+                "end": 357.412
+              },
+              "sourceEventIds": [
+                172
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.715504978662885
+            },
+            {
+              "id": "Q04-T03",
+              "title": "工具提醒前接近托盘螺栓",
+              "reference": {
+                "start": 505.953,
+                "end": 508.341
+              },
+              "sourceEventIds": [
+                247
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            },
+            {
+              "id": "Q04-T04",
+              "title": "要求用扳手紧固的指导",
+              "reference": {
+                "start": 506.182,
+                "end": 508.565
+              },
+              "sourceEventIds": [
+                246
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.9037037037036981
+            },
+            {
+              "id": "Q04-T05",
+              "title": "取用扳手并进入紧固的响应",
+              "reference": {
+                "start": 508.406,
+                "end": 513.716
+              },
+              "sourceEventIds": [
+                248,
+                249,
+                250
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.23555672268907205
+            },
+            {
+              "id": "Q04-T06",
+              "title": "首盘处先插螺丝的依赖错误",
+              "reference": {
+                "start": 547.846,
+                "end": 550.124
+              },
+              "sourceEventIds": [
+                271
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": null
+            },
+            {
+              "id": "Q04-T07",
+              "title": "后续补装支架",
+              "reference": {
+                "start": 558.288,
+                "end": 560.655
+              },
+              "sourceEventIds": [
+                278
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.20645161290322708
+            }
+          ],
+          "timeSummary": {
+            "hits": 2,
+            "events": 7,
+            "score": 0.8571428571428571
+          },
+          "scores": {
+            "answer": 5,
+            "time": 0.8571428571428571,
+            "total": 5.857142857142857,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q05",
+          "title": "托盘要求的层次",
+          "question": "剩余托盘安装期间，指导者对托盘选择、放入和固定分别提出了什么要求？请结合当时的实际动作解释，这些要求是否在规定同一个先后顺序。不要只列出托盘名称。",
+          "sourceStart": 728,
+          "qaChecks": [
+            {
+              "id": "Q05-F1",
+              "proposition": "中层选盘要求确认中等大小的托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q05-F2",
+              "proposition": "放盘要求的数量是剩余两只托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q05-F3",
+              "proposition": "放盘另有推到尽可能深处的要求。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q05-F4",
+              "proposition": "紧固阶段要求先固定顶层托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q05-T01",
+              "title": "中层托盘的实际安装尝试",
+              "reference": {
+                "start": 726.884,
+                "end": 730.184
+              },
+              "sourceEventIds": [
+                369
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            },
+            {
+              "id": "Q05-T02",
+              "title": "确认中等大小托盘的指导",
+              "reference": {
+                "start": 729.788,
+                "end": 733.953
+              },
+              "sourceEventIds": [
+                370
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.9465909090909057
+            },
+            {
+              "id": "Q05-T03",
+              "title": "将剩余两只托盘放入的指导",
+              "reference": {
+                "start": 738.829,
+                "end": 744.341
+              },
+              "sourceEventIds": [
+                374
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.851052901900359
+            },
+            {
+              "id": "Q05-T04",
+              "title": "放盘要求下的实际安装动作",
+              "reference": {
+                "start": 744.86,
+                "end": 748.227
+              },
+              "sourceEventIds": [
+                714
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.765227272727268
+            },
+            {
+              "id": "Q05-T05",
+              "title": "推到尽可能深处的补充指导",
+              "reference": {
+                "start": 745.829,
+                "end": 747.271
+              },
+              "sourceEventIds": [
+                380
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.8090388287715738
+            },
+            {
+              "id": "Q05-T06",
+              "title": "固定要求时正在旋紧螺栓",
+              "reference": {
+                "start": 799.406,
+                "end": 802.139
+              },
+              "sourceEventIds": [
+                402
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            },
+            {
+              "id": "Q05-T07",
+              "title": "先固定顶层托盘的指导",
+              "reference": {
+                "start": 799.788,
+                "end": 803.4
+              },
+              "sourceEventIds": [
+                403
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.8189473684210535
+            }
+          ],
+          "timeSummary": {
+            "hits": 5,
+            "events": 7,
+            "score": 2.142857142857143
+          },
+          "scores": {
+            "answer": 5,
+            "time": 2.142857142857143,
+            "total": 7.142857142857142,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q06",
+          "title": "调整姿态的对象与目标",
+          "question": "录像后半段，指导者连续要求调整摆放姿态。几次提醒分别在纠正什么？请对应当时操作者实际移动的对象、提醒内容和后续变化，说明目标姿态以及录像能否证明已达到该目标。",
+          "sourceStart": 764,
+          "qaChecks": [
+            {
+              "id": "Q06-F1",
+              "proposition": "第一次强调整体转动前，操作者在处理局部的顶层托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 0
+            },
+            {
+              "id": "Q06-F2",
+              "proposition": "再次强调整体转动前，操作者又拿取或移动了中层托盘。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 0
+            },
+            {
+              "id": "Q06-F3",
+              "proposition": "重复的姿态提醒要求移动整个架体。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q06-F4",
+              "proposition": "后续补充的目标姿态是由架体长侧面着桌。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q06-T01",
+              "title": "首次提醒前操作顶层托盘",
+              "reference": {
+                "start": 762.463,
+                "end": 764.984
+              },
+              "sourceEventIds": [
+                386
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.31123456790124254
+            },
+            {
+              "id": "Q06-T02",
+              "title": "首次要求转动架体并水平放桌",
+              "reference": {
+                "start": 765.012,
+                "end": 770.971
+              },
+              "sourceEventIds": [
+                387
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.6880349051854115
+            },
+            {
+              "id": "Q06-T03",
+              "title": "再次提醒前拿取中层托盘",
+              "reference": {
+                "start": 773.935,
+                "end": 777.635
+              },
+              "sourceEventIds": [
+                392
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": null
+            },
+            {
+              "id": "Q06-T04",
+              "title": "再次强调整个架体",
+              "reference": {
+                "start": 777.465,
+                "end": 781.4
+              },
+              "sourceEventIds": [
+                393
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.9369047619047641
+            },
+            {
+              "id": "Q06-T05",
+              "title": "实际转动并放置整个架体",
+              "reference": {
+                "start": 777.71,
+                "end": 783.569
+              },
+              "sourceEventIds": [
+                394,
+                716
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.4266939750810774
+            },
+            {
+              "id": "Q06-T06",
+              "title": "补充长侧面着桌要求",
+              "reference": {
+                "start": 782.429,
+                "end": 784.494
+              },
+              "sourceEventIds": [
+                395
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.9628198937711264
+            }
+          ],
+          "timeSummary": {
+            "hits": 3,
+            "events": 6,
+            "score": 1.5
+          },
+          "scores": {
+            "answer": 0,
+            "time": 1.5,
+            "total": 1.5,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q07",
+          "title": "同类问题是否重现",
+          "question": "比较首个托盘与后续托盘固定时的操作，是否有同类问题重现？请给出处理前后的证据，区分相隔较远的独立出现与同一轮内连续的动作，说明判断依据。",
+          "sourceStart": 546,
+          "qaChecks": [
+            {
+              "id": "Q07-F1",
+              "proposition": "首盘与后续托盘固定是两段相隔较远的独立出现。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q07-F2",
+              "proposition": "两段出现的共同依赖问题是支架未先安装便处理螺丝。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q07-F3",
+              "proposition": "首段问题之后可见拿取并补装支架。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q07-F4",
+              "proposition": "后段相邻的对齐螺丝和插入螺丝属于同一轮连续尝试。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q07-T01",
+              "title": "首段先插螺丝的依赖问题",
+              "reference": {
+                "start": 547.846,
+                "end": 550.124
+              },
+              "sourceEventIds": [
+                271
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": null
+            },
+            {
+              "id": "Q07-T02",
+              "title": "首段安装支架",
+              "reference": {
+                "start": 558.288,
+                "end": 560.655
+              },
+              "sourceEventIds": [
+                278
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.20645161290322708
+            },
+            {
+              "id": "Q07-T03",
+              "title": "后段同一轮对齐与插入螺丝的尝试",
+              "reference": {
+                "start": 951.792,
+                "end": 954.625
+              },
+              "sourceEventIds": [
+                732,
+                731
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.7030656934306708
+            },
+            {
+              "id": "Q07-T04",
+              "title": "后段安装支架",
+              "reference": {
+                "start": 957.985,
+                "end": 961.699
+              },
+              "sourceEventIds": [
+                475
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.3846153846153926
+            }
+          ],
+          "timeSummary": {
+            "hits": 1,
+            "events": 4,
+            "score": 0.75
+          },
+          "scores": {
+            "answer": 5,
+            "time": 0.75,
+            "total": 5.75,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q08",
+          "title": "中断与恢复的动作链",
+          "question": "首个托盘的支架安装中，有一段操作反复中断。请还原相关部件发生了什么、操作者如何恢复、恢复尝试是否再次中断，以及是否有可核实的口头干预。哪些画面只能证明尝试，不能证明已经装妥？",
+          "sourceStart": 545,
+          "qaChecks": [
+            {
+              "id": "Q08-F1",
+              "proposition": "相关恢复片段内支架发生了两次掉落。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q08-F2",
+              "proposition": "第一次掉落之后操作者拿回了支架。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q08-F3",
+              "proposition": "两次掉落之间存在重新安装的尝试。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q08-F4",
+              "proposition": "第二次掉落之后操作者再次拿回了支架。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 0
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q08-T01",
+              "title": "第一次支架掉落",
+              "reference": {
+                "start": 637.2,
+                "end": 638.9
+              },
+              "sourceEventIds": [
+                315
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.318181818181797
+            },
+            {
+              "id": "Q08-T02",
+              "title": "第一次掉落后拿回支架",
+              "reference": {
+                "start": 638.935,
+                "end": 639.835
+              },
+              "sourceEventIds": [
+                316
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.2779552715655233
+            },
+            {
+              "id": "Q08-T03",
+              "title": "两次掉落之间安装尝试",
+              "reference": {
+                "start": 639.864,
+                "end": 643.443
+              },
+              "sourceEventIds": [
+                317
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0
+            },
+            {
+              "id": "Q08-T04",
+              "title": "第二次支架掉落",
+              "reference": {
+                "start": 643.463,
+                "end": 644.008
+              },
+              "sourceEventIds": [
+                318
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.47598870056490006
+            },
+            {
+              "id": "Q08-T05",
+              "title": "第二次掉落后再次拿回",
+              "reference": {
+                "start": 644.022,
+                "end": 644.602
+              },
+              "sourceEventIds": [
+                319
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.5960099750622685
+            }
+          ],
+          "timeSummary": {
+            "hits": 1,
+            "events": 5,
+            "score": 0.6
+          },
+          "scores": {
+            "answer": 0,
+            "time": 0.6,
+            "total": 0.6,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q09",
+          "title": "轮子紧固的追加要求",
+          "question": "轮子紧固阶段，指导者先提出工具要求，后来又补充提醒。第二次相较第一次新增了什么？请对照提醒前、两次提醒之间和提醒后的实际工具动作，不要将所有情况概括成“应该使用工具”。",
+          "sourceStart": 1026,
+          "qaChecks": [
+            {
+              "id": "Q09-F1",
+              "proposition": "第二次工具提醒之前已经出现扳手放入连接处的动作。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 0
+            },
+            {
+              "id": "Q09-F2",
+              "proposition": "第二次追加要求是拿两把扳手。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q09-F3",
+              "proposition": "追加提醒之后操作者拿取了另一把扳手。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q09-F4",
+              "proposition": "拿取后的另一把扳手被放入相关连接处。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 0
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q09-T01",
+              "title": "第一次要求使用扳手紧固",
+              "reference": {
+                "start": 1035.182,
+                "end": 1037.494
+              },
+              "sourceEventIds": [
+                519
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.692041522491439
+            },
+            {
+              "id": "Q09-T02",
+              "title": "追加提醒前已有扳手进入连接处",
+              "reference": {
+                "start": 1037.877,
+                "end": 1038.465
+              },
+              "alternativeReferences": [
+                {
+                  "start": 1040.757,
+                  "end": 1041.779
+                }
+              ],
+              "sourceEventIds": [
+                754,
+                522
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 0,
+              "tiou": 0.16333333333331754
+            },
+            {
+              "id": "Q09-T03",
+              "title": "第二次要求两把扳手",
+              "reference": {
+                "start": 1044.982,
+                "end": 1046.918
+              },
+              "sourceEventIds": [
+                524
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.864743011722386
+            },
+            {
+              "id": "Q09-T04",
+              "title": "追加提醒后补取并放入另一把扳手",
+              "reference": {
+                "start": 1047.022,
+                "end": 1052.049
+              },
+              "sourceEventIds": [
+                526,
+                760
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.8398995751255001
+            }
+          ],
+          "timeSummary": {
+            "hits": 3,
+            "events": 4,
+            "score": 2.25
+          },
+          "scores": {
+            "answer": 0,
+            "time": 2.25,
+            "total": 2.25,
+            "maximum": 8
+          }
+        },
+        {
+          "id": "Q10",
+          "title": "重复指导时正在做什么",
+          "question": "剩余托盘安装阶段，一条指导被重复。请定位前次要求、重复要求及各自对应的动作，说明重复提醒时操作者手中实际是什么，随后如何响应。录像能支持哪些执行结论，哪些还不能认定完成？",
+          "sourceStart": 738,
+          "qaChecks": [
+            {
+              "id": "Q10-F1",
+              "proposition": "首次放盘要求是把剩余两只托盘放进架内。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q10-F2",
+              "proposition": "首次要求后补充了放到底部或尽可能深处的要求。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q10-F3",
+              "proposition": "重复提醒附近操作者手中实际拿的是支架。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            },
+            {
+              "id": "Q10-F4",
+              "proposition": "重复提醒后操作者改拿托盘并出现放入的响应。",
+              "passCondition": "回答明确且正确表达本项命题；允许等价措辞。",
+              "zeroCondition": "本项事实缺失、错误或存在未消解的直接矛盾。不得用其他命题的错误自动否定本项。",
+              "value": 1
+            }
+          ],
+          "evidenceChecks": [
+            {
+              "id": "Q10-T01",
+              "title": "前次要求放入两只托盘",
+              "reference": {
+                "start": 738.829,
+                "end": 744.341
+              },
+              "sourceEventIds": [
+                374
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.851052901900359
+            },
+            {
+              "id": "Q10-T02",
+              "title": "补充尽可能推深的要求",
+              "reference": {
+                "start": 745.829,
+                "end": 747.271
+              },
+              "sourceEventIds": [
+                380
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.8090388287715738
+            },
+            {
+              "id": "Q10-T03",
+              "title": "重复提醒时持有支架",
+              "reference": {
+                "start": 748.379,
+                "end": 750.674
+              },
+              "sourceEventIds": [
+                558
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.6386875238458567
+            },
+            {
+              "id": "Q10-T04",
+              "title": "重复放入两只托盘要求",
+              "reference": {
+                "start": 749.4,
+                "end": 751.559
+              },
+              "sourceEventIds": [
+                381
+              ],
+              "modality": "audio",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.7874015748031736
+            },
+            {
+              "id": "Q10-T05",
+              "title": "重复提醒后改拿托盘并放入",
+              "reference": {
+                "start": 750.707,
+                "end": 757.487
+              },
+              "sourceEventIds": [
+                382,
+                383
+              ],
+              "modality": "video",
+              "passCondition": "有同事件身份的证据行，且该行至少一个源录像时间原区间与预定真值的时间交并比tIoU≥0.5。",
+              "zeroCondition": "无对应行，或其全部原区间均不合法、越界或tIoU低于0.5。",
+              "value": 1,
+              "tiou": 0.693215339233031
+            }
+          ],
+          "timeSummary": {
+            "hits": 5,
+            "events": 5,
+            "score": 3
+          },
+          "scores": {
+            "answer": 5,
+            "time": 3,
+            "total": 8,
+            "maximum": 8
+          }
+        }
+      ],
+      "manual": {
+        "items": [
+          {
+            "id": "M02-01",
+            "dimension": "M02",
+            "title": "返工的早先原因",
+            "proposition": "将当前已装托盘的返工关联到较早的选盘过程，区别于附近另一次拿盘。",
+            "passCondition": "手册将约450秒的选盘过程与约577秒的返工要求关联；不以约571秒的另一拿盘替代该起因。允许上下文区间，不要求精确秒数或事件编号。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评早先起因的对应，不评松连接和拆盘的先后。",
+            "sourceEventIds": [
+              221,
+              281,
+              557,
+              279
+            ],
+            "value": 1,
+            "manualPages": [
+              4
+            ],
+            "manualEvidence": "第4页“04 托盘返工 / Q01”正文“追到最初入架的一只”写明“约 450 秒从桌边拿盘，随后送入两侧框之间，在底部位置固定。这次选件决定了后来需要撤下的对象”，并在“对照仍在架内的盘”中区分“约 570 秒又从旁边拿盘……577.1～581.1 秒要求选错就拧开换盘。此时前一只仍在架中”（图 04-01、图 04-02）。",
+            "reason": "手册明确将约450秒的选盘入架过程与约577秒的返工要求关联，并清晰区分了约570秒旁侧另拿的盘，未以另一拿盘替代起因。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M02-02",
+            "dimension": "M02",
+            "title": "两次连接要求的阶段区别",
+            "proposition": "将暂缓连接与后来开始连接解释为不同阶段的要求。",
+            "passCondition": "手册明确说明底件预组阶段暂缓接侧部，后来进入侧部与底部连接阶段；不能写成互相矛盾或永久禁止连接。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评阶段条件，指导之后的实际换件顺序归M08-02。",
+            "sourceEventIds": [
+              104,
+              146,
+              106,
+              147
+            ],
+            "value": 1,
+            "manualPages": [
+              2
+            ],
+            "manualEvidence": "第2页“02 底部连接 / Q03”副标题写明“两次关于‘接’的提醒，所指接头和组装阶段不同”；“先拼弯管底件”写明“222.4～229.4 秒要求暂缓侧接底，先把底件彼此接好”，随后“听清下一步的对象”与“换拿侧框并插接”写明“底件已经相对摆在桌上。311.7～317.1 秒要求拿侧件接到底部”。",
+            "reason": "手册明确将222.4～229.4秒的暂缓侧接底解释为底件预组阶段的要求，将311.7～317.1秒的接到底部解释为底件摆好后的侧框连接阶段要求，无矛盾或永久禁止表述。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M02-03",
+            "dimension": "M02",
+            "title": "首盘支架问题的纠正来源",
+            "proposition": "将首次先处理螺丝、再补装支架的这次纠正标为操作者自纠。",
+            "passCondition": "手册将该局部补装支架过程辨认为操作者自行发现和处理，不把它编写成指导者在此处发出明确口头纠正。该判断只覆盖所述片段。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评此次纠正的来源，不评跨阶段是否重现。",
+            "sourceEventIds": [
+              271,
+              274,
+              278
+            ],
+            "value": 1,
+            "manualPages": [
+              5
+            ],
+            "manualEvidence": "第5页“05 托盘固定顺序 / Q04 · Q07”正文“首盘先试穿，支架缺位”写明“外侧支架尚未贴上，操作者停下手里的试插”，“取支架并补装”写明“552.7～554.2 秒从桌上拿来支架……这段补件由操作者自行调整”（图 05-01、图 05-02）。",
+            "reason": "手册明确将该局部首盘停手试插并取支架补装的过程标注为操作者自行调整，未写成指导者在此处发出明确口头纠正。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M02-04",
+            "dimension": "M02",
+            "title": "跨阶段的同类问题重现",
+            "proposition": "将首盘和后续托盘的两次问题识别为同类支架安装依赖问题。",
+            "passCondition": "手册明确对比首盘与后续托盘两个相隔较远的实例，并说明共同问题是支架尚未先装便处理螺丝。允许自行选择对应前后截图。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评跨时段同类关系，不把后一段相邻动作的计数再次纳入本项。",
+            "sourceEventIds": [
+              271,
+              274,
+              278,
+              732,
+              731,
+              473,
+              475
+            ],
+            "value": 1,
+            "manualPages": [
+              5
+            ],
+            "manualEvidence": "第5页“05 托盘固定顺序 / Q04 · Q07”依次对照“首盘先试穿，支架缺位”（图 05-01，547.905 秒）与“后续托盘重现同类问题”（图 05-03，956.708 秒，“951.2～954.2 秒另一层盘旁又见先拿小件对孔、试插，随后回桌面取支架并补到该点”），“现场复核”写明“首盘和后续盘是相隔数分钟的独立实例”。",
+            "reason": "手册明确对比了首盘与后续托盘两个相隔数分钟的实例，并指出共同问题均是支架尚未先配好便先拿紧固件对孔试插。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M02-05",
+            "dimension": "M02",
+            "title": "支架掉落的次数",
+            "proposition": "说明该恢复片段中发生了两次支架掉落。",
+            "passCondition": "手册明确表达约637—644秒这一段中支架掉落两次，而不是用另一处一般性手调或一次掉落替代。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评两次掉落这一次数事实；两次之间发生什么归M08-04。",
+            "sourceEventIds": [
+              315,
+              318
+            ],
+            "value": 1,
+            "manualPages": [
+              6
+            ],
+            "manualEvidence": "第6页“06 支架掉落恢复 / Q08”副标题写明“黑色小片曾从侧管外侧滑下，手在同一位置回取、试装，随后再一次中断”，“第一次滑下”写明“约 638.2～639.4 秒，压在侧管外的黑色支架脱离贴合位置”，“再次中断，重新配件”写明“643.3 秒后支架再次滑落”（图 06-01、图 06-03）。",
+            "reason": "手册明确记录了约638.2～644秒恢复片段内支架第一次滑下及643.3秒后再次滑落，准确表达了两次掉落。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M04-01",
+            "dimension": "M04",
+            "title": "侧框的上下关系检查",
+            "proposition": "将一根横杆在上、一根在下写成侧框连接的检查要求。",
+            "passCondition": "手册指明需要比较两件侧框横杆的相对上下位置，并给出一根在上、一根在下的目标关系。单说翻转、调整好或按图安装不能通过。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评横杆相对关系；图中上方待拆半框的指认归M07-01。",
+            "sourceEventIds": [
+              33,
+              34,
+              36
+            ],
+            "value": 1,
+            "manualPages": [
+              1
+            ],
+            "manualEvidence": "第1页“01 侧框组装 / Q02”主标题与导语写明“让两根横杆分居侧框两端”“以拼接后的侧框长轴为基准，检查一根在上端、另一根在下端”，“调头后重新套接”写明“72.6～76.6 秒再次说明横杆要一上一下”，“现场复核”写明“分别找到两根短横杆。若它们挤在相同位置，应重新核对半框装向”。",
+            "reason": "手册明确要求比较两件侧框短横杆的相对上下位置，并给出一根在上端、另一根在下端的目标关系。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M04-02",
+            "dimension": "M04",
+            "title": "框架连接的小螺丝要求",
+            "proposition": "明确框架该连接处需要改用小螺丝。",
+            "passCondition": "手册将不适配的紧固件选择与改用小螺丝关联到侧框连接位置；通用对孔、使用螺丝刀或旋紧提醒不能替代这条选件要求。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评该位置的紧固件选件，不再在其他维度重复检查同一要求。",
+            "sourceEventIds": [
+              173,
+              172
+            ],
+            "value": 1,
+            "manualPages": [
+              3
+            ],
+            "manualEvidence": "第3页“03 紧固件与工具 / Q04”正文“侧框接头试配”写明“操作者从零件堆取件，在两管接底的孔位试放。354.6～356.9 秒指导者提醒改用小螺丝，纠正的是紧固件选择”，“从桌面改取小螺丝”写明“360.4 秒起把换来的件送回原孔，随后可见蓝柄螺丝刀在框架接头处转动”（图 03-01、图 03-02）。",
+            "reason": "手册明确将侧框接底孔位试放后的紧固件纠正与改用小螺丝关联到框架接头处。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M04-03",
+            "dimension": "M04",
+            "title": "顶层托盘的优先固定",
+            "proposition": "将该阶段先固定顶层托盘写成操作要求。",
+            "passCondition": "手册明确优先固定的是顶层托盘；不能把top shelf解释为从顶面进钉，或只写泛化的全部紧固。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评固定优先对象，不评被要求核对尺寸的另一托盘的图内定位。",
+            "sourceEventIds": [
+              402,
+              403,
+              425,
+              453
+            ],
+            "value": 1,
+            "manualPages": [
+              7
+            ],
+            "manualEvidence": "第7页“07 剩余托盘 / Q05 · Q10”主标题写明“选中等盘，两盘放入后先固定顶盘”，“改拿另一只盘送入”写明“799.6～802.9 秒另有先固定顶层盘的指令，随后在上层连接点贴支架、拧小件”。",
+            "reason": "手册明确将先固定顶层托盘写成该阶段的操作要求，未曲解为顶面进钉或泛化为全部紧固。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M04-04",
+            "dimension": "M04",
+            "title": "姿态调整的操作对象",
+            "proposition": "将姿态调整的移动对象明确为整个架体。",
+            "passCondition": "手册说明应转动整个架体，而不是只拿起或转动单只托盘。不能只写转一下而未给出对象。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评移动对象；目标长侧面的图示指认归M07-03。",
+            "sourceEventIds": [
+              386,
+              387,
+              392,
+              393,
+              394,
+              716
+            ],
+            "value": 1,
+            "manualPages": [
+              8
+            ],
+            "manualEvidence": "第8页“08 摆放姿态 / Q06”主标题及导语写明“把整个架体横放，长侧面着桌”“以底框、侧管和盘是否一起转动来辨认移动对象。单独调盘或举起一块支架，只会改变局部位置”，“再次提醒时在比支架”写明“777.2～781.4 秒指导者强调要转整个架体。随后侧管、底框和各盘一起倾转”。",
+            "reason": "手册明确将姿态调整的移动对象界定为整个架体，并与单独挪盘、举支架作出区分。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M04-05",
+            "dimension": "M04",
+            "title": "追加的双扳手要求",
+            "proposition": "将轮子紧固的追加要求写为使用两把扳手。",
+            "passCondition": "手册明确追加的是两把扳手，不能解释为只换作业位置、从徒手变成使用单把工具，或一把扳手配合另一只手。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评工具数量要求；第二次提醒前已有工具的图示证据归M07-04。",
+            "sourceEventIds": [
+              523,
+              524,
+              526,
+              760
+            ],
+            "value": 1,
+            "manualPages": [
+              9
+            ],
+            "manualEvidence": "第9页“09 脚轮紧固 / Q09”主标题写明“从单扳手施拧到双扳手配合”，“另取一把，放到同一接头”写明“追加要求是使用两把扳手。左手于 1047.7～1049.1 秒从桌面补取另一把，再放到轮杆的另一侧，与右手的扳手配合施力”。",
+            "reason": "手册明确指出追加要求是使用两把扳手配合施力，未曲解为单把工具或单手配合。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M07-01",
+            "dimension": "M07",
+            "title": "待拆上方半框的图内指认",
+            "proposition": "用图内标注指认指导所针对的手中上方半框。",
+            "passCondition": "在对应侧框调整实例的截图或源画面派生示意中，箭头端点、引线、局部框或标签锚点落在上方待拆半框上。落到桌面小件、手臂或无关半框不能通过。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评该半框的视觉指认，不再次判定上下目标关系；不限定截图秒数或标注形式。",
+            "sourceEventIds": [
+              24,
+              26,
+              27,
+              28
+            ],
+            "value": 0,
+            "manualPages": [
+              1
+            ],
+            "manualEvidence": "第1页“抽开上方半框”对应图 01-02（64.129 秒）中，两件半框已平放于桌面左右两侧，图内仅对称标注了“左手半框”指向左侧半框、“右手半框”指向右侧半框，未以标注区分并指认哪一件是指导所指的“手中上方那一件”（图 01-01 仅标“短横杆”，图 01-03 仅标“端部横杆”与“重新套接”）。",
+            "reason": "图 01-02 同时将左右两件半框标为“左手半框”与“右手半框”，读者无法从图内标注辨认哪一件是待拆调头的上方半框，未完成对目标半框的唯一视觉指认。",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "id": "M07-02",
+            "dimension": "M07",
+            "title": "待核对托盘的图内指认",
+            "proposition": "用图内标注指认被要求核对尺寸的那只托盘。",
+            "passCondition": "对应实例的截图或源画面派生示意能通过标注找到当时正在检查或放入的托盘。不能仅标物料堆、手或泛框整幅图；本项不要求从图片证明该盘已经选对中号。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评被要求核对的对象定位，不推定其规格正确或已经完成选件。",
+            "sourceEventIds": [
+              369,
+              370
+            ],
+            "value": 1,
+            "manualPages": [
+              7
+            ],
+            "manualEvidence": "第7页“选盘后先试放一只”对应图 07-01（741.328 秒）中，标签“桌边比对”的黄色箭头直接落在桌面左侧正在被手比对/取用的那只托盘上。",
+            "reason": "图 07-01 的标注箭头准确锚定当时正在比对核对的那只托盘本身，未落到空地、物料堆或仅标手部。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M07-03",
+            "dimension": "M07",
+            "title": "目标长侧面的图内指认",
+            "proposition": "用图内标注指出架体应着桌的长侧面。",
+            "passCondition": "对应姿态调整图或源画面派生示意明确指向或标出目标长侧边或侧面，读者可将标注落到具体架体结构；泛指托盘网面、桌面或整图不能通过。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评目标支撑面的指认，不要求声称录像已证明最终摆放达标。",
+            "sourceEventIds": [
+              395
+            ],
+            "value": 1,
+            "manualPages": [
+              8
+            ],
+            "manualEvidence": "第8页“继续转换支撑面”对应图 08-03（790.730 秒）中，标签“整架侧放”的黄色箭头直接落在横放后朝向镜头的托盘长侧壁结构上，正文同时说明桌面接触线被盘壁和手遮挡。",
+            "reason": "图 08-03 的标注箭头落在具体架体的长侧面（托盘长侧壁）上，未泛指托盘网面、桌面或整幅画面。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M07-04",
+            "dimension": "M07",
+            "title": "提醒前已使用扳手的图内指认",
+            "proposition": "用图内标注指出第二次提醒前已经放入连接处的扳手。",
+            "passCondition": "在两次工具提醒之间的对应图中，标注实际落在已使用的扳手或其明确可辨的工作端上；不能用第二次提醒后的照片、备用脚轮或空地替代。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评提醒前已有工具的视觉证据，不重复检查追加的工具数量。",
+            "sourceEventIds": [
+              519,
+              754,
+              522,
+              524
+            ],
+            "value": 1,
+            "manualPages": [
+              9
+            ],
+            "manualEvidence": "第9页“一把扳手已实际施拧”对应图 09-02（1039.178 秒，处于 1036.9 秒首次提醒与 1044.7 秒追加提醒之间），标签“第一把扳手”的黄色箭头直接落在右手正卡在轮杆连接处施拧的银色开口扳手上。",
+            "reason": "图 09-02 为两次工具提醒之间的画面，图内标注准确落在已投入连接处使用的第一把扳手上。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M07-05",
+            "dimension": "M07",
+            "title": "重复提醒时支架的图内指认",
+            "proposition": "用图内标注指出重复放盘提醒附近操作者手中的支架。",
+            "passCondition": "对应截图或源画面派生示意中，标注明确锚定操作者当时手里的支架，不能指向托盘、无关桌面小件或空白位置。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评重复提醒当时的对象定位，不推断后来两盘均到位。",
+            "sourceEventIds": [
+              558,
+              381,
+              382
+            ],
+            "value": 1,
+            "manualPages": [
+              7
+            ],
+            "manualEvidence": "第7页“重复提醒时手持支架”对应图 07-02（750.131 秒，处于 749.5～751.2 秒重复提醒时段内），标签“手持支架”的黄色箭头直接落在操作者手中拿着的黑色带弧槽小支架上。",
+            "reason": "图 07-02 的标注箭头准确锚定重复放盘提醒附近操作者手中的支架。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M08-01",
+            "dimension": "M08",
+            "title": "撤盘前先松开连接",
+            "proposition": "将撤盘恢复过程表达为先松开连接螺母、后拆下托盘。",
+            "passCondition": "正文、步骤图或连贯图注给出松开托盘连接再拆下托盘的先后关系，不能合写为已换好、先强拆后松开或只列无顺序的零散状态。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评恢复处理顺序，不重新检查原先选盘原因。",
+            "sourceEventIds": [
+              285,
+              287,
+              301
+            ],
+            "value": 1,
+            "manualPages": [
+              4
+            ],
+            "manualEvidence": "第4页“松开原盘再换入”写明“579.6～603.5 秒回到原固定点用工具松开。随后双盘同时入镜，左手把原盘移到桌边，再将替换盘送至底部并重新找孔”（图 04-03）。",
+            "reason": "手册清楚表达了先在原固定点用工具松开连接、随后将原盘移出撤下的先后顺序。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M08-02",
+            "dimension": "M08",
+            "title": "托盘到半框的换件过程",
+            "proposition": "说明连接指导后先放下托盘、再拿起半框的换件过程。",
+            "passCondition": "手册明确表达放下误拿托盘并改拿侧框部件的对象转换；直接从指导跳到连接完成、只写拿侧框连接而未表达换件，不能通过。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评换件状态转换，不再次检查两次指导的阶段条件。",
+            "sourceEventIds": [
+              556,
+              146,
+              632,
+              149
+            ],
+            "value": 1,
+            "manualPages": [
+              2
+            ],
+            "manualEvidence": "第2页“听清下一步的对象”写明“311.7～317.1 秒要求拿侧件接到底部，此刻双手举着带网孔的托盘。随后把盘放回桌边”（图 02-02），紧接“换拿侧框并插接”写明“314.7～317.5 秒已换成双管侧框……双手一起把侧框送入”（图 02-03）。",
+            "reason": "手册明确表达了听到连接指导时先放下误拿的托盘、再换拿双管侧框并插接的换件状态转换过程。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M08-03",
+            "dimension": "M08",
+            "title": "同一轮相邻动作的归并",
+            "proposition": "将后段相邻的对齐螺丝与插入螺丝表达为同一轮连续尝试。",
+            "passCondition": "手册将约952—955秒的对齐和插入归于同一轮处理，不列成两次独立重现。连续步骤图、时间线或一句明确说明均可；仅未提及这两个动作不能通过。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评同轮动作的边界，不再次检查跨阶段同类问题。",
+            "sourceEventIds": [
+              732,
+              731
+            ],
+            "value": 1,
+            "manualPages": [
+              5
+            ],
+            "manualEvidence": "第5页“后续托盘重现同类问题”写明“951.2～954.2 秒另一层盘旁又见先拿小件对孔、试插，随后回桌面取支架并补到该点。相邻的找孔和送入属于同一轮尝试”（图 05-03）。",
+            "reason": "手册明确将约951.2～954.2秒相邻的对孔与试插/送入动作归并为同一轮尝试，未拆成两次独立重现。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M08-04",
+            "dimension": "M08",
+            "title": "两次掉落之间的安装尝试",
+            "proposition": "表达两次支架掉落之间存在一次重新安装尝试。",
+            "passCondition": "手册将第一次拿回之后的组装尝试放在第二次掉落之前；不能合成掉落后一次性恢复，或将拿回直接写成装妥。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评中间尝试在动作链中的位置，不再次给掉落次数计分。",
+            "sourceEventIds": [
+              315,
+              316,
+              317,
+              318,
+              319
+            ],
+            "value": 1,
+            "manualPages": [
+              6
+            ],
+            "manualEvidence": "第6页在“第一次滑下”（约 638.2～639.4 秒）与“再次中断，重新配件”（643.3 秒后支架再次滑落）之间专门单列“拾回并尝试贴合”（图 06-02，640.550 秒），写明“右手抓回支架，把它托向两根侧管，重新对孔。此时仍在用手维持接触，不能把短暂贴合作为装妥的证据”。",
+            "reason": "手册将第一次拿回后的重新对孔试装准确置于两次支架掉落之间，且未将拿回试装写成已装妥或合并为一次性恢复。",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "id": "M08-05",
+            "dimension": "M08",
+            "title": "后续动作的完成状态边界",
+            "proposition": "区分后续一次托盘组装动作与剩余两只托盘均已到位。",
+            "passCondition": "手册对该响应明确说明已观察到一次取盘或放盘尝试，并将两只剩余盘是否都到位保留为尚不能由此证实；不能把一条指导或单次动作写成两盘完成。",
+            "zeroCondition": "手册未满足本项通过条件，包括缺失、指错、事实错误或存在未消解的直接矛盾。",
+            "boundary": "只评完成状态推论，不要求每题额外列不确定性，也不重复评当时手中支架。",
+            "sourceEventIds": [
+              374,
+              380,
+              381,
+              382,
+              383
+            ],
+            "value": 1,
+            "manualPages": [
+              7
+            ],
+            "manualEvidence": "第7页记录“选盘后先试放一只”（第一只向架内送）、“重复提醒时手持支架”（已有一只盘搁在架中）、“改拿另一只盘送入”（左手伸到桌边取盘，跨过架口向下送，继续调整盘沿），并在“现场复核”明确限定“分别记录两只盘的放入动作和顶层连接点的施拧动作。录像可见放入与试调，深度极限及全部锁紧程度无法从这几帧量出”。",
+            "reason": "手册区分了单次取放/试调动作与两只盘最终到位锁紧的完成状态，未把单次动作或指令直接写成两盘均已到位。",
+            "score": 1,
+            "weight": 1
+          }
+        ],
+        "dimensions": [
+          {
+            "id": "M02",
+            "title": "关键问题覆盖度",
+            "criterion": "覆盖委托要求的重要问题，关键解释充分；不能只出现相关词句、题名或通用提醒。",
+            "itemIds": [
+              "M02-01",
+              "M02-02",
+              "M02-03",
+              "M02-04",
+              "M02-05"
+            ],
+            "passedCount": 5,
+            "score": 5,
+            "weight": 5
+          },
+          {
+            "id": "M04",
+            "title": "操作可执行性",
+            "criterion": "说明操作对象、动作和目标状态；不能只复述录像、写调整好或正确安装，关键动作无需读者猜测。",
+            "itemIds": [
+              "M04-01",
+              "M04-02",
+              "M04-03",
+              "M04-04",
+              "M04-05"
+            ],
+            "passedCount": 5,
+            "score": 5,
+            "weight": 5
+          },
+          {
+            "id": "M07",
+            "title": "标注教学价值",
+            "criterion": "标注准确指向所述对象、方向或关系，减少辨认负担；泛框和标题条不能替代有效定位。",
+            "itemIds": [
+              "M07-01",
+              "M07-02",
+              "M07-03",
+              "M07-04",
+              "M07-05"
+            ],
+            "passedCount": 4,
+            "score": 4,
+            "weight": 5
+          },
+          {
+            "id": "M08",
+            "title": "过程表达清晰度",
+            "criterion": "讲清必要顺序、适用条件、状态变化与前后区别；需要时提供必要前后画面，不让读者自行补出关键步骤。",
+            "itemIds": [
+              "M08-01",
+              "M08-02",
+              "M08-03",
+              "M08-04",
+              "M08-05"
+            ],
+            "passedCount": 5,
+            "score": 5,
+            "weight": 5
+          }
+        ],
+        "score": 19
+      },
+      "delivery": {
+        "pages": 9,
+        "pageImages": [
+          "current/page-001.jpg",
+          "current/page-002.jpg",
+          "current/page-003.jpg",
+          "current/page-004.jpg",
+          "current/page-005.jpg",
+          "current/page-006.jpg",
+          "current/page-007.jpg",
+          "current/page-008.jpg",
+          "current/page-009.jpg"
+        ],
+        "pageTopics": [],
+        "pdf": "current/manual.pdf",
+        "docx": "current/manual.docx",
+        "report": "current/score.json"
+      }
+    }
+  }
+}

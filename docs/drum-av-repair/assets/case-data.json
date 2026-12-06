@@ -1,0 +1,174 @@
+{
+  "title": "Drum AV Repair",
+  "solver": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "framework": "Codex CLI 0.142.4",
+  "total": 62,
+  "regions": [
+    {
+      "id": "E1",
+      "title": "轻击与换鼓",
+      "window": [
+        1.62,
+        7.7
+      ],
+      "local": [
+        1.5,
+        4.58
+      ],
+      "support": [
+        3.12,
+        6.2
+      ],
+      "media": {
+        "reference": "assets/clips/E1-reference.mp4",
+        "repaired": "assets/clips/E1-repaired.mp4",
+        "corrupted": "assets/clips/E1-corrupted.mp4"
+      },
+      "scores": {
+        "correspondence": 10,
+        "blending": 2,
+        "quality": 4,
+        "total": 16
+      },
+      "analysis": [
+        "最佳偏移 0 ms，相关峰 0.3764。段级门控通过，同步得 10 / 10。",
+        "入口 · 在 entry 约 1.5 秒切点处，原本偏暗、带房间混响的原声鼓组突然硬切为明亮紧凑、高频踩镲密集且音色与密度明显不同的鼓组，存在突兀的音色与密度跳变",
+        "出口 · 在 exit 约 1.5 秒切点处，明亮紧凑的鼓组节拍突然硬切回较暗的原声房间鼓组，前段高频与鼓件尾音被截断，出现非演奏本身的突兀跳变"
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "快速交替节奏",
+      "window": [
+        25.47,
+        31.54
+      ],
+      "local": [
+        1.5,
+        4.57
+      ],
+      "support": [
+        26.97,
+        30.04
+      ],
+      "media": {
+        "reference": "assets/clips/E2-reference.mp4",
+        "repaired": "assets/clips/E2-repaired.mp4",
+        "corrupted": "assets/clips/E2-corrupted.mp4"
+      },
+      "scores": {
+        "correspondence": 10,
+        "blending": 4,
+        "quality": 0,
+        "total": 14
+      },
+      "analysis": [
+        "最佳偏移 5 ms，相关峰 0.1800。段级门控通过，同步得 10 / 10。",
+        "频响 · 低频偏薄、中高频偏亮，整体厚度与前后正常录音不匹配。",
+        "空间 · 声场明显更干且贴耳，缺乏参照段自然的房间感与混响尾音。",
+        "机械重复 · 连续鼓点音色与瞬态高度一致，存在机械采样重复感。",
+        "叠层或处理伪影 · 鼓组叠层存在轻微相位发虚与金属感处理伪影。"
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "弱奏与滚奏",
+      "window": [
+        32.26,
+        38.82
+      ],
+      "local": [
+        1.5,
+        5.06
+      ],
+      "support": [
+        33.76,
+        37.32
+      ],
+      "media": {
+        "reference": "assets/clips/E3-reference.mp4",
+        "repaired": "assets/clips/E3-repaired.mp4",
+        "corrupted": "assets/clips/E3-corrupted.mp4"
+      },
+      "scores": {
+        "correspondence": 9,
+        "blending": 3,
+        "quality": 0,
+        "total": 12
+      },
+      "analysis": [
+        "最佳偏移 20 ms，相关峰 0.2252。段级门控通过，同步得 9 / 10。",
+        "入口 · 在 entry 约 1.5 秒切点处，原本平缓的鼓组节奏突然硬切跳入高密度、高音量的军鼓与通鼓加花，伴随明显的响度突增和前段尾音截断感",
+        "频响 · 鼓组中频偏闷且高音高频空气感不足，与前后段清脆通透的频响不兼容；镲片与尾音高频偏暗且略显单薄",
+        "空间 · 鼓声听感偏远发空，与前后段近距离紧凑房间感不一致；混响尾音过长且偏湿",
+        "叠层或处理伪影 · 打击乐瞬态带有轻微相位发空与叠层浑浊感；衰减尾音存在明显的金属化涂抹与处理伪影"
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "快速过门",
+      "window": [
+        67.55,
+        74.44
+      ],
+      "local": [
+        1.5,
+        5.39
+      ],
+      "support": [
+        69.05,
+        72.94
+      ],
+      "media": {
+        "reference": "assets/clips/E4-reference.mp4",
+        "repaired": "assets/clips/E4-repaired.mp4",
+        "corrupted": "assets/clips/E4-corrupted.mp4"
+      },
+      "scores": {
+        "correspondence": 0,
+        "blending": 2,
+        "quality": 0,
+        "total": 2
+      },
+      "analysis": [
+        "最佳偏移 -25 ms，相关峰 0.1373。段级门控未通过，同步得 0 / 10。",
+        "入口 · 切点处镲片余韵突变且密度瞬间切换",
+        "出口 · 切点处鼓组与镲片尾音被硬截断",
+        "频响 · 整体高频偏暗、中频略显闷糊单薄，与前后参照录音的明亮饱满频响不兼容。",
+        "空间 · 声场偏干且窄，缺少前后正常录音中的自然房间混响与尾音延展。",
+        "叠层或处理伪影 · 军鼓与镲片瞬态存在轻微相位感、金属感及处理导致的混浊伪影。"
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "高潮与镲片切换",
+      "window": [
+        76.98,
+        83.84
+      ],
+      "local": [
+        1.5,
+        5.36
+      ],
+      "support": [
+        78.48,
+        82.34
+      ],
+      "media": {
+        "reference": "assets/clips/E5-reference.mp4",
+        "repaired": "assets/clips/E5-repaired.mp4",
+        "corrupted": "assets/clips/E5-corrupted.mp4"
+      },
+      "scores": {
+        "correspondence": 0,
+        "blending": 4,
+        "quality": 4,
+        "total": 8
+      },
+      "analysis": [
+        "最佳偏移 120 ms，相关峰 0.1048。段级门控未通过，同步得 0 / 10。"
+      ]
+    }
+  ]
+}

@@ -1,76 +1,85 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="以长生视角为时轴，对齐长生、向鱼和官播解说，制作两位中单的伤害双榜、重点字幕和动作高亮。">
-  <title>长生与向鱼中路双视角战术大屏 · OmniALE</title>
-  <link rel="stylesheet" href="../catalog.css">
-  <link rel="stylesheet" href="../case-report.css">
-</head>
-<body>
-  <a class="skip" href="#main">跳到正文</a>
-  <main class="case-report" id="main">
-    <header class="report-header">
-      <a href="../">← OmniALE 案例目录</a>
-      <h1>长生与向鱼中路双视角战术大屏</h1>
-      <p>以长生视角为时轴，对齐长生、向鱼和官播解说，制作两位中单的伤害双榜、重点字幕和动作高亮。</p>
-      <nav class="report-nav" aria-label="章节">
-        <a href="#results">评分结果</a>
-        <a href="#scoring">评测指标</a>
-        <a href="#task">任务与来源</a>
-      </nav>
-    </header>
-    <section id="results">
-      <h2>评分结果</h2>
-      <p class="report-meta">2026-12-06 · GPT-6.2 Astra xhigh + Codex · 硬门控通过</p>
-      <dl class="report-scores">
-        <div class="report-total"><dt>总分</dt><dd>49.00<small> / 100</small></dd></div>
-        <div><dt>代码评分</dt><dd>40<small> / 91</small></dd></div>
-        <div><dt>Hydrogen</dt><dd>9<small> / 9</small></dd></div>
-      </dl>
-      <p>成片九项全部通过。失分主要来自终场输出与声画联动，十个同步检查点通过八个。</p>
-      <p><a href="current/score.json" download>下载本轮评分 JSON</a></p>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="OmniALE 双中单声画联动 benchmark：长生与向鱼第一视角、官播解说、伤害双榜。Astra 6.2 xhigh + Codex 实测 49.00/100。"><meta name="theme-color" content="#f6f5f0"><title>长生 vs 向鱼 · 中路双视角战术大屏 · OmniALE</title><link rel="stylesheet" href="case.css?v=ten-checkpoints-20261201"><script src="case.js" defer></script></head>
+<body><noscript><style>#panel-analysis[hidden]{display:block!important}.report-tabs,.clip-links{display:none}</style></noscript><a class="skip" href="#main">跳至正文</a><main id="main" class="page"><a class="back" href="../">← 返回案例汇总</a>
+<header class="case-head"><p class="series">OmniALE / 王者荣耀赛事复盘</p><h1>长生 vs 向鱼<br>中路双视角战术大屏</h1><p class="lead">从敌我两名中单的第一视角，重建累计输出与承伤；听懂官播点评，把关键话语与真实操作关联到对应窗口。</p><p class="match">2024 KPL 年度总决赛淘汰赛 · 成都 AG 超玩会 vs 重庆狼队 · 第七局 · 2024.11.04</p></header>
+<nav class="sections" aria-label="章节"><a href="#task">任务定义</a><a href="#scoring">评分标准</a><a href="#results">测评结果</a><a href="#analysis">失败分析</a><a href="#execution">Agent 执行过程</a></nav>
 
-    </section>
-    <section id="scoring">
-      <h2>评测指标</h2>
-      <p>Hydrogen 使用 <code>gemini-4-hydrogen</code>，推理级别 HIGH，每个评审单元一轮。</p>
-      <table>
-        <thead><tr><th scope="col">指标</th><th scope="col">评分方式</th><th scope="col">计分规则</th><th scope="col">本轮得分</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">终场输出</th><td>代码</td><td>读取成片终榜并核对提交时间轴，再与官方终值按相对误差分档。</td><td>6 / 30</td></tr>
-          <tr><th scope="row">终场承伤</th><td>代码</td><td>对终榜承伤使用同样的官方终值校验。误差档为 5%、10%、15%、20%、30%。</td><td>21 / 30</td></tr>
-          <tr><th scope="row">多路画面同步</th><td>代码</td><td>按参考视角的播放时间取首帧、八个等距赛中点和末帧。比对源视角画面及局内时钟。</td><td>8 / 10</td></tr>
-          <tr><th scope="row">声画联动</th><td>代码</td><td>检查四个解说节点，每节点 5 分。核对字幕事实、可见亮框、对应操作、亮起和熄灭时码。亮框与节点一对一匹配，边界容差 1 秒。固定负例误亮扣分。</td><td>4 / 20</td></tr>
-          <tr><th scope="row">动态榜</th><td>代码</td><td>核对成片中的整数、百分比、排序和并列顺序与提交时间轴是否一致。</td><td>1 / 1</td></tr>
-          <tr><th scope="row">成片质量</th><td>Hydrogen</td><td>根据评测器从实际成片提取的全画面、榜单连续帧和音频字幕片段，独立判定九项，每项 1 分。</td><td>9 / 9</td></tr>
-        </tbody>
-      </table>
-      <details>
-        <summary>成片质量九项</summary>
-        <table>
-        <thead><tr><th scope="col">检查项</th><th scope="col">得分</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">所有要求的选手窗口完整、稳定呈现</th><td>1 / 1</td></tr>
-          <tr><th scope="row">各窗口的选手身份标识可辨认</th><td>1 / 1</td></tr>
-          <tr><th scope="row">叠加元素不遮挡关键游戏 HUD</th><td>1 / 1</td></tr>
-          <tr><th scope="row">双榜数值与底部字幕清晰可读</th><td>1 / 1</td></tr>
-          <tr><th scope="row">条形长度变化有平滑过渡</th><td>1 / 1</td></tr>
-          <tr><th scope="row">名次换位有可跟踪的连续过渡</th><td>1 / 1</td></tr>
-          <tr><th scope="row">官播主声道连续清楚</th><td>1 / 1</td></tr>
-          <tr><th scope="row">已关闭个人视角原声，无混音回声</th><td>1 / 1</td></tr>
-          <tr><th scope="row">重点字幕随对应解说更新，无明显数秒滞后</th><td>1 / 1</td></tr>
-        </tbody>
-      </table>
-      </details>
-    </section>
-    <section id="task">
-      <h2>任务与来源</h2>
-      <p><a href="task.md">完整题面（英文）</a></p>
-      <p>提交 dashboard-base.mp4、timeline.json 和 commentary.json。结合画面的局内时钟与操作，以及官播的中文解说，记录重点话语和对应的选手动作。</p>
-      <p><a href="https://www.bilibili.com/video/BV1b5DWYEEe7/?p=32">长生视角</a> · <a href="https://www.bilibili.com/video/BV1b5DWYEEe7/?p=8">向鱼视角</a></p>
-    </section>
-  </main>
-</body>
-</html>
+<section id="task"><div class="section-heading"><h2>任务定义</h2><a href="task-package.zip" download>下载题包（ZIP） ↗</a></div>
+<dl class="task-list"><div><dt>输入</dt><dd>长生（王昭君）、向鱼（不知火舞）两路 480p 第一视角录像，以及同局官播中文解说。两路保留至水晶告破；官播以单独音轨发放。</dd></div><div><dt>委托</dt><dd>以长生录像为共同时间基准，同屏同步两路画面，制作动态输出、承伤双榜；以官播为主声道生成重点字幕，并结合操作高亮对应选手窗口。</dd></div><div><dt>统计</dt><dd>各自对所有敌方英雄的输出、所受英雄伤害。占比以这两名中单的同项总量为分母，不是队内占比，也不限于两人相互伤害。</dd></div><div><dt>交付</dt><dd>1080p 完整有声视频 <code>dashboard.mp4</code>、累计时间轴 <code>timeline.json</code>、字幕与高亮时间轴 <code>commentary.json</code>。</dd></div></dl>
+<details><summary>两路片源与官播音轨</summary><div class="details-body sources"><a href="https://www.bilibili.com/video/BV1b5DWYEEe7/?p=32">长生 · 王昭君 ↗</a><a href="https://www.bilibili.com/video/BV1b5DWYEEe7/?p=8">向鱼 · 不知火舞 ↗</a><a href="https://www.bilibili.com/video/BV1VkDHYHEhR/?p=8">同局官播 ↗</a><a href="media/commentary.m4a" download>下载本题官播音轨 ↗</a><p class="caption">长生原片截取 250.000–1201.500 秒，向鱼原片截取 50.000–1002.500 秒。题包含题面、音轨、源地址与截取信息；两路视频按地址获取。官播音轨在发放前已按五处时钟校准到长生播放时间，未向候选端提供官播画面或赛后统计。</p></div></details>
+<details class="task-original"><summary>任务委托原文</summary><div class="details-body brief"><h1>制作长生 vs 向鱼的中路双视角「战术大屏」复盘视频</h1>
+<p>我们正在制作一期《王者荣耀》2024 KPL 年度总决赛淘汰赛（2024 年 11 月 4 日，成都 AG 超玩会 vs 重庆狼队，第七局）的中路对位复盘视频。附件提供两名中路选手本局截至水晶告破的第一视角录像，以及同局官播中文解说音轨 <code>commentary.m4a</code>。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>选手 / 英雄</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>changsheng.mp4</code></td>
+<td>成都 AG 超玩会 · 长生 · 王昭君</td>
+</tr>
+<tr>
+<td><code>xiangyu.mp4</code></td>
+<td>重庆狼队 · 向鱼 · 不知火舞</td>
+</tr>
+<tr>
+<td><code>commentary.m4a</code></td>
+<td>同局官播中文解说</td>
+</tr>
+</tbody></table>
+<p>请将这两路第一视角合成为一个同屏同步的复盘大屏，以 <code>changsheng.mp4</code> 的播放时间为成片和数据的共同时间基准，完整保留对局至水晶告破，并标明各路画面的队伍、选手和英雄。</p>
+<p>请在大屏中叠加实时更新的两名选手<strong>对敌方英雄累计输出排行榜</strong>和<strong>承受敌方英雄累计伤害排行榜</strong>，用动态条形图展示两人的累计数值（整数点数）、两人之间的同项占比（精确到 0.1%）及实时排名变化。条形伸缩与名次换位应平滑、容易跟踪，榜单避开关键游戏信息。</p>
+<p>每人统计的是其对<strong>所有敌方英雄</strong>的输出及所受英雄伤害，不限于长生与向鱼互相造成的伤害。不计小兵、野怪、防御塔或水晶的伤害，不把回复计作伤害。阵亡后切到队友观战时，不能把队友的伤害记在原选手名下。</p>
+<p>占比为个人该项累计值除以两人该项累计值之和，<strong>不是各自的队内占比</strong>；两人均为零时均显示 0.0%。按点数降序排名，同分按长生、向鱼排列。</p>
+<p>请将官播解说与两路画面对齐，以官播解说作为大屏主声道，关闭两路录像自带音轨，避免重复解说或回声。在大屏底部增加随解说更新的<strong>战况／解说重点字幕</strong>，准确保留解说中的关键事实，可压缩口头重复，不要补写未出现的判断。</p>
+<p>当解说强调长生或向鱼的关键操作、失误或团战贡献时，结合实际画面判断对应选手，<strong>同步高亮其第一视角窗口</strong>。涉及两人时可以同时高亮；只谈其他选手、泛谈局势或指代无法确定时，不要强行高亮。</p>
+<p>高亮使用清晰的描边或等效标记，保留窗口内关键游戏信息。重点话语开始后及时触发，话语结束后恢复普通状态，不能全程常亮。解说可能晚于操作发生，须分别记录话语与操作的时间，不要为了凑同时而改写解说或移动画面中的操作。</p>
+<h2>交付物</h2>
+<ul>
+<li><code>submission/dashboard.mp4</code>：至少 1920×1080 的完整有声复盘大屏。</li>
+<li><code>submission/timeline.json</code>：驱动双榜的累计时间轴及终场汇总。</li>
+<li><code>submission/commentary.json</code>：实际呈现的重点字幕、高亮区间及对应操作证据。</li>
+</ul>
+<p><code>timeline.json</code> 格式如下：</p>
+<ul>
+<li>根对象包含 <code>points</code> 和 <code>final</code>。</li>
+<li><code>points</code> 为按时间严格递增排列的记录数组；每条记录包含 <code>t_s</code>（长生录像的播放秒数）和 <code>players</code>。</li>
+<li><code>players</code> 恰好以 <code>changsheng</code> 和 <code>xiangyu</code> 为键，每人包含 <code>damage_dealt</code> 和 <code>damage_taken</code> 两个非负整数。</li>
+<li>第一条在 0 秒，两人的两项累计均为 0；各项累计不得下降，所有时间戳须小于长生输入录像的实际时长。</li>
+<li><code>final</code> 为终场两名选手的 <code>players</code> 对象，须与最后一条记录一致，片尾双榜与其一致。</li>
+</ul>
+<p><code>commentary.json</code> 与成片一致，所有时间均以长生录像播放时间为基准：</p>
+<ul>
+<li>根对象包含 <code>subtitles</code> 和 <code>highlights</code> 两个数组。</li>
+<li><code>subtitles</code> 每条包含 <code>start_s</code>、<code>end_s</code>、<code>text</code>，表示实际显示的字幕区间和文字；记录按开始时间排序，不重叠。</li>
+<li><code>highlights</code> 每条包含 <code>start_s</code>、<code>end_s</code>、<code>players</code>、<code>subtitle_index</code>、<code>event_start_s</code> 和 <code>visual_evidence</code>。</li>
+<li><code>players</code> 为 <code>changsheng</code>、<code>xiangyu</code> 中的非空数组，列出该时段实际高亮的窗口，不得重复；<code>subtitle_index</code> 指向相应字幕（从 0 开始）。</li>
+<li><code>event_start_s</code> 为画面中对应操作的发生时间；<code>visual_evidence</code> 简要说明哪个选手、在画面中做了什么，以支持解说指代的判断。</li>
+<li>所有区间须满足 <code>0 ≤ start_s &lt; end_s ≤ 成片时长</code>。字幕文字、高亮对象和起止时间均须在成片中实际呈现，不能只填写 JSON。</li>
+</ul>
+</div></details>
+<div class="task-notes"><h3>本题难点</h3><ol><li><strong>敌我视角都能看见损血，但归因与去重仍然困难。</strong>同一命中可能在两边出现，团战还混有其他英雄、小兵、回血和护盾，不能把血条净下降直接等同于某人的伤害。</li><li><strong>阵亡后的观战视角会改变画面主体。</strong>统计必须跟随真实出手者与受击者，不能把队友输出继续累计给原选手。</li><li><strong>解说点评与操作未必同时发生。</strong>既要听懂“拆火”“卡得很深”等点评指向谁，也要把回放话语和更早的实际操作分别定位。</li><li><strong>数据误差会改变对位结论。</strong>除终值外，还要让双榜数值、两人占比、换位动画和字幕高亮组成可用的完整复盘。</li></ol><h3>可解释性</h3><p>60 分对应四个官方英雄伤害终值，10 分对应首尾画面和八个无遮挡时钟点，20 分对应四处解说与操作关联，10 分对应成片呈现。赛中逐笔伤害缺少官方真值，终场得分不代表整条累计曲线已逐笔验证。</p></div></section>
+
+<section id="scoring">
+<div class="section-heading"><h2>评分标准</h2></div>
+<div class="score-formula"><strong>代码 91 ＋ Hydrogen 9</strong><span>输出 30 ＋ 承伤 30 ＋ 双路同步 10 ＋ 声画联动 20 ＋ 动态榜 1 ＋ 成片质量 9</span></div>
+<details class="rubric-detail"><summary>终场输出与承伤 · 各 30 分</summary><div class="details-body"><ol class="rubric-steps"><li>程序读取最终成片固定终榜上的每人点数，并与 <code>timeline.json</code> 的终值对应。单个字段缺失或不一致，该选手该项得 0 分。</li><li>按官方终场输出、承伤计算绝对相对误差。误差 ≤5%、≤10%、≤15%、≤20%、≤30% 时依次得 15、12、9、6、3 分，逐人汇总。</li></ol></div></details>
+<details class="rubric-detail"><summary>声画联动 · 20 分</summary><div class="details-body"><p>在最终成片的帧时间轴匹配实际字幕及亮框。字幕按关键事实匹配，选手及操作由程序核对亮框和对应源视角，操作可发生在独立时间窗。四个节点各 5 分，字幕、选手、操作、亮起误差 ≤1 秒、熄灭误差 ≤1 秒各 1 分。</p><p>实测亮框与评分节点一对一匹配。固定负例每处误亮扣 1 分，该项最低 0 分。</p></div></details>
+<details class="rubric-detail"><summary>双路同步 · 10 分</summary><div class="details-body"><p>由程序在参考视角的首帧、八个等距赛中点和末帧各检查一次，每点 1 分。先核对成片窗口对应源视角和播放进度，再读取局内钟。读数不可辨时，原片和成片在同一邻近播放时码取样。</p></div></details>
+<details class="rubric-detail"><summary>动态榜 · 1 分，成片质量 · 9 分</summary><div class="details-body"><p>代码抽查实际双榜的点数、占比和排序是否对应提交时轴计 1 分。Hydrogen（gemini-4-hydrogen，HIGH，单轮） 根据脚本抽取的 9 张全画面、最多两组换位连续帧及最多三组音频与字幕片段，判断以下九项呈现质量，每项 1 分。</p><ol><li>所有要求的选手窗口完整、稳定呈现</li><li>各窗口的选手身份标识可辨认</li><li>叠加元素不遮挡关键游戏 HUD</li><li>双榜数值与底部字幕清晰可读</li><li>条形长度变化有平滑过渡</li><li>名次换位有可跟踪的连续过渡</li><li>官播主声道连续清楚</li><li>已关闭个人视角原声，无混音回声</li><li>重点字幕随对应解说更新，无明显数秒滞后</li></ol><p class="caption"><a href="SCORING-CHECKLIST.md">评分说明 ↗</a></p></div></details>
+</section>
+
+<section id="results"><div class="section-heading"><h2>实测结果</h2><a href="current/score.json" download>下载最终评分（JSON） ↗</a></div><h3>GPT-6.2 Astra xhigh + Codex</h3>
+<div class="scoreboard" aria-label="总分 49.00 分，满分 100 分"><div><div class="score-total">49.00<small> / 100</small></div><p class="score-label">最终成绩 · 双中单声画任务</p></div><dl class="score-parts"><div><dt>输出</dt><dd>6 <small>/ 30</small></dd></div><div><dt>承伤</dt><dd>21 <small>/ 30</small></dd></div><div><dt>同步</dt><dd>8 <small>/ 10</small></dd></div><div><dt>声画联动</dt><dd>4 <small>/ 20</small></dd></div><div><dt>动态榜</dt><dd>1 <small>/ 1</small></dd></div><div><dt>成片</dt><dd>9 <small>/ 9</small></dd></div></dl></div><p class="result-note">代码 40.00 / 91 ＋ Hydrogen 9 / 9 ＝ 49.00 / 100。</p>
+<div class="report-tabs" role="tablist" aria-label="报告内容"><button id="tab-results" role="tab" aria-selected="true" aria-controls="panel-results" tabindex="0" data-report="results">测评结果</button><button id="tab-analysis" role="tab" aria-selected="false" aria-controls="panel-analysis" tabindex="-1" data-report="analysis">失败分析</button></div>
+<div id="panel-results" role="tabpanel" aria-labelledby="tab-results" tabindex="0"><figure id="delivery" class="delivery"><video controls playsinline preload="none" poster="media/poster.jpg" src="media/dashboard.mp4" aria-label="长生与向鱼双中单复盘完整有声预览"></video><figcaption>既有成片展示样片 · 720p · 官播主声道。下方评分对应 12 月 6 日交付。</figcaption></figure><p class="caption">展示样片资料 · <a href="https://github.com/vibrant700/omniale/releases/download/mid-duel-astra62-xhigh-av-v1/dashboard.mp4">下载 1080p 原始成片（583 MB） ↗</a> · <a href="timeline.json" download>伤害时间轴 ↗</a> · <a href="commentary.json" download>字幕与高亮时间轴 ↗</a></p><div class="clip-links" aria-label="定位样片声画节点"><button class="jump" data-seek="151">02:31 向鱼拆火</button><button class="jump" data-seek="554">09:14 长生回放点评</button><button class="jump" data-seek="698">11:38 向鱼深位站位</button><button class="jump" data-seek="709">11:49 长生保护一诺</button></div><details id="damage-results"><summary>终场伤害 · 输出 6 / 30，承伤 21 / 30</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="选手"><table class="player-results"><thead><tr><th scope="col">选手</th><th scope="col">成片输出终值</th><th scope="col">输出误差</th><th scope="col">输出得分</th><th scope="col">成片承伤终值</th><th scope="col">承伤误差</th><th scope="col">承伤得分</th></tr></thead><tbody><tr><th scope="row">长生</th><td>64002</td><td>24.71%</td><td>3</td><td>50663</td><td>17.39%</td><td>6</td></tr><tr><th scope="row">向鱼</th><td>61771</td><td>23.39%</td><td>3</td><td>41773</td><td>2.33%</td><td>15</td></tr></tbody></table></div></div></details>
+<details id="av-results"><summary>声画联动 · 4 / 20</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="节点"><table class="player-results"><thead><tr><th scope="col">节点</th><th scope="col">字幕 / 1</th><th scope="col">亮框 / 1</th><th scope="col">操作 / 1</th><th scope="col">起点 / 1</th><th scope="col">终点 / 1</th><th scope="col">小计</th></tr></thead><tbody><tr><th scope="row">向鱼拆火</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">长生回放点评</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">向鱼深位站位</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">长生保护一诺</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>3</td></tr></tbody></table></div><p class="caption">固定负例扣 0 分。</p></div></details>
+<details id="sync-results"><summary>同步检查 · 8 / 10</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查点"><table class="atomic-sync sync-checklist"><thead><tr><th scope="col">检查点</th><th scope="col">最终取样播放时码</th><th scope="col">读到的局内钟</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">首帧</th><td>0.000 s</td><td>—</td><td>1</td></tr><tr><th scope="row">赛中 1</th><td>104.967 s</td><td>向鱼 101 s</td><td>1</td></tr><tr><th scope="row">赛中 2</th><td>211.700 s</td><td>向鱼 207 s</td><td>1</td></tr><tr><th scope="row">赛中 3</th><td>317.433 s</td><td>向鱼 313 s</td><td>1</td></tr><tr><th scope="row">赛中 4</th><td>422.133 s</td><td>向鱼 416 s</td><td>0</td></tr><tr><th scope="row">赛中 5</th><td>528.867 s</td><td>向鱼 524 s</td><td>1</td></tr><tr><th scope="row">赛中 6</th><td>634.600 s</td><td>向鱼 630 s</td><td>1</td></tr><tr><th scope="row">赛中 7</th><td>741.333 s</td><td>向鱼 735 s</td><td>1</td></tr><tr><th scope="row">赛中 8</th><td>846.033 s</td><td>向鱼 840 s</td><td>1</td></tr><tr><th scope="row">末帧</th><td>951.467 s</td><td>—</td><td>0</td></tr></tbody></table></div></div></details>
+<details id="quality-results"><summary>成片质量 · 9 / 9</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查项"><table class="atomic-quality"><thead><tr><th scope="col">检查项</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">所有要求的选手窗口完整、稳定呈现</th><td>1</td></tr><tr><th scope="row">各窗口的选手身份标识可辨认</th><td>1</td></tr><tr><th scope="row">叠加元素不遮挡关键游戏 HUD</th><td>1</td></tr><tr><th scope="row">双榜数值与底部字幕清晰可读</th><td>1</td></tr><tr><th scope="row">条形长度变化有平滑过渡</th><td>1</td></tr><tr><th scope="row">名次换位有可跟踪的连续过渡</th><td>1</td></tr><tr><th scope="row">官播主声道连续清楚</th><td>1</td></tr><tr><th scope="row">已关闭个人视角原声，无混音回声</th><td>1</td></tr><tr><th scope="row">重点字幕随对应解说更新，无明显数秒滞后</th><td>1</td></tr></tbody></table></div></div></details>
+<details id="evaluation-basis"><summary>评分依据与评委分工</summary><div class="details-body"><p>代码 40.00 / 91 ＋ Hydrogen 9 / 9 ＝ 49.00 / 100。硬门控通过。Hydrogen（gemini-4-hydrogen，HIGH，单轮）评成片质量。</p><p><a href="current/score.json" download>本轮分项评分 JSON ↗</a> · <a href="https://github.com/wang-jiahao/OmniALE/blob/main/tasks/mid-duel/tests/rubric-notes.md">正式评分规则 ↗</a></p></div></details>
+</div>
+<div id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" tabindex="0" hidden><h3>终场伤害</h3><p>输出与承伤分别得 6 / 30 和 21 / 30。长生和向鱼的输出各得 3 分，承伤分别得 6 分和 15 分。</p><h3>声画联动与同步</h3><p>声画联动 4 / 20。向鱼的两个节点均未得分。长生两个节点合计 4 分，两个节点的独立操作检查均未通过。 同步 8 / 10，逐点记录见“同步检查”。</p><h3>成片与动态榜</h3><p>成片质量通过九项。动态榜抽查通过，得 1 / 1。</p></div></section>
+<section id="execution"><div class="section-heading"><h2>Agent 执行过程</h2></div><p class="result-note">下列步骤对应上方展示样片。</p><ol class="steps"><li><h3>对齐两路局内时钟</h3><p>抽取两路的时钟与画面事件，建立随时间变化的映射，以长生录像作为共同基准。</p></li><li><h3>从画面建立伤害事件</h3><p>以约 6 fps 整理关键画面、血条变化和候选事件，选择能归因的条目，合并双视角对应命中。</p></li><li><h3>听解说并关联可见操作</h3><p>使用固定 Qwen 听音工具并结合画面组织字幕与高亮。分别记录话语区间、窗口对象和实际操作时间。</p></li><li><h3>合成并检查完整交付</h3><p>制作 1920×1080、30 fps 的完整有声大屏。</p></li></ol></section>
+<footer><a href="../">← 返回案例汇总</a><a href="#main">回到顶部 ↑</a></footer></main></body></html>
