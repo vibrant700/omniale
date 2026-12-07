@@ -1,40 +1,5 @@
 'use strict';
 
-const modelSelect = document.querySelector('#model-select');
-const modelPanels = [...document.querySelectorAll('[data-model-panel]')];
-
-function selectModel(id) {
-  if (![...modelSelect.options].some(option => option.value === id)) return;
-  modelSelect.value = id;
-  modelPanels.forEach(panel => {
-    const selected = panel.dataset.modelPanel === id;
-    panel.hidden = !selected;
-    if (!selected) panel.querySelectorAll('video,audio').forEach(media => media.pause());
-  });
-  document.querySelectorAll('[data-result-model]').forEach(row => {
-    row.classList.toggle('is-selected', row.dataset.resultModel === id);
-  });
-  document.querySelectorAll('[data-select-model]').forEach(link => {
-    if (link.dataset.selectModel === id) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  });
-}
-
-modelSelect.addEventListener('change', () => selectModel(modelSelect.value));
-document.querySelectorAll('[data-select-model]').forEach(link => link.addEventListener('click', () => {
-  selectModel(link.dataset.selectModel);
-}));
-function selectHashModel() {
-  let target;
-  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
-  catch { return; }
-  const panel = target?.closest('[data-model-panel]');
-  if (panel) selectModel(panel.dataset.modelPanel);
-}
-selectModel(modelSelect.value);
-selectHashModel();
-window.addEventListener('hashchange', selectHashModel);
-
 // Each model keeps its own frame, metric data, observations and comparison images.
 document.querySelectorAll('[data-frame-inspector]').forEach(inspector => {
   const buttons = [...inspector.querySelectorAll('[data-frame]')];

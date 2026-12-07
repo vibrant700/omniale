@@ -1,0 +1,29 @@
+.model-switch {
+  display: flex;
+  gap: .35rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem 0 1.35rem;
+  padding: .25rem;
+  border: 1px solid var(--line, #d7dbd5);
+  border-radius: .55rem;
+}
+.model-switch button {
+  padding: .5rem .9rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.model-switch button[aria-pressed="true"] {
+  background: var(--teal, var(--green, var(--ink, #26332d)));
+  color: #fff;
+}
+.model-switch button:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 2px;
+}
+[data-results-model][hidden], [data-available-model][hidden], .model-switch[hidden] { display: none !important; }

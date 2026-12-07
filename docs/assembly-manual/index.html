@@ -11,6 +11,8 @@
   <title>装配录像理解与图解手册 · OmniALE</title>
   <link rel="stylesheet" href="case.css?v=tiou50-20261201">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%23255750'/%3E%3Ctext x='12' y='46' font-size='42' fill='white'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../model-switch.css?v=1">
+<script src="../model-switch.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -20,7 +22,7 @@
     <h1>装配录像理解与图解手册</h1>
     <p class="subtitle">从远程指导的操作现场，整理出新员工能够查阅和使用的培训资料。</p>
     <div class="tags"><span>音视频理解</span><span>跨时刻事件追踪</span><span>图解文档制作</span><span>HoloAssist</span></div>
-    <nav aria-label="页面目录"><a href="#task">任务定义</a><a href="#scoring">评分标准</a><a href="#results">测试结果</a><a href="#execution">执行过程</a><a href="#analysis">失败分析</a></nav>
+    <nav aria-label="页面目录"><a href="#task">任务定义</a><a href="#scoring">评分标准</a><a href="#results">测试结果</a><a data-available-model="astra62-xhigh" href="#execution">执行过程</a><a data-available-model="astra62-xhigh" href="#analysis">失败分析</a></nav>
   </header>
 
   <section id="task" class="section">
@@ -78,10 +80,9 @@
 
   <section id="results" class="section">
     <h2><span>03</span>测试结果</h2>
-    <p>使用 GPT-6.2 Astra / Sol xhigh + Codex，按同一评分标准评审。</p>
-    <div class="table-wrap"><table class="results-table"><thead><tr><th>模型与框架</th><th>总分 /100</th><th>回答 /50</th><th>时间 /30</th><th>手册 /20</th><th>详细结果</th></tr></thead><tbody id="systems-table"><tr><td colspan="6">正在载入结果…</td></tr></tbody><tbody><tr><td><b>GPT-6.2 Sol</b><small>Codex · xhigh</small></td><td class="num total-cell">42.72</td><td class="num">10</td><td class="num">14.72</td><td class="num">18</td><td><a href="#sol-results">查看评分 ↓</a></td></tr></tbody></table></div>
-    <p class="note">窄屏可左右滑动表格查看分项。</p>
-    <div class="selection-bar"><label for="result-system">查看手册交付</label><select id="result-system" disabled></select><span id="system-status" aria-live="polite">正在载入…</span></div>
+<div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="astra-results">Astra 6.2 <small>58.39</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>42.72</small></button></div>
+<div id="astra-results" data-results-model="astra62-xhigh">
+<p>代码 39.39 / 80 ＋ Hydrogen 19 / 20 ＝ <strong>58.39 / 100</strong></p>
     <div id="run-config" class="run-config"></div>
     <div class="result-tabs" role="tablist" aria-label="结果内容"><button id="tab-delivery" role="tab" aria-controls="pane-delivery" aria-selected="true" tabindex="0" data-tab="delivery">手册交付</button><button id="tab-qa" role="tab" aria-controls="pane-qa" aria-selected="false" tabindex="-1" data-tab="qa">十题事实与评分</button><button id="tab-manual" role="tab" aria-controls="pane-manual" aria-selected="false" tabindex="-1" data-tab="manual">手册20项</button></div>
     <div id="pane-delivery" class="tab-panel" role="tabpanel" aria-labelledby="tab-delivery">
@@ -92,17 +93,18 @@
     <div id="pane-qa" class="tab-panel" role="tabpanel" aria-labelledby="tab-qa" hidden><div class="panel-heading"><h3>逐题事实与定位判分</h3><p>每题 8 分。四条事实全对得 5 分，定位按命中比例折算至 3 分。</p></div><div id="qa-summary" class="table-wrap"></div><div id="qa-list"></div></div>
     <div id="pane-manual" class="tab-panel" role="tabpanel" aria-labelledby="tab-manual" hidden><div class="panel-heading"><h3>手册20个固定原子项</h3><p id="manual-score-intro"></p></div><div id="manual-score-table" class="table-wrap"></div><div id="manual-errors"></div></div>
 
-<article id="sol-results"><h3>GPT-6.2 Sol · xhigh + Codex</h3><p>GPT-6.2 Sol xhigh + Codex CLI 0.174.0 · 2026-12-07 · 实验室物理机 CPU，omniale:v1.0 派生 Docker 镜像。交付硬门控通过。Hydrogen（gemini-4-hydrogen，HIGH，单轮）。</p><p>代码 24.72 / 80 ＋ Hydrogen 18.00 / 20 ＝ <strong>42.72 / 100</strong></p><div class="table-wrap" tabindex="0" role="region" aria-label="评分项"><table><thead><tr><th scope="col">评分项</th><th scope="col">评委</th><th scope="col">得分</th><th scope="col">满分</th></tr></thead><tbody><tr><th scope="row">回答事实</th><td>代码</td><td>10</td><td>50</td></tr><tr><th scope="row">时间定位</th><td>代码</td><td>14.72</td><td>30</td></tr><tr><th scope="row">图解手册</th><td>Hydrogen</td><td>18</td><td>20</td></tr></tbody></table></div><details class="disclosure"><summary>逐题事实与事件定位</summary><div class="detail-body"><div class="table-wrap" tabindex="0" role="region" aria-label="问题"><table><thead><tr><th scope="col">问题</th><th scope="col">事实命中</th><th scope="col">事实得分 / 5</th><th scope="col">事件命中</th><th scope="col">时间得分 / 3</th></tr></thead><tbody><tr><th scope="row">Q01</th><td>3/4</td><td>0</td><td>3/6</td><td>1.5</td></tr><tr><th scope="row">Q02</th><td>3/4</td><td>0</td><td>4/7</td><td>1.71</td></tr><tr><th scope="row">Q03</th><td>3/4</td><td>0</td><td>2/6</td><td>1</td></tr><tr><th scope="row">Q04</th><td>2/4</td><td>0</td><td>3/7</td><td>1.29</td></tr><tr><th scope="row">Q05</th><td>4/4</td><td>5</td><td>6/7</td><td>2.57</td></tr><tr><th scope="row">Q06</th><td>2/4</td><td>0</td><td>4/6</td><td>2</td></tr><tr><th scope="row">Q07</th><td>2/4</td><td>0</td><td>0/4</td><td>0</td></tr><tr><th scope="row">Q08</th><td>4/4</td><td>5</td><td>0/5</td><td>0</td></tr><tr><th scope="row">Q09</th><td>2/4</td><td>0</td><td>3/4</td><td>2.25</td></tr><tr><th scope="row">Q10</th><td>3/4</td><td>0</td><td>4/5</td><td>2.4</td></tr></tbody></table></div></div></details>
+</div>
+<article id="sol-results" data-results-model="sol62-xhigh" hidden><h3>GPT-6.2 Sol · xhigh + Codex</h3><p>Codex CLI 0.174.0 · 2026-12-07 · 实验室物理机 CPU，omniale:v1.0 派生 Docker 镜像。交付硬门控通过。Hydrogen（gemini-4-hydrogen，HIGH，单轮）。</p><p>代码 24.72 / 80 ＋ Hydrogen 18.00 / 20 ＝ <strong>42.72 / 100</strong></p><div class="table-wrap" tabindex="0" role="region" aria-label="评分项"><table><thead><tr><th scope="col">评分项</th><th scope="col">评委</th><th scope="col">得分</th><th scope="col">满分</th></tr></thead><tbody><tr><th scope="row">回答事实</th><td>代码</td><td>10</td><td>50</td></tr><tr><th scope="row">时间定位</th><td>代码</td><td>14.72</td><td>30</td></tr><tr><th scope="row">图解手册</th><td>Hydrogen</td><td>18</td><td>20</td></tr></tbody></table></div><details class="disclosure"><summary>逐题事实与事件定位</summary><div class="detail-body"><div class="table-wrap" tabindex="0" role="region" aria-label="问题"><table><thead><tr><th scope="col">问题</th><th scope="col">事实命中</th><th scope="col">事实得分 / 5</th><th scope="col">事件命中</th><th scope="col">时间得分 / 3</th></tr></thead><tbody><tr><th scope="row">Q01</th><td>3/4</td><td>0</td><td>3/6</td><td>1.5</td></tr><tr><th scope="row">Q02</th><td>3/4</td><td>0</td><td>4/7</td><td>1.71</td></tr><tr><th scope="row">Q03</th><td>3/4</td><td>0</td><td>2/6</td><td>1</td></tr><tr><th scope="row">Q04</th><td>2/4</td><td>0</td><td>3/7</td><td>1.29</td></tr><tr><th scope="row">Q05</th><td>4/4</td><td>5</td><td>6/7</td><td>2.57</td></tr><tr><th scope="row">Q06</th><td>2/4</td><td>0</td><td>4/6</td><td>2</td></tr><tr><th scope="row">Q07</th><td>2/4</td><td>0</td><td>0/4</td><td>0</td></tr><tr><th scope="row">Q08</th><td>4/4</td><td>5</td><td>0/5</td><td>0</td></tr><tr><th scope="row">Q09</th><td>2/4</td><td>0</td><td>3/4</td><td>2.25</td></tr><tr><th scope="row">Q10</th><td>3/4</td><td>0</td><td>4/5</td><td>2.4</td></tr></tbody></table></div></div></details>
 <details class="disclosure"><summary>手册二元判定</summary><div class="detail-body"><div class="table-wrap" tabindex="0" role="region" aria-label="原子项"><table><thead><tr><th scope="col">原子项</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">M02-01</th><td>1</td></tr><tr><th scope="row">M02-02</th><td>1</td></tr><tr><th scope="row">M02-03</th><td>0</td></tr><tr><th scope="row">M02-04</th><td>0</td></tr><tr><th scope="row">M02-05</th><td>1</td></tr><tr><th scope="row">M04-01</th><td>1</td></tr><tr><th scope="row">M04-02</th><td>1</td></tr><tr><th scope="row">M04-03</th><td>1</td></tr><tr><th scope="row">M04-04</th><td>1</td></tr><tr><th scope="row">M04-05</th><td>1</td></tr><tr><th scope="row">M07-01</th><td>1</td></tr><tr><th scope="row">M07-02</th><td>1</td></tr><tr><th scope="row">M07-03</th><td>1</td></tr><tr><th scope="row">M07-04</th><td>1</td></tr><tr><th scope="row">M07-05</th><td>1</td></tr><tr><th scope="row">M08-01</th><td>1</td></tr><tr><th scope="row">M08-02</th><td>1</td></tr><tr><th scope="row">M08-03</th><td>1</td></tr><tr><th scope="row">M08-04</th><td>1</td></tr><tr><th scope="row">M08-05</th><td>1</td></tr></tbody></table></div></div></details><p><a href="current/sol-score.json" download>下载 Sol 评分（JSON） ↗</a></p></article>
 </section>
 
-  <section id="execution" class="section"><h2><span>04</span>执行过程</h2><p id="execution-intro">下面按实际工具记录整理求解过程。交付项目和核验流程见下方。</p><div id="execution-steps"></div></section>
+  <section id="execution" data-results-model="astra62-xhigh" class="section"><h2><span>04</span>执行过程</h2><p id="execution-intro">下面按实际工具记录整理求解过程。交付项目和核验流程见下方。</p><div id="execution-steps"></div></section>
 
-  <section id="analysis" class="section"><h2><span>05</span>失败分析</h2><p id="analysis-intro"></p><div id="qa-findings"></div><div id="failure-findings"></div><details id="review-disclosure" class="disclosure"><summary>查看实际标注的局部放大图</summary><p id="review-intro"></p><div id="review-images" class="review-images"></div></details></section>
+  <section id="analysis" data-results-model="astra62-xhigh" class="section"><h2><span>05</span>失败分析</h2><p id="analysis-intro"></p><div id="qa-findings"></div><div id="failure-findings"></div><details id="review-disclosure" class="disclosure"><summary>查看实际标注的局部放大图</summary><p id="review-intro"></p><div id="review-images" class="review-images"></div></details></section>
 
   <footer><div><a href="../">← OmniALE案例目录</a><a href="current/assembly-data.json">完整公开评分数据 ↗</a><a href="https://github.com/vibrant700/omniale/tree/main/cases/assembly-manual">案例源码 ↗</a></div><p>素材：<a href="https://holoassist.github.io/">HoloAssist</a> · z057-june-28-22-rashult_assemble · 公开变调版本 · <a href="CDLA-Permissive-2.0.txt">CDLA-Permissive-2.0</a>。案例改编与评分不表示经过原数据集作者审核。</p></footer>
 </main>
 <div id="load-error" role="alert" hidden></div>
-<script src="app.js?v=score-20261206"></script>
+<script src="app.js?v=model-switch-20261207"></script>
 </body>
 </html>

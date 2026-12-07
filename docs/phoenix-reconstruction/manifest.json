@@ -8,8 +8,8 @@
     },
     {
       "file": "app.js",
-      "bytes": 5272,
-      "sha256": "99e1e0d0272135eefeea0b4604678c1a22684b37c6dad5ca9669734f6cd23f56"
+      "bytes": 3841,
+      "sha256": "2be3a8fba89dc458ae4d6fe5e49f77645eba507ea37eaf54f23c89f4316bb409"
     },
     {
       "file": "assets/ASSET-ATTRIBUTION.txt",
@@ -173,8 +173,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 30508,
-      "sha256": "719f5c9765e54ecfd5b26cce871e55ffc04f980593988e96f0edbac8ff70c06d"
+      "bytes": 30082,
+      "sha256": "034441114923162f13cef4ceb7bc4303a6dcd7a27392219d64b2fc9f967fc0c3"
     },
     {
       "file": "models.json",

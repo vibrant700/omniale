@@ -120,13 +120,9 @@
     $('review-disclosure').hidden = !(system.manual.reviewImages || []).length;
     $('review-intro').textContent = '以下保留当前模型实际交付的标注原样，可与手册20项中的图内指认条件和判定依据对照。';
   }
-  function selectSystem(id, updateURL = true) {
+  function selectSystem(id) {
     selected = Object.hasOwn(data.systems,id) ? id : data.defaultSystem;
     const system = getSystem(); const delivery = system.delivery;
-    $('result-system').value = selected;
-    for (const row of document.querySelectorAll('#systems-table tr')) row.classList.toggle('active', row.dataset.system === selected);
-    for (const button of document.querySelectorAll('[data-select-system]')) { const active = button.dataset.selectSystem === selected; button.setAttribute('aria-pressed',String(active)); button.textContent = active ? '查看当前结果 ↓' : '查看交付与评分 ↓'; }
-    $('system-status').textContent = `${system.label} · ${number(system.result.score)} /100`;
     $('run-config').innerHTML = '<div><dt>解题模型</dt><dd>GPT-6.2 Astra · xhigh · Codex</dd></div><div><dt>手册评审</dt><dd>Hydrogen（gemini-4-hydrogen，HIGH，单轮）</dd></div><div><dt>交付硬门控</dt><dd>通过</dd></div>';
     $('delivery-title').textContent = system.label + ' · ' + delivery.pages + ' 页实际手册';
     $('delivery-description').textContent = '本轮交付的 PDF 和 Word，可逐页查看。';
@@ -134,7 +130,6 @@
     $('manual-page').innerHTML = delivery.pageImages.map((_,i) => `<option value="${i+1}">第${i+1}页 · ${escape(delivery.pageTopics[i] || '')}</option>`).join('');
     renderPage(0); renderQuestions(system); renderManual(system); renderExecution(); renderAnalysis(system);
     $('source-chapter').innerHTML = '<option value="0">完整录像 · 从头开始</option>' + system.qa.map((q) => `<option value="${q.sourceStart}">${q.id} · ${escape(q.title)} · ${clock(q.sourceStart)}</option>`).join('');
-    if (updateURL) { const url = new URL(location.href); url.searchParams.set('model',selected); history.replaceState(null,'',url); }
   }
   async function seekSource(time) {
     const video = $('source-video');
@@ -156,13 +151,12 @@
   document.addEventListener('click',(event) => {
     const target = event.target.closest('button,a'); if (!target) return;
     if (target.dataset.tab) activateTab(target.dataset.tab);
-    if (target.dataset.selectSystem) { selectSystem(target.dataset.selectSystem); activateTab('delivery'); $('result-system').scrollIntoView({behavior:'smooth',block:'center'}); }
     if (target.dataset.seek) seekSource(target.dataset.seek);
     if (target.dataset.manualPage) { activateTab('delivery'); renderPage(Number(target.dataset.manualPage)-1); $('manual-page').scrollIntoView({behavior:'smooth',block:'center'}); }
     if (target.dataset.openQuestion) { event.preventDefault(); openQuestion(target.dataset.openQuestion); history.replaceState(null,'',`#${target.dataset.openQuestion}`); }
     if (target.dataset.openError) { event.preventDefault(); openError(target.dataset.openError); history.replaceState(null,'',`#${target.dataset.openError}`); }
     if (target.dataset.openRubric) { event.preventDefault(); openRubric(target.dataset.openRubric); history.replaceState(null,'',`#${target.dataset.openRubric}`); }
-    if (target.dataset.showTab) { event.preventDefault(); activateTab(target.dataset.showTab); $('result-system').scrollIntoView({behavior:'smooth',block:'start'}); }
+    if (target.dataset.showTab) { event.preventDefault(); activateTab(target.dataset.showTab); $('results').scrollIntoView({behavior:'smooth',block:'start'}); }
   });
   document.querySelector('.result-tabs').addEventListener('keydown',(event) => {
     const tabs = [...document.querySelectorAll('[data-tab]')]; let index = tabs.indexOf(document.activeElement);
@@ -174,7 +168,6 @@
     else return;
     event.preventDefault(); activateTab(tabs[index].dataset.tab,true);
   });
-  $('result-system').addEventListener('change',(event) => selectSystem(event.target.value));
   $('manual-page').addEventListener('change',(event) => renderPage(Number(event.target.value)-1));
   $('prev-page').addEventListener('click',() => renderPage(pageIndex-1));
   $('next-page').addEventListener('click',() => renderPage(pageIndex+1));
@@ -187,16 +180,12 @@
     data = loaded[0].value;
     if (data.schemaVersion !== 4 || !data.systems[data.defaultSystem]) throw new Error('评分数据版本或默认结果不正确');
     $('task-prompt').innerHTML = loaded[1].status === 'fulfilled' ? markdown(loaded[1].value) : '<p>请通过下方链接阅读题面原文。</p>';
-    $('systems-table').innerHTML = Object.entries(data.systems).map(([id,system]) => `<tr data-system="${escape(id)}"><td><b>${escape(system.meta.model)}</b><small>Codex · ${escape(system.meta.reasoningEffort)}</small></td><td class="num total-cell">${number(system.result.score)}</td>${['answer','time','manual'].map((key) => `<td class="num">${number(system.result.groups[key].score)}</td>`).join('')}<td><button data-select-system="${escape(id)}" aria-pressed="false">查看交付与评分 ↓</button></td></tr>`).join('');
-    $('result-system').innerHTML = Object.entries(data.systems).map(([id,system]) => `<option value="${escape(id)}">${escape(system.label)}</option>`).join('');
     $('rubric-dimensions').innerHTML = data.systems[data.defaultSystem].manual.dimensions.map((dim) => `<tr><td><b>${escape(dim.title)}</b><span class="dim-id">${dim.id}</span></td><td class="num">${number(dim.weight)}</td><td>${escape(dim.criterion)}</td></tr>`).join('');
     $('task-questions').innerHTML = data.systems[data.defaultSystem].qa.map((q) => `<h3>${escape(q.id)} · ${escape(q.title)}</h3><p>${escape(q.question)}</p>`).join('');
     renderRubric();
-    selectSystem(new URLSearchParams(location.search).get('model') || data.defaultSystem);
-    $('result-system').disabled = false;
+    selectSystem(data.defaultSystem);
     handleHash();
   })().catch((error) => {
     $('load-error').hidden = false; $('load-error').textContent = `页面资料未能完整载入：${error.message}。请刷新页面，或使用文件下载链接查看。`;
-    $('system-status').textContent = '结果载入失败';
   });
 })();
