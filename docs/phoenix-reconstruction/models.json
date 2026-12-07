@@ -6,5 +6,14 @@
     "effort": "xhigh",
     "framework": "Codex",
     "public_result_scope": "code_metrics_and_hydrogen_audio_review"
+  },
+  {
+    "id": "sol62-xhigh",
+    "label": "Sol 6.2",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "framework": "Codex",
+    "public_result_scope": "code_metrics_and_hydrogen_audio_review",
+    "score": "current/sol-score.json"
   }
 ]

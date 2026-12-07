@@ -173,13 +173,13 @@
     },
     {
       "file": "index.html",
-      "bytes": 27367,
-      "sha256": "745e6f182f1a5ab050a5edd0d7b043218d40fa8cac68cdc72e9867e98dd73df0"
+      "bytes": 30508,
+      "sha256": "719f5c9765e54ecfd5b26cce871e55ffc04f980593988e96f0edbac8ff70c06d"
     },
     {
       "file": "models.json",
-      "bytes": 212,
-      "sha256": "a2cc184d27af9dc8d6b9ce18c618de66bd0b1922d51494a901f1f8d71cf252ca"
+      "bytes": 454,
+      "sha256": "5e039c95358dc8d84610235706c7aba3f96ce58f988bc0692cf2a646df11429e"
     },
     {
       "file": "results/astra62-xhigh/Foley/Licenses/GPL-2.0.txt",
@@ -340,6 +340,11 @@
       "file": "v3/index.html",
       "bytes": 429,
       "sha256": "99cf15ddac56291d6447f0cd1ad41ac9bdd1fdbff370888bca5bf9d3e5265599"
+    },
+    {
+      "file": "current/sol-score.json",
+      "bytes": 3027,
+      "sha256": "715a1ae8397a3bd01c7a36cfc179da07298c9d9bd77b6e14dfc5c6a9e7b08140"
     }
   ]
 }

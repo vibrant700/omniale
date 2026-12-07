@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-07",
+  "task": "drum-av-repair",
+  "solver": "gpt-6.2-sol",
+  "reasoning_effort": "xhigh",
+  "harness": "Codex CLI 0.174.0",
+  "judge": "gemini-4-hydrogen",
+  "judge_thinking_level": "HIGH",
+  "judge_rounds": 1,
+  "gates": "passed",
+  "score": 37,
+  "code": {
+    "score": 20,
+    "max": 60
+  },
+  "hydrogen": {
+    "score": 17,
+    "max": 40
+  },
+  "components": [
+    {
+      "id": "localization",
+      "item": "错误区间定位",
+      "score": 10,
+      "max": 10,
+      "type": "代码"
+    },
+    {
+      "id": "performance_match",
+      "item": "击打时序同步",
+      "score": 10,
+      "max": 50,
+      "type": "代码"
+    },
+    {
+      "id": "blending",
+      "item": "自然衔接",
+      "score": 13,
+      "max": 20,
+      "type": "Hydrogen"
+    },
+    {
+      "id": "production_quality",
+      "item": "音频制作质量",
+      "score": 4,
+      "max": 20,
+      "type": "Hydrogen"
+    }
+  ],
+  "environment": "Ubuntu 22.04 lab CPU, omniale:v1.0 derived Docker image",
+  "breakdown": [
+    {
+      "title": "逐段评分",
+      "columns": [
+        "区间",
+        "时序同步 / 10",
+        "衔接 / 4",
+        "制作质量 / 4",
+        "最优偏移 (ms)",
+        "相关峰"
+      ],
+      "rows": [
+        [
+          "E1",
+          0,
+          2,
+          0,
+          25,
+          0.0665
+        ],
+        [
+          "E2",
+          0,
+          2,
+          0,
+          15,
+          0.0971
+        ],
+        [
+          "E3",
+          0,
+          2,
+          0,
+          230,
+          0.2076
+        ],
+        [
+          "E4",
+          0,
+          3,
+          0,
+          -95,
+          0.0946
+        ],
+        [
+          "E5",
+          10,
+          4,
+          4,
+          -15,
+          0.1636
+        ]
+      ]
+    }
+  ]
+}
