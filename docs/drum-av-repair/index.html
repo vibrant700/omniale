@@ -105,6 +105,7 @@ Read `/workspace/ENVIRONMENT.md` for the installed software, local model invento
 
 <section class="section wrap" id="results">
 <div class="section-heading"><div><div class="section-label">03 / MODEL RESULT</div><h2>模型评测结果</h2></div><p>模型使用全新上下文完成定位与拟音。输入只有 87 秒损坏视频和对应 WAV，交付后统一核验与评分。</p></div>
+<div id="score-overview" class="table-scroll" tabindex="0" role="region" aria-label="模型"><table><thead><tr><th scope="col">模型</th><th scope="col">代码 / 60</th><th scope="col">Hydrogen / 40</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><th scope="row">Astra 6.2</th><td>39.00</td><td>23.00</td><td>62.00</td></tr><tr><th scope="row">Sol 6.2</th><td>20.00</td><td>17.00</td><td>37.00</td></tr></tbody></table></div>
 <div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="astra-results">Astra 6.2 <small>62.00</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>37.00</small></button></div>
 <div id="astra-results" data-results-model="astra62-xhigh">
 <div class="result-summary"><div class="score"><small>总分 / 100</small><strong>62.00</strong><span>四大项综合评分</span></div><div class="model"><h3>GPT-6.2 Astra <span class="chip">xhigh · Codex</span></h3><p>代码 39.00 / 60 ＋ Hydrogen 23 / 40 ＝ 62.00 / 100</p><p>Hydrogen（gemini-4-hydrogen，HIGH，单轮）评自然衔接和制作质量。硬门控通过。</p></div></div>
