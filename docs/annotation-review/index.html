@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OmniALE · 标注核对</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-glyph" aria-hidden="true">O</span><div><strong>OmniALE</strong><span>人工标注核对</span></div></div>
+    <div class="top-progress"><span id="total-progress"></span><div class="meter"><i id="total-meter"></i></div></div>
+    <div class="header-actions"><span id="save-status" aria-live="polite">本机自动保存</span><button id="import-button" class="button">导入记录</button><input id="import" type="file" accept=".json,application/json" hidden><button id="export" class="button primary">导出核对结果</button></div>
+  </header>
+  <div id="tasks" class="task-tabs" role="group" aria-label="选择题目"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div id="task-summary" class="task-summary"></div>
+      <div class="filters"><button data-filter="all" class="active">全部</button><button data-filter="pending">待核对</button><button data-filter="attention">待修订</button></div>
+      <div id="unit-list" class="unit-list" aria-label="核对单元"></div>
+    </aside>
+    <main id="workspace" class="workspace"></main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
