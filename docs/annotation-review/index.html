@@ -6,6 +6,7 @@
   <title>OmniALE · 标注核对</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
+  <script defer src="review-results.js"></script>
   <script defer src="review.js"></script>
 </head>
 <body>
@@ -14,6 +15,10 @@
     <div class="top-progress"><span id="total-progress"></span><div class="meter"><i id="total-meter"></i></div></div>
     <div class="header-actions"><span id="save-status" aria-live="polite">本机自动保存</span><button id="import-button" class="button">导入记录</button><input id="import" type="file" accept=".json,application/json" hidden><button id="export" class="button primary">导出核对结果</button></div>
   </header>
+  <div id="review-mode" class="review-mode" role="group" aria-label="查看核对记录" hidden>
+    <button class="button" data-mode="published" aria-pressed="true">季仲谋的核对结果</button>
+    <button class="button" data-mode="local" aria-pressed="false">本机核对记录</button>
+  </div>
   <div id="tasks" class="task-tabs" role="group" aria-label="选择题目"></div>
   <div class="layout">
     <aside class="sidebar">

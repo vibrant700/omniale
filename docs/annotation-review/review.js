@@ -10,6 +10,9 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character =>
 const timeText = (value, digits = 3) => Number(value).toFixed(digits).replace(/0+$/, '').replace(/\.$/, '');
 const formatValue = value => Array.isArray(value) ? value.map(v => timeText(v)).join('–') + ' 秒' : value;
 const clone = value => JSON.parse(JSON.stringify(value));
+const published = window.PUBLISHED_REVIEW?.version === version ? readReviewRecords(window.PUBLISHED_REVIEW) : {};
+const hasPublished = Object.keys(published).length > 0;
+let publishedView = hasPublished;
 let records = {};
 let selections = {};
 let taskIndex = 0;
@@ -27,7 +30,10 @@ try {
 currentUnit = tasks[taskIndex].units.find(unit => unit.id === selections[tasks[taskIndex].slug]) || tasks[taskIndex].units[0];
 
 function stateFor(unit, field) {
-  return records[unit.id]?.fields?.[field.id] || {};
+  return viewedRecord(unit).fields?.[field.id] || {};
+}
+function viewedRecord(unit) {
+  return (publishedView ? published : records)[unit.id] || {};
 }
 function unitStatus(unit) {
   const decided = unit.fields.filter(field => stateFor(unit, field).status);
@@ -37,9 +43,9 @@ function unitStatus(unit) {
 function save() {
   try {
     localStorage.setItem(storageKey, JSON.stringify({ records, selections, taskIndex }));
-    $('#save-status').textContent = '本机自动保存';
+    if (!publishedView) $('#save-status').textContent = '本机自动保存';
   } catch {
-    $('#save-status').textContent = '保存受限，请导出记录';
+    if (!publishedView) $('#save-status').textContent = '保存受限，请导出记录';
   }
 }
 function ensureRecord(unit) {
@@ -161,6 +167,21 @@ function renderCorrection(field, record) {
   }
   return '<label>修正内容</label><textarea data-correction rows="2" placeholder="填写核对后的准确内容">' + escapeHtml(proposed) + '</textarea>';
 }
+function renderDecision(field, record) {
+  const labels = field.statusLabels || statusLabels;
+  const status = record.status || '';
+  if (publishedView) {
+    const hasCorrection = record.correction !== undefined && JSON.stringify(record.correction) !== JSON.stringify(field.value);
+    const correction = field.kind === 'time' ? timeText(record.correction) + ' 秒' : formatValue(record.correction);
+    return '<div class="published-result"><strong class="result-status">' + escapeHtml(labels[status] || '待核对') + '</strong>' +
+      (hasCorrection ? '<p><strong>修正建议</strong> ' + escapeHtml(correction) + '</p>' : '') +
+      (record.note ? '<p><strong>备注</strong> ' + escapeHtml(record.note) + '</p>' : '') + '</div>';
+  }
+  return '<div class="field-status">' + Object.entries(labels).map(([value, label]) =>
+      '<button data-value="' + value + '" aria-pressed="' + (status === value) + '">' + label + '</button>').join('') +
+    '</div><div class="correction"' + (status === 'revise' || status === 'unsure' ? '' : ' hidden') + '>' +
+    renderCorrection(field, record) + '<label>本项说明</label><textarea data-note rows="2" placeholder="记录观察或疑问">' + escapeHtml(record.note || '') + '</textarea></div>';
+}
 function renderField(unit, field) {
   const record = stateFor(unit, field);
   const value = field.kind === 'time' ? timeText(field.value) + ' 秒' : formatValue(field.value);
@@ -170,17 +191,18 @@ function renderField(unit, field) {
     (field.player ? '<button class="play-field" data-play-field>定位播放</button>' : '') + '</div>' +
     (field.question ? '<p class="field-question">' + escapeHtml(field.question) + '</p>' : '') +
     '<div class="original"><span class="original-label">现有标注</span><span class="' + (isTime ? 'time-value' : '') + '">' + escapeHtml(value) + '</span></div>' +
-    renderEvidence(unit, field) +
-    '<div class="field-status">' + Object.entries(field.statusLabels || statusLabels).map(([status, label]) =>
-      '<button data-value="' + status + '" aria-pressed="' + (record.status === status) + '">' + label + '</button>').join('') +
-    '</div><div class="correction"' + (record.status === 'revise' || record.status === 'unsure' ? '' : ' hidden') + '>' +
-    renderCorrection(field, record) + '<label>本项说明</label><textarea data-note rows="2" placeholder="记录观察或疑问">' + escapeHtml(record.note || '') + '</textarea></div></article>';
+    renderEvidence(unit, field) + renderDecision(field, record) + '</article>';
 }
 function renderWorkspace() {
   for (const control of mediaPlayers.values()) control.media.pause();
   const task = tasks[taskIndex];
   const unit = currentUnit;
   const index = task.units.indexOf(unit);
+  const memo = escapeHtml(viewedRecord(unit).memo || '');
+  const remarks = publishedView
+    ? (memo ? '<div class="memo published-memo"><strong>单元备注</strong><p>' + memo + '</p></div>' : '')
+    : '<div class="memo"><label for="memo">单元备注</label><textarea id="memo" placeholder="记录其他发现、需进一步确认的内容">' +
+      memo + '</textarea></div><div class="bottom-actions"><span id="bottom-progress"></span><button class="button" id="next-pending">前往下一待核对单元 ›</button></div>';
   $('#workspace').innerHTML = '<div class="unit-header"><div><div class="eyebrow"><span>' + escapeHtml(task.name) + ' · ' + (index + 1) + ' / ' + task.units.length +
     '</span><span class="mark">' + escapeHtml(unit.type) + '</span>' + (unit.priority ? '<span class="mark priority">重点核对</span>' : '') +
     '</div><h1>' + escapeHtml(unit.title) + '</h1><p>' + escapeHtml(unit.focus) + '</p></div><div class="navigation"><button class="button" data-nav="-1"' +
@@ -191,9 +213,8 @@ function renderWorkspace() {
     '<div class="review-grid"><section class="evidence"><div class="section-head"><h2>核对素材</h2><span>' +
     (unit.group ? '' : '绿色区段为现有标注') + '</span></div>' +
     unit.media.map(clip => renderMedia(clip, task)).join('') + renderSources(unit) +
-    '</section><section><div class="section-head"><h2>逐项核对</h2><span id="field-progress"></span></div><div class="fields">' +
-    unit.fields.map(field => renderField(unit, field)).join('') + '</div><div class="memo"><label for="memo">单元备注</label><textarea id="memo" placeholder="记录其他发现、需进一步确认的内容">' +
-    escapeHtml(records[unit.id]?.memo || '') + '</textarea></div><div class="bottom-actions"><span id="bottom-progress"></span><button class="button" id="next-pending">前往下一待核对单元 ›</button></div></section></div>';
+    '</section><section><div class="section-head"><h2>' + (publishedView ? '逐项结果' : '逐项核对') + '</h2><span id="field-progress"></span></div><div class="fields">' +
+    unit.fields.map(field => renderField(unit, field)).join('') + '</div>' + remarks + '</section></div>';
   mediaPlayers = new Map();
   for (const clip of unit.media) bindMedia(clip);
   updateProgress();
@@ -259,6 +280,15 @@ function selectTask(index) {
   const task = tasks[index];
   selectUnit(task.units.find(unit => unit.id === selections[task.slug]) || task.units[0]);
 }
+function selectReviewMode(showPublished) {
+  publishedView = showPublished;
+  filter = 'all';
+  document.querySelectorAll('[data-mode]').forEach(button => {
+    button.setAttribute('aria-pressed', String((button.dataset.mode === 'published') === publishedView));
+  });
+  $('#save-status').textContent = publishedView ? '已发布记录' : '本机自动保存';
+  renderWorkspace();
+}
 function updateField(card, field, record) {
   card.dataset.status = record.status || '';
   card.querySelectorAll('[data-value]').forEach(button => button.setAttribute('aria-pressed', String(record.status === button.dataset.value)));
@@ -284,6 +314,14 @@ $('#tasks').addEventListener('click', event => {
   const button = event.target.closest('[data-task]');
   if (button) selectTask(Number(button.dataset.task));
 });
+if (hasPublished) {
+  $('#review-mode').hidden = false;
+  $('#save-status').textContent = '已发布记录';
+  $('#review-mode').addEventListener('click', event => {
+    const button = event.target.closest('[data-mode]');
+    if (button) selectReviewMode(button.dataset.mode === 'published');
+  });
+}
 $('#unit-list').addEventListener('click', event => {
   const button = event.target.closest('[data-unit]');
   if (button) selectUnit(tasks[taskIndex].units.find(unit => unit.id === button.dataset.unit));
@@ -366,7 +404,7 @@ $('#workspace').addEventListener('input', event => {
 $('#export').addEventListener('click', () => {
   const units = tasks.flatMap(task => task.units.map(unit => ({
     task: task.slug, id: unit.id, title: unit.title, source: unit.source, clock: task.clock,
-    memo: records[unit.id]?.memo || '',
+    memo: viewedRecord(unit).memo || '',
     fields: unit.fields.map(field => {
       const record = stateFor(unit, field);
       return { id: field.id, label: field.label, original: field.value, status: record.status || 'pending',
@@ -397,7 +435,7 @@ function readDrumExport(data) {
       const status = Object.hasOwn(verdicts, item.verdict) ? verdicts[item.verdict] : null;
       const note = typeof item.note === 'string' ? item.note : '';
       if (!status && !note) return [];
-      const existing = stateFor(unit, field);
+      const existing = records[unit.id]?.fields?.[field.id] || {};
       const previous = ['旧版声画核验', status, note].filter(Boolean).join(' · ');
       return [{
         id: unit.id, memo: [records[unit.id]?.memo, previous].filter(Boolean).join('\n'),
@@ -405,6 +443,27 @@ function readDrumExport(data) {
       }];
     }),
   };
+}
+
+function readReviewRecords(data) {
+  if (!Array.isArray(data.units)) return {};
+  const knownUnits = new Map(tasks.flatMap(task => task.units.map(unit => [unit.id, unit])));
+  const result = {};
+  for (const row of data.units) {
+    const unit = knownUnits.get(row.id);
+    if (!unit || !Array.isArray(row.fields)) continue;
+    const knownFields = new Map(unit.fields.map(field => [field.id, field]));
+    const fields = {};
+    for (const field of row.fields) {
+      const original = knownFields.get(field.id);
+      if (!original || JSON.stringify(original.value) !== JSON.stringify(field.original)) continue;
+      if (!Object.hasOwn(statusLabels, field.status)) continue;
+      fields[field.id] = { status: field.status, note: typeof field.note === 'string' ? field.note : '' };
+      if (field.correction !== null && field.correction !== undefined) fields[field.id].correction = field.correction;
+    }
+    result[row.id] = { fields, memo: typeof row.memo === 'string' ? row.memo : '' };
+  }
+  return result;
 }
 
 $('#import').addEventListener('change', async event => {
@@ -417,27 +476,12 @@ $('#import').addEventListener('change', async event => {
       data = readDrumExport(data);
     }
     if (data.version !== version || !Array.isArray(data.units)) throw new Error('版本不一致');
-    const knownUnits = new Map(tasks.flatMap(task => task.units.map(unit => [unit.id, unit])));
-    const imported = {};
-    for (const row of data.units) {
-      const unit = knownUnits.get(row.id);
-      if (!unit || !Array.isArray(row.fields)) continue;
-      const knownFields = new Map(unit.fields.map(field => [field.id, field]));
-      const fields = {};
-      for (const field of row.fields) {
-        const original = knownFields.get(field.id);
-        if (!original || JSON.stringify(original.value) !== JSON.stringify(field.original)) continue;
-        if (!Object.hasOwn(statusLabels, field.status)) continue;
-        fields[field.id] = { status: field.status, note: typeof field.note === 'string' ? field.note : '' };
-        if (field.correction !== null && field.correction !== undefined) fields[field.id].correction = field.correction;
-      }
-      imported[row.id] = { fields, memo: typeof row.memo === 'string' ? row.memo : '' };
-    }
+    const imported = readReviewRecords(data);
     if (!Object.keys(imported).length) throw new Error('没有匹配的核对项');
     if (!window.confirm('导入后将覆盖文件包含的单元的当前记录，是否继续？')) return;
     records = {...records, ...imported};
+    selectReviewMode(false);
     save();
-    renderWorkspace();
     toast('已导入核对记录');
   } catch (error) {
     toast('导入失败：' + error.message);
