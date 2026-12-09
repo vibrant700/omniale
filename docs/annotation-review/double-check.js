@@ -4,9 +4,8 @@ const batch = 'omniale-crosscheck-20261209-visible-v2';
 const firstReviewer = '季仲谋';
 const statuses = {pass:'通过', revise:'需修改', unsure:'不确定'};
 const opinions = {pass:'同意', revise:'建议修改', unsure:'无法判断'};
-const {tasks,samplePercent,reviewed} = window.CROSSCHECK_SAMPLE;
+const {tasks,reviewed} = window.CROSSCHECK_SAMPLE;
 const units = tasks.flatMap(task => task.units);
-const total = tasks.reduce((sum,task) => sum + task.total,0);
 const first = new Map(reviewed.map(u => [u.id, u]));
 const byId = new Map(units.map(u => [u.id, u]));
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -37,8 +36,7 @@ function save() {
   } catch { $('#save-status').textContent = '保存受限，请导出已提交记录'; }
 }
 function verifySources() {
-  if (units.length === 0 || units.length !== Math.round(total * samplePercent / 100) ||
-      first.size !== units.length || byId.size !== units.length) return false;
+  if (units.length === 0 || first.size !== units.length || byId.size !== units.length) return false;
   return units.every(u => first.has(u.id) && u.fields.every(f => {
     const row = sourceField(u,f);
     return row && Object.hasOwn(statuses,row.status) && same(f.value,row.original);
@@ -96,7 +94,7 @@ function renderList() {
     const group = units.filter(u => t.units.includes(u));
     const selected = group.filter(u => filter === 'all' || (filter === 'pending' ? !visible(u) : unitVerdict(u) === '待讨论'));
     if (!selected.length) return '';
-    return '<section><h2>' + esc(t.name) + '<small>抽 ' + group.length + ' / ' + t.total + '</small></h2>' +
+    return '<section><h2>' + esc(t.name) + '<small>' + group.length + ' 个单元</small></h2>' +
       selected.map(u => {
         const status = unitVerdict(u);
         return '<button class="unit-button" data-unit="' + u.id + '" aria-current="' + (current === u) + '"><span class="status-dot ' +
@@ -319,8 +317,7 @@ $('#import-file').addEventListener('change',async e => {
 });
 
 if (verifySources()) {
-  $('#sample-percent').prepend(String(samplePercent));
-  $('#sample-count').textContent = units.length + ' / ' + total + ' · 按题抽取';
+  $('#sample-count').textContent = units.length + ' 个首审单元';
   try {
     const saved = JSON.parse(localStorage.getItem(batch) || 'null');
     if (saved && (validName(saved.name) || !saved.name)) {
