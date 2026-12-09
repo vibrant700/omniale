@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>OmniALE · 标注交叉复核</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="double-check.css">
-  <script defer src="data.js"></script>
-  <script defer src="review-results.js"></script>
+  <link rel="stylesheet" href="double-check.css?v=2">
+  <script defer src="double-check-sample.js"></script>
   <script defer src="review-media.js"></script>
-  <script defer src="double-check.js"></script>
+  <script defer src="double-check.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -25,8 +24,8 @@
     </aside>
     <main class="workspace">
       <form id="identity" class="identity">
-        <label for="reviewer">复核人</label><input id="reviewer" maxlength="40" required placeholder="姓名或组内唯一代号" autocomplete="off"><button class="button primary">开始独立复核</button>
-        <small>先独立看原片，每个单元提交后可对照首审。汇总人可直接合并大家导出的 JSON。</small>
+        <label for="reviewer">复核人</label><input id="reviewer" maxlength="40" required placeholder="姓名或组内唯一代号" autocomplete="off"><button class="button primary">填写复核意见</button>
+        <small>对照季仲谋的标注和原片，逐项判断是否同意。完成后导出 JSON，交给汇总人。</small>
       </form>
       <div id="session" hidden></div>
       <div id="unit"></div>

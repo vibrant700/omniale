@@ -1,0 +1,32 @@
+// Run with Node to rebuild the same stratified sample from the published first review.
+const {createHash} = require('node:crypto');
+const {writeFileSync} = require('node:fs');
+const path = require('node:path');
+const site = path.resolve(__dirname, '../../docs/annotation-review');
+global.window = {};
+require(path.join(site, 'data.js'));
+require(path.join(site, 'review-results.js'));
+const data = window.REVIEW_DATA;
+const review = window.PUBLISHED_REVIEW;
+if (data.version !== review.version) throw new Error('Source versions do not match');
+const records = new Map(review.units.map(row => [row.id,row]));
+const rank = u => createHash('sha256').update('OmniALE-20261209-v1/' + u.id).digest('hex');
+const finished = u => u.fields.every(f => {
+  const r = records.get(u.id)?.fields.find(r => r.id === f.id);
+  return r && ['pass','revise','unsure'].includes(r.status) && JSON.stringify(r.original) === JSON.stringify(f.value);
+});
+const tasks = data.tasks.map(t => {
+  const eligible = t.units.filter(finished);
+  const groups = new Map();
+  for (const u of eligible) {
+    const key = u.group || t.slug;
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(u);
+  }
+  const sample = new Set([...groups.values()].flatMap(group =>
+    group.sort((a,b) => rank(a).localeCompare(rank(b))).slice(0, Math.round(group.length * 0.2))));
+  return {slug:t.slug, name:t.name, clock:t.clock, total:eligible.length, units:eligible.filter(u => sample.has(u))};
+});
+const ids = new Set(tasks.flatMap(t => t.units.map(u => u.id)));
+const snapshot = {version:data.version, tasks, reviewed:review.units.filter(r => ids.has(r.id))};
+writeFileSync(path.join(site,'double-check-sample.js'), 'window.CROSSCHECK_SAMPLE = ' + JSON.stringify(snapshot,null,2) + ';\n');
