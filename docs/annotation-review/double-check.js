@@ -4,9 +4,10 @@ const batch = 'omniale-crosscheck-20261209-visible-v2';
 const firstReviewer = '季仲谋';
 const statuses = {pass:'通过', revise:'需修改', unsure:'不确定'};
 const opinions = {pass:'同意', revise:'建议修改', unsure:'无法判断'};
-const tasks = window.CROSSCHECK_SAMPLE.tasks;
+const {tasks,samplePercent,reviewed} = window.CROSSCHECK_SAMPLE;
 const units = tasks.flatMap(task => task.units);
-const first = new Map(window.CROSSCHECK_SAMPLE.reviewed.map(u => [u.id, u]));
+const total = tasks.reduce((sum,task) => sum + task.total,0);
+const first = new Map(reviewed.map(u => [u.id, u]));
 const byId = new Map(units.map(u => [u.id, u]));
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const esc = escapeHtml;
@@ -36,7 +37,8 @@ function save() {
   } catch { $('#save-status').textContent = '保存受限，请导出已提交记录'; }
 }
 function verifySources() {
-  if (units.length !== 14 || first.size !== units.length) return false;
+  if (units.length === 0 || units.length !== Math.round(total * samplePercent / 100) ||
+      first.size !== units.length || byId.size !== units.length) return false;
   return units.every(u => first.has(u.id) && u.fields.every(f => {
     const row = sourceField(u,f);
     return row && Object.hasOwn(statuses,row.status) && same(f.value,row.original);
@@ -317,6 +319,8 @@ $('#import-file').addEventListener('change',async e => {
 });
 
 if (verifySources()) {
+  $('#sample-percent').prepend(String(samplePercent));
+  $('#sample-count').textContent = units.length + ' / ' + total + ' · 按题抽取';
   try {
     const saved = JSON.parse(localStorage.getItem(batch) || 'null');
     if (saved && (validName(saved.name) || !saved.name)) {
