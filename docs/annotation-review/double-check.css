@@ -1,0 +1,31 @@
+.sample { display:flex; gap:14px; align-items:center; margin:3px 0 22px; color:var(--deep) }
+.sample strong { font:500 42px/1 Georgia,serif; letter-spacing:-2px }
+.sample strong span { font-size:22px }
+.sample small { display:block; margin-top:3px; color:var(--muted) }
+.sidebar h2 { margin:18px 0 6px; font-size:13px; display:flex; justify-content:space-between }
+.sidebar h2 small, #session, .identity small { font-weight:400; font-size:12px; color:var(--muted) }
+#list .unit-button { width:100%; margin-bottom:3px }
+.identity { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:15px; background:var(--paper); border:1px solid var(--line); border-radius:8px; margin-bottom:20px }
+.identity label { font-weight:650 }
+.identity small { flex-basis:100%; line-height:1.6 }
+.identity input, .field input[type=number] { min-width:0; padding:7px; border:1px solid var(--line); border-radius:4px }
+.identity[hidden], [hidden] { display:none !important }
+#session { margin-bottom:16px }
+.workspace h1 { font-size:clamp(22px,3vw,30px); margin:8px 0 }
+.field .comparison { border-top:1px solid var(--line); margin-top:8px; padding-top:8px }
+.comparison p { margin:5px 0; overflow-wrap:anywhere; white-space:pre-wrap }
+.comparison b { margin-right:7px }
+.flag { color:var(--amber); font-weight:650 }
+.agreement { color:var(--green) }
+.correction label input { display:block; width:100%; margin-top:4px }
+.bottom-actions { flex-wrap:wrap }
+#unit :disabled { cursor:default }
+@media(max-width:680px) {
+  .sample { margin-bottom:8px }
+  .sample strong { font-size:30px }
+  #list { display:flex; overflow:auto; gap:12px }
+  #list section { flex:0 0 160px; max-height:135px; overflow:auto }
+  .sidebar h2 { margin:4px 0 }
+  #list .unit-button { min-width:0 }
+  .header-actions { flex-wrap:wrap }
+}

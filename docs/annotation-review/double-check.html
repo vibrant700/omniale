@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OmniALE · 标注交叉复核</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="double-check.css">
+  <script defer src="data.js"></script>
+  <script defer src="review-results.js"></script>
+  <script defer src="review-media.js"></script>
+  <script defer src="double-check.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-glyph" aria-hidden="true">O</span><div><strong>OmniALE</strong><span>标注交叉复核</span></div></div>
+    <div class="top-progress"><span id="progress"></span><div class="meter"><i id="bar"></i></div></div>
+    <div class="header-actions"><span id="save-status" role="status">本机自动保存</span><button class="button" id="import-btn">合并复核记录</button><input type="file" id="import-file" accept=".json,application/json" multiple hidden><button class="button primary" id="export-btn">导出复核记录</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sample"><strong>20<span>%</span></strong><div>首审单元抽样<small>14 / 70 · 按题抽取</small></div></div>
+      <div class="filters" aria-label="筛选抽样单元"><button data-filter="all" class="active">全部</button><button data-filter="pending">待复核</button><button data-filter="attention">待讨论</button></div>
+      <nav id="list" aria-label="抽查单元"></nav>
+    </aside>
+    <main class="workspace">
+      <form id="identity" class="identity">
+        <label for="reviewer">复核人</label><input id="reviewer" maxlength="40" required placeholder="姓名或组内唯一代号" autocomplete="off"><button class="button primary">开始独立复核</button>
+        <small>先独立看原片，每个单元提交后可对照首审。汇总人可直接合并大家导出的 JSON。</small>
+      </form>
+      <div id="session" hidden></div>
+      <div id="unit"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
