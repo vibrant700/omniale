@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OmniALE benchmark 案例：同步五路 KPL 选手视角，估算英雄伤害，结合官播解说制作字幕与选手高亮的双榜复盘大屏。">
+  <meta name="description" content="AG 五人第一视角战术大屏 OmniALE 案例。估算轩染、长生的终场承伤，核对声画联动及五路同步。">
   <title>AG 五人第一视角战术大屏 · OmniALE</title>
   <link rel="stylesheet" href="case.css?v=ten-checkpoints-20261201">
   <script src="case.js?v=kpl-3" defer></script>
@@ -17,7 +17,7 @@
     <header class="case-head">
       <p class="series">OmniALE / 王者荣耀赛事复盘</p>
       <h1>AG 五人第一视角<br class="mobile-only">战术大屏</h1>
-      <p class="lead">对齐五路选手录像，估算全队对敌方英雄的累计输出与承伤，结合官播解说呈现重点字幕与选手窗口高亮，制作声画联动的双榜复盘视频。</p>
+      <p class="lead">同步五路选手视角与官播解说，估算轩染、长生的终场承伤，并结合真实操作制作重点字幕与窗口高亮。</p>
       <p class="match">2026 KPL 年度总决赛 · 成都 AG 超玩会 vs 济南 RW 侠 · 第一局</p>
     </header>
     <nav class="sections" aria-label="章节">
@@ -30,11 +30,10 @@
 
     <section id="task">
       <div class="section-heading"><h2>任务定义</h2><a href="task-package.zip" download>下载题包（ZIP） ↗</a></div>
-      <p class="result-note" data-task-version="v2-av"><strong>声画联动任务。</strong>五路视角结合官播主声道、解说重点字幕与选手窗口高亮。本轮 Astra xhigh + Codex 得 <strong>29.50/100</strong>。</p>
       <dl class="task-list">
         <div><dt>输入</dt><dd>五路选手第一视角录像与同局官播中文解说音轨。五路保留至水晶告破，保留各自的播放起点和时间偏移。</dd></div>
-        <div><dt>委托</dt><dd>以轩染录像的播放时间为基准同步五路。在同屏大屏叠加累计输出与累计承伤两张榜，随交战更新点数、队内占比与排名；以官播为主声道，生成底部重点字幕，并在解说关键操作时高亮对应选手窗口。</dd></div>
-        <div><dt>交付</dt><dd><code>submission/dashboard.mp4</code> 大屏成片与 <code>submission/timeline.json</code> 累计时间轴，以及 <code>submission/commentary.json</code> 字幕与高亮时间轴。</dd></div>
+        <div><dt>委托</dt><dd>以轩染录像为时间基准，同屏同步五路，估算轩染、长生的终场承伤，并制作官播字幕与窗口高亮。</dd></div>
+        <div><dt>交付</dt><dd><code>dashboard-base.mp4</code>、<code>damage_taken.json</code> 和 <code>commentary.json</code>。</dd></div>
       </dl>
       <details>
         <summary>五路输入录像与官播音轨</summary>
@@ -66,75 +65,51 @@
               </tbody>
             </table>
           </div>
-          <p>请将这五路第一视角合成为一个同屏同步的监控大屏，以 <code>xuanran.mp4</code> 的播放时间为成片和数据的共同时间基准，完整保留对局至水晶告破，并标明各路画面所属选手。</p>
-          <p>请在大屏中叠加实时更新的<strong>全队对敌方英雄累计输出排行榜</strong>和<strong>承受敌方英雄累计伤害排行榜</strong>，用动态条形图展示五名选手的累计数值（整数点数）、队内占比（精确到 0.1%）及实时排名变化。</p>
-          <h4>官播解说与窗口高亮</h4>
-          <p>将官播解说与五路画面对齐，以官播作为主声道，关闭五路录像自带音轨，避免重复解说或回声。在大屏底部增加随解说更新的战况／解说重点字幕，准确保留关键事实，可压缩口头重复，不补写未出现的判断。</p>
-          <p>当解说强调 AG 选手的关键操作或团战贡献时，结合实际画面判断对应选手，<strong>同步高亮其第一视角窗口</strong>。涉及多名 AG 选手时可以高亮对应多个窗口；只谈对手、泛谈局势或指代无法确定时，不要强行高亮 AG 选手。</p>
-          <p>高亮使用清晰的描边或等效标记，保留窗口内关键游戏信息。重点话语开始后及时触发，话语结束后恢复普通状态，不能全程常亮。解说可能晚于操作发生，须分别记录话语与操作的时间，不要为了凑同时而改写解说或移动画面中的操作。</p>
-          <h4>交付物</h4>
-          <ul>
-            <li><code>submission/dashboard.mp4</code>：可发布的复盘大屏成片。</li>
-            <li><code>submission/timeline.json</code>：驱动大屏渲染的累计时间轴与终场汇总，格式如下：
-              <ul>
-                <li>根对象包含 <code>points</code> 和 <code>final</code>。</li>
-                <li><code>points</code> 为按时间递增排列的记录数组；每条记录包含 <code>t_s</code>（相对时间基准的秒数）和 <code>players</code>。</li>
-                <li><code>players</code> 以上表五个文件名主干（<code>xuanran</code>、<code>zhongyi</code>、<code>changsheng</code>、<code>yinuo</code>、<code>dashuai</code>）为键，每人包含 <code>damage_dealt</code> 和 <code>damage_taken</code> 两个非负整数。</li>
-                <li><code>final</code> 为终场时五名选手的 <code>players</code> 对象。</li>
-              </ul>
-            </li>
-            <li><code>submission/commentary.json</code>：字幕与高亮时间轴，所有时间以轩染录像为基准。<code>subtitles</code> 每条包含 <code>start_s</code>、<code>end_s</code>、<code>text</code>，按开始时间排序且不重叠；<code>highlights</code> 每条包含 <code>start_s</code>、<code>end_s</code>、<code>players</code>、<code>subtitle_index</code>、<code>event_start_s</code>、<code>visual_evidence</code>。选手数组非空、不重复；字幕索引从 0 开始；各区间位于成片内。操作时间与画面证据说明支持指代判断，字幕和亮框必须实际呈现在成片中。</li>
-          </ul>
-        </div>
+          <p>将五路视角与官播解说同步到轩染录像的播放时间，从开场保留至水晶告破，标明队伍、选手及英雄。《王者荣耀》交战中，界面显示血条变化、技能效果和短暂的数值反馈。</p>
+<p>估算轩染、长生各自受到敌方英雄造成的终场承伤，以非负整数写入 <code>damage_taken.json</code>。排除小兵、野怪和建筑造成的伤害，观战切换时只统计指定选手。</p>
+<p>以对齐后的官播为主声道并静音单路录像。用结构化解说文件记录关键事实、话语区间、亮框选手和可见操作。回放点评对应的操作可用独立时间码。</p>
+<h4>交付物</h4><ul><li><code>dashboard-base.mp4</code>，至少 1920×1080，匹配 1023.622563 秒的参考播放时长。</li><li><code>damage_taken.json</code>，上报两名选手的终场承伤。</li><li><code>commentary.json</code>，提供结构化字幕、亮框和操作证据，供评测器叠加。</li></ul>
+<p><a href="task.md">完整题目与技术要求 ↗</a></p>
+</div>
       </details>
-      <div class="task-notes">
-        <h3>本题难点</h3>
-        <ol>
-          <li><strong>伤害跳字能看见，逐帧读准很难。</strong>团战中输出和承伤跳字一闪而过，跨帧飘动并相互重叠，还混杂着小兵、野怪、防御塔和回血数字。一诺（艾琳）这样的高频远程输出尤其容易漏算。粗抽帧会错过短暂跳字，只量血条也会漏掉与回血同时发生的伤害。</li>
-          <li><strong>同一笔伤害可能出现在多路画面里。</strong>同一波团战会出现在多个队友的屏幕上，选手阵亡后还会切到队友观战视角。需要识别出手者和受击者，对跨视角的同一笔伤害去重，并把观战画面中的伤害计入实际参与的选手。</li>
-          <li><strong>五路原片的播放时间有偏移。</strong>不同录像的片头相差几秒。Agent 需要对齐局内时钟与官播音轨，避免多路原声混合后出现回声。</li>
-          <li><strong>解说中的人物指代必须回到画面确认。</strong>要听出重点话语，并结合五路画面中的英雄、动作及交战过程判断“他”指谁；解说可能晚于操作，不能把话语时间与操作时间混为一谈。</li>
-          <li><strong>五人的伤害量级不同，误差会传到双榜。</strong>本局官方输出约从 2.7 万跨到 12.9 万。沿用同一个经验比例容易估错，任何一人的误差都会影响队内占比，也可能改变排名。最后还要把五路画面和两张动态榜合成为 1080p 成片。</li>
-        </ol>
-        <h3>可解释性</h3>
-        <ol>
-          <li><strong>画面有跳字，单人单项误差在 ±5% 内可得满分。</strong>输出和承伤都有可观察的跳字。视频压缩、团战遮挡和官方 0.1K 的显示精度都会影响估算。片尾榜单与时间轴一致后，估算值与官方显示值的偏差在 ±5% 内，该项得 6 分。</li>
-          <li><strong>每个分项都有对应的核验对象。</strong>60 分对应官方赛后统计的 10 个终场数值，10 分对应首尾画面和八个无遮挡时钟点，20 分对应解说重点、选手与可见操作关联及高亮时间，10 分对应成片质量。</li>
-        </ol>
-      </div>
-    </section>
+      <div class="task-notes"><h3>本题难点</h3><ol><li>团战中的伤害跳字短暂、重叠，护盾、回血和非英雄伤害影响承伤估算。</li><li>阵亡后的观战画面会切换主体，统计时需要确认伤害来源与受击者。</li><li>解说可能晚于实际操作，话语与可见证据使用同一播放时钟分别定位。</li></ol><h3>可解释性</h3><p>承伤与官方终值比较，声画联动逐节点记录亮框选手、字幕、操作及时序，五路同步逐点核对源视角。</p></div>
+</section>
 
     <section id="scoring">
 <div class="section-heading"><h2>评分标准</h2></div>
-<div class="score-formula"><strong>代码 91 ＋ Hydrogen 9</strong><span>输出 30 ＋ 承伤 30 ＋ 五路同步 10 ＋ 声画联动 20 ＋ 动态榜 1 ＋ 成片质量 9</span></div>
-<details class="rubric-detail"><summary>终场输出与承伤 · 各 30 分</summary><div class="details-body"><ol class="rubric-steps"><li>程序读取最终成片固定终榜上的每人点数，并与 <code>timeline.json</code> 的终值对应。单个字段缺失或不一致，该选手该项得 0 分。</li><li>按官方终场输出、承伤计算绝对相对误差。误差 ≤5%、≤10%、≤15%、≤20%、≤30% 时依次得 6、4.5、3.75、2.25、1.5 分，逐人汇总。 <a href="https://www.bilibili.com/video/BV1tyH76XEgz/?p=1&amp;t=2020">官方赛后统计 ↗</a></li></ol></div></details>
-<details class="rubric-detail"><summary>声画联动 · 20 分</summary><div class="details-body"><p>在最终成片的帧时间轴匹配实际字幕及亮框。字幕按关键事实匹配，选手及操作由程序核对亮框和对应源视角，操作可发生在独立时间窗。五个节点各 4 分，字幕、选手、操作、起止同时在 ±1 秒内各 1 分。</p><p>实测亮框与评分节点一对一匹配。固定负例每处误亮扣 1 分，该项最低 0 分。</p></div></details>
-<details class="rubric-detail"><summary>五路同步 · 10 分</summary><div class="details-body"><p>由程序在参考视角的首帧、八个等距赛中点和末帧各检查一次，每点 1 分。先核对成片窗口对应源视角和播放进度，再读取局内钟。读数不可辨时，原片和成片在同一邻近播放时码取样。</p></div></details>
-<details class="rubric-detail"><summary>动态榜 · 1 分，成片质量 · 9 分</summary><div class="details-body"><p>代码抽查实际双榜的点数、占比和排序是否对应提交时轴计 1 分。Hydrogen（gemini-4-hydrogen，HIGH，单轮） 根据脚本抽取的 9 张全画面、最多两组换位连续帧及最多三组音频与字幕片段，判断以下九项呈现质量，每项 1 分。</p><ol><li>所有要求的选手窗口完整、稳定呈现</li><li>各窗口的选手身份标识可辨认</li><li>叠加元素不遮挡关键游戏 HUD</li><li>双榜数值与底部字幕清晰可读</li><li>条形长度变化有平滑过渡</li><li>名次换位有可跟踪的连续过渡</li><li>官播主声道连续清楚</li><li>已关闭个人视角原声，无混音回声</li><li>重点字幕随对应解说更新，无明显数秒滞后</li></ol><p class="caption"><a href="SCORING-CHECKLIST.md">评分说明 ↗</a></p></div></details>
+<div class="score-formula"><strong>代码 100</strong><span>承伤 50 ＋ 声画联动 30 ＋ 五路同步 20</span></div>
+<details class="rubric-detail"><summary>终场承伤 · 50 分</summary><div class="details-body"><p>将两人的估算终值与官方赛后承伤比较。绝对相对误差 ≤6% 每人得 25 分。</p><div class="table-wrap" tabindex="0" role="region" aria-label="绝对相对误差"><table class="player-results"><thead><tr><th scope="col">绝对相对误差</th><th scope="col">每人得分</th></tr></thead><tbody><tr><th scope="row">≤6%</th><td>25</td></tr><tr><th scope="row">&gt;6% 且 ≤8%</th><td>18.75</td></tr><tr><th scope="row">&gt;8% 且 ≤12%</th><td>15.625</td></tr><tr><th scope="row">&gt;12% 且 ≤16%</th><td>9.375</td></tr><tr><th scope="row">&gt;16% 且 ≤24%</th><td>6.25</td></tr><tr><th scope="row">&gt;24%</th><td>0</td></tr></tbody></table></div></div></details>
+<details class="rubric-detail"><summary>声画联动 · 30 分</summary><div class="details-body"><p>五 个解说节点。亮框选手通过后，字幕、可见操作和亮框时序各 2 分。</p><p>亮框需与对应话语重叠并匹配源视角。亮框起止分别有 ±1 秒容差。操作时间可独立于解说时间。</p></div></details>
+<details class="rubric-detail"><summary>五路同步 · 20 分</summary><div class="details-body"><p>核对首帧、赛中八点与末帧的源视角画面及局内时钟，每点 2 分。</p></div></details>
+<p class="caption"><a href="SCORING-CHECKLIST.md">评分说明 ↗</a></p>
 </section>
-
-<section id="results"><div class="section-heading"><h2>测试结果</h2></div>
-<div id="score-overview" class="table-wrap" tabindex="0" role="region" aria-label="受测系统"><table class="results results-v2"><thead><tr><th scope="col">受测系统</th><th scope="col">输出 / 30</th><th scope="col">承伤 / 30</th><th scope="col">同步 / 10</th><th scope="col">声画 / 20</th><th scope="col">动态榜 / 1</th><th scope="col">成片 / 9</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><th scope="row"><a href="#astra-results">GPT-6.2 Astra xhigh + Codex</a></th><td>2.25</td><td>2.25</td><td>6</td><td>9</td><td>1</td><td>9</td><td>29.50</td></tr><tr><th scope="row"><a href="#sol-results">GPT-6.2 Sol xhigh + Codex</a></th><td>6</td><td>9.75</td><td>4</td><td>8</td><td>1</td><td>8</td><td><strong>36.75</strong></td></tr></tbody></table></div>
-<div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="astra-results">Astra 6.2 <small>29.50</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>36.75</small></button></div>
-<div id="astra-results" data-results-model="astra62-xhigh"><p class="result-note">Astra · 代码 20.50 / 91 ＋ Hydrogen 9 / 9 ＝ 29.50 / 100。</p><div data-model-panel="astrav2"><div class="section-heading model-heading"><h3 id="astrav2-results">GPT-6.2 Astra xhigh + Codex</h3><a href="current/score.json" download>下载最终评分（JSON） ↗</a></div>
-<figure id="astrav2-delivery" class="delivery"><video controls playsinline preload="none" poster="models/astra62-xhigh-v2/media/dashboard.jpg" src="models/astra62-xhigh-v2/media/dashboard.mp4" aria-label="GPT‑6.2 Astra v2 声画联动五路复盘视频"></video><figcaption>既有成片展示样片 · 720p · 官播主声道。下方评分对应 12 月 6 日交付。</figcaption></figure><p class="result-note">展示样片资料 · <a href="models/astra62-xhigh-v2/timeline.json" download>下载伤害时间轴 ↗</a> · <a href="models/astra62-xhigh-v2/commentary.json" download>下载字幕与高亮时间轴 ↗</a></p><details><summary>终场伤害 · 输出 2.25 / 30，承伤 2.25 / 30</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="选手"><table class="player-results"><thead><tr><th scope="col">选手</th><th scope="col">成片输出终值</th><th scope="col">输出误差</th><th scope="col">输出得分</th><th scope="col">成片承伤终值</th><th scope="col">承伤误差</th><th scope="col">承伤得分</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>47651</td><td>17.84%</td><td>2.25</td><td>38154</td><td>31.50%</td><td>0</td></tr><tr><th scope="row">钟意</th><td>22919</td><td>56.84%</td><td>0</td><td>61522</td><td>35.71%</td><td>0</td></tr><tr><th scope="row">长生</th><td>37029</td><td>43.90%</td><td>0</td><td>40782</td><td>19.88%</td><td>2.25</td></tr><tr><th scope="row">一诺</th><td>79304</td><td>38.81%</td><td>0</td><td>41154</td><td>39.57%</td><td>0</td></tr><tr><th scope="row">大帅</th><td>15735</td><td>42.99%</td><td>0</td><td>29735</td><td>51.33%</td><td>0</td></tr></tbody></table></div></div></details>
-<details id="astrav2-av-results"><summary>声画联动 · 9 / 20</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="节点"><table class="player-results"><thead><tr><th scope="col">节点</th><th scope="col">字幕 / 1</th><th scope="col">亮框 / 1</th><th scope="col">操作 / 1</th><th scope="col">对时 / 1</th><th scope="col">小计</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>1</td><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><th scope="row">钟意</th><td>0</td><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">长生</th><td>1</td><td>1</td><td>0</td><td>1</td><td>3</td></tr><tr><th scope="row">一诺</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">大帅</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><p class="caption">固定负例扣 1 分。</p></div></details>
-<details id="astrav2-sync-results"><summary>同步检查 · 6 / 10</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查点"><table class="atomic-sync sync-checklist"><thead><tr><th scope="col">检查点</th><th scope="col">最终取样播放时码</th><th scope="col">读到的局内钟</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">首帧</th><td>0.000 s</td><td>—</td><td>1</td></tr><tr><th scope="row">赛中 1</th><td>112.980 s</td><td>钟意 110 s、长生 110 s、一诺 110 s、大帅 111 s</td><td>0</td></tr><tr><th scope="row">赛中 2</th><td>227.727 s</td><td>钟意 225 s、长生 225 s、一诺 225 s、大帅 224 s</td><td>0</td></tr><tr><th scope="row">赛中 3</th><td>340.473 s</td><td>钟意 337 s、长生 337 s、一诺 337 s、大帅 337 s</td><td>1</td></tr><tr><th scope="row">赛中 4</th><td>454.187 s</td><td>钟意 451 s、长生 451 s、一诺 451 s、大帅 453 s</td><td>0</td></tr><tr><th scope="row">赛中 5</th><td>567.934 s</td><td>钟意 565 s、长生 565 s、一诺 565 s、大帅 565 s</td><td>1</td></tr><tr><th scope="row">赛中 6</th><td>682.649 s</td><td>钟意 683 s、长生 680 s、一诺 680 s、大帅 679 s</td><td>0</td></tr><tr><th scope="row">赛中 7</th><td>795.395 s</td><td>钟意 792 s、长生 792 s、一诺 792 s、大帅 792 s</td><td>1</td></tr><tr><th scope="row">赛中 8</th><td>909.142 s</td><td>钟意 906 s、长生 906 s、一诺 906 s、大帅 906 s</td><td>1</td></tr><tr><th scope="row">末帧</th><td>1023.589 s</td><td>—</td><td>1</td></tr></tbody></table></div></div></details>
-<details id="astrav2-quality-results"><summary>成片质量 · 9 / 9</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查项"><table class="atomic-quality"><thead><tr><th scope="col">检查项</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">所有要求的选手窗口完整、稳定呈现</th><td>1</td></tr><tr><th scope="row">各窗口的选手身份标识可辨认</th><td>1</td></tr><tr><th scope="row">叠加元素不遮挡关键游戏 HUD</th><td>1</td></tr><tr><th scope="row">双榜数值与底部字幕清晰可读</th><td>1</td></tr><tr><th scope="row">条形长度变化有平滑过渡</th><td>1</td></tr><tr><th scope="row">名次换位有可跟踪的连续过渡</th><td>1</td></tr><tr><th scope="row">官播主声道连续清楚</th><td>1</td></tr><tr><th scope="row">已关闭个人视角原声，无混音回声</th><td>1</td></tr><tr><th scope="row">重点字幕随对应解说更新，无明显数秒滞后</th><td>1</td></tr></tbody></table></div></div></details>
-<details id="evaluation-basis"><summary>评分依据与评委分工</summary><div class="details-body"><p>代码 20.50 / 91 ＋ Hydrogen 9 / 9 ＝ 29.50 / 100。硬门控通过。Hydrogen（gemini-4-hydrogen，HIGH，单轮）评成片质量。</p><p><a href="current/score.json" download>本轮分项评分 JSON ↗</a> · <a href="https://github.com/wang-jiahao/OmniALE/blob/main/tasks/coach-review/tests/rubric-notes.md">正式评分规则 ↗</a></p></div></details>
-</div>
-</div>
-<article id="sol-results" data-results-model="sol62-xhigh" hidden><h3>GPT-6.2 Sol · xhigh + Codex</h3><p>Codex CLI 0.174.0 · 2026-12-07 · 实验室物理机 CPU，omniale:v1.0 派生 Docker 镜像。交付硬门控通过。Hydrogen（gemini-4-hydrogen，HIGH，单轮）。</p><p>代码 28.75 / 91 ＋ Hydrogen 8.00 / 9 ＝ <strong>36.75 / 100</strong></p><div class="table-wrap" tabindex="0" role="region" aria-label="评分项"><table><thead><tr><th scope="col">评分项</th><th scope="col">评委</th><th scope="col">得分</th><th scope="col">满分</th></tr></thead><tbody><tr><th scope="row">终场输出</th><td>代码</td><td>6</td><td>30</td></tr><tr><th scope="row">终场承伤</th><td>代码</td><td>9.75</td><td>30</td></tr><tr><th scope="row">五路同步</th><td>代码</td><td>4</td><td>10</td></tr><tr><th scope="row">声画联动</th><td>代码</td><td>8</td><td>20</td></tr><tr><th scope="row">动态榜</th><td>代码</td><td>1</td><td>1</td></tr><tr><th scope="row">成片质量</th><td>Hydrogen</td><td>8</td><td>9</td></tr></tbody></table></div><details><summary>逐选手伤害终值</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="选手"><table><thead><tr><th scope="col">选手</th><th scope="col">输出终值</th><th scope="col">输出误差</th><th scope="col">输出得分</th><th scope="col">承伤终值</th><th scope="col">承伤误差</th><th scope="col">承伤得分</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>53442</td><td>7.86%</td><td>4.5</td><td>53404</td><td>4.12%</td><td>6</td></tr><tr><th scope="row">钟意</th><td>24671</td><td>53.54%</td><td>0</td><td>53453</td><td>44.15%</td><td>0</td></tr><tr><th scope="row">长生</th><td>46992</td><td>28.80%</td><td>1.5</td><td>35787</td><td>29.69%</td><td>1.5</td></tr><tr><th scope="row">一诺</th><td>77205</td><td>40.43%</td><td>0</td><td>46950</td><td>31.06%</td><td>0</td></tr><tr><th scope="row">大帅</th><td>15613</td><td>43.43%</td><td>0</td><td>72005</td><td>17.85%</td><td>2.25</td></tr></tbody></table></div></div></details>
-<details><summary>声画联动（负例扣 0 分）</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="节点"><table><thead><tr><th scope="col">节点</th><th scope="col">字幕 / 1</th><th scope="col">亮框 / 1</th><th scope="col">操作 / 1</th><th scope="col">对时 / 1</th><th scope="col">小计</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>0</td><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">钟意</th><td>0</td><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">长生</th><td>1</td><td>1</td><td>0</td><td>1</td><td>3</td></tr><tr><th scope="row">一诺</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">大帅</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></div></details>
-<details><summary>十个同步检查点</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查点"><table><thead><tr><th scope="col">检查点</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">首帧</th><td>1</td></tr><tr><th scope="row">赛中 1</th><td>0</td></tr><tr><th scope="row">赛中 2</th><td>0</td></tr><tr><th scope="row">赛中 3</th><td>0</td></tr><tr><th scope="row">赛中 4</th><td>0</td></tr><tr><th scope="row">赛中 5</th><td>0</td></tr><tr><th scope="row">赛中 6</th><td>0</td></tr><tr><th scope="row">赛中 7</th><td>1</td></tr><tr><th scope="row">赛中 8</th><td>1</td></tr><tr><th scope="row">末帧</th><td>1</td></tr></tbody></table></div></div></details>
-<details><summary>成片质量判定</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查项"><table><thead><tr><th scope="col">检查项</th><th scope="col">得分 / 1</th></tr></thead><tbody><tr><th scope="row">所有要求的选手窗口完整、稳定呈现</th><td>1</td></tr><tr><th scope="row">各窗口的选手身份标识可辨认</th><td>1</td></tr><tr><th scope="row">叠加元素不遮挡关键游戏 HUD</th><td>1</td></tr><tr><th scope="row">双榜数值与底部字幕清晰可读</th><td>1</td></tr><tr><th scope="row">条形长度变化有平滑过渡</th><td>1</td></tr><tr><th scope="row">名次换位有可跟踪的连续过渡</th><td>0</td></tr><tr><th scope="row">官播主声道连续清楚</th><td>1</td></tr><tr><th scope="row">已关闭个人视角原声，无混音回声</th><td>1</td></tr><tr><th scope="row">重点字幕随对应解说更新，无明显数秒滞后</th><td>1</td></tr></tbody></table></div></div></details><p><a href="current/sol-score.json" download>下载 Sol 评分（JSON） ↗</a></p></article>
+<section id="results">
+<div class="section-heading"><h2>测试结果</h2></div>
+<div id="score-overview"><div class="table-wrap" tabindex="0" role="region" aria-label="受测系统"><table class="results"><thead><tr><th scope="col">受测系统</th><th scope="col">承伤 / 50</th><th scope="col">声画 / 30</th><th scope="col">同步 / 20</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><th scope="row">GPT-6.2 Astra xhigh + Codex</th><td>6.25</td><td>12</td><td>12</td><td>30.25</td></tr><tr><th scope="row">GPT-6.2 Sol xhigh + Codex</th><td>25</td><td>8</td><td>8</td><td>41.00</td></tr></tbody></table></div></div>
+<div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="astra-results">Astra 6.2 <small>30.25</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>41.00</small></button></div>
+<article id="astra-results" data-results-model="astra62-xhigh">
+<div class="section-heading model-heading"><h3>GPT-6.2 Astra xhigh + Codex</h3><a href="current/score.json" download>下载评分（JSON） ↗</a></div>
+<p class="result-note">代码 30.25 / 100 · 2026-12-06</p>
+<figure id="astrav2-delivery" class="delivery"><video controls playsinline preload="none" poster="models/astra62-xhigh-v2/media/dashboard.jpg" src="models/astra62-xhigh-v2/media/dashboard.mp4" aria-label="GPT‑6.2 Astra v2 声画联动五路复盘视频"></video><figcaption>成片展示样片 · 720p · 官播主声道。</figcaption></figure><p class="result-note">展示样片资料 · <a href="models/astra62-xhigh-v2/timeline.json" download>下载伤害时间轴 ↗</a> · <a href="models/astra62-xhigh-v2/commentary.json" download>下载字幕与高亮时间轴 ↗</a></p>
+<details><summary>终场承伤 · 6.25 / 50</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="选手"><table class="player-results"><thead><tr><th scope="col">选手</th><th scope="col">承伤估算</th><th scope="col">绝对相对误差</th><th scope="col">得分 / 25</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>38,154</td><td>31.50%</td><td>0</td></tr><tr><th scope="row">长生</th><td>40,782</td><td>19.88%</td><td>6.25</td></tr></tbody></table></div></div></details>
+<details><summary>声画联动 · 12 / 30</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="节点"><table class="player-results"><thead><tr><th scope="col">节点</th><th scope="col">亮框选手</th><th scope="col">字幕 / 2</th><th scope="col">操作 / 2</th><th scope="col">时序 / 2</th><th scope="col">小计</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>通过</td><td>2</td><td>2</td><td>2</td><td>6</td></tr><tr><th scope="row">钟意</th><td>通过</td><td>0</td><td>0</td><td>2</td><td>2</td></tr><tr><th scope="row">长生</th><td>通过</td><td>2</td><td>0</td><td>2</td><td>4</td></tr><tr><th scope="row">一诺</th><td>通过</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">大帅</th><td>未通过</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></div></details>
+<details><summary>五路同步 · 12 / 20</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查点"><table class="player-results"><thead><tr><th scope="col">检查点</th><th scope="col">得分 / 2</th></tr></thead><tbody><tr><th scope="row">首帧</th><td>2</td></tr><tr><th scope="row">赛中 1</th><td>0</td></tr><tr><th scope="row">赛中 2</th><td>0</td></tr><tr><th scope="row">赛中 3</th><td>2</td></tr><tr><th scope="row">赛中 4</th><td>0</td></tr><tr><th scope="row">赛中 5</th><td>2</td></tr><tr><th scope="row">赛中 6</th><td>0</td></tr><tr><th scope="row">赛中 7</th><td>2</td></tr><tr><th scope="row">赛中 8</th><td>2</td></tr><tr><th scope="row">末帧</th><td>2</td></tr></tbody></table></div></div></details>
+</article>
+<article id="sol-results" data-results-model="sol62-xhigh" hidden>
+<div class="section-heading model-heading"><h3>GPT-6.2 Sol xhigh + Codex</h3><a href="current/sol-score.json" download>下载评分（JSON） ↗</a></div>
+<p class="result-note">代码 41.00 / 100 · 2026-12-07</p>
+<details><summary>终场承伤 · 25 / 50</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="选手"><table class="player-results"><thead><tr><th scope="col">选手</th><th scope="col">承伤估算</th><th scope="col">绝对相对误差</th><th scope="col">得分 / 25</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>53,404</td><td>4.12%</td><td>25</td></tr><tr><th scope="row">长生</th><td>35,787</td><td>29.69%</td><td>0</td></tr></tbody></table></div></div></details>
+<details><summary>声画联动 · 8 / 30</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="节点"><table class="player-results"><thead><tr><th scope="col">节点</th><th scope="col">亮框选手</th><th scope="col">字幕 / 2</th><th scope="col">操作 / 2</th><th scope="col">时序 / 2</th><th scope="col">小计</th></tr></thead><tbody><tr><th scope="row">轩染</th><td>通过</td><td>0</td><td>0</td><td>2</td><td>2</td></tr><tr><th scope="row">钟意</th><td>通过</td><td>0</td><td>0</td><td>2</td><td>2</td></tr><tr><th scope="row">长生</th><td>通过</td><td>2</td><td>0</td><td>2</td><td>4</td></tr><tr><th scope="row">一诺</th><td>通过</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">大帅</th><td>未通过</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></div></details>
+<details><summary>五路同步 · 8 / 20</summary><div class="details-body"><div class="table-wrap" tabindex="0" role="region" aria-label="检查点"><table class="player-results"><thead><tr><th scope="col">检查点</th><th scope="col">得分 / 2</th></tr></thead><tbody><tr><th scope="row">首帧</th><td>2</td></tr><tr><th scope="row">赛中 1</th><td>0</td></tr><tr><th scope="row">赛中 2</th><td>0</td></tr><tr><th scope="row">赛中 3</th><td>0</td></tr><tr><th scope="row">赛中 4</th><td>0</td></tr><tr><th scope="row">赛中 5</th><td>0</td></tr><tr><th scope="row">赛中 6</th><td>0</td></tr><tr><th scope="row">赛中 7</th><td>2</td></tr><tr><th scope="row">赛中 8</th><td>2</td></tr><tr><th scope="row">末帧</th><td>2</td></tr></tbody></table></div></div></details>
+</article>
+<p class="caption"><a href="https://github.com/wang-jiahao/OmniALE/blob/main/tasks/coach-review/tests/scoring-standard.md">正式评分标准 ↗</a></p>
 </section>
 <section id="execution" data-results-model="astra62-xhigh"><div class="section-heading"><h2>agent执行过程</h2></div><div data-model-panel="astrav2"><p class="result-note">下列步骤对应上方展示样片。</p><ol class="steps">
       <li><h3>对齐五路时钟与官播</h3><p>抽取局内时钟与首尾画面，计算各路相对轩染的偏移，并将官播音轨作为唯一主声道。</p></li>
       <li><h3>用血条变化重建累计伤害</h3><p>以每秒 5 帧检测自身、敌方血条和锁定目标，估计生命上限，跨视角合并损血记录，再根据距离、目标及可见操作分配伤害。</p></li>
       <li><h3>听解说并关联画面</h3><p>使用固定 Qwen 听音工具并结合五路画面整理重点字幕和高亮，在 JSON 中分别记录话语区间与操作时间。</p></li>
       <li><h3>合成并检查交付</h3><p>生成 1080p 五路大屏、累计双榜、底部字幕与选手亮框。</p></li></ol></div></section>
-<section id="analysis" data-results-model="astra62-xhigh"><div class="section-heading"><h2>失分分析</h2></div><div data-model-panel="astrav2"><h3>终场伤害</h3><p>输出与承伤分别得 2.25 / 30 和 2.25 / 30。轩染的输出与长生的承伤落入得分档，其余八项未达到得分条件。</p><h3>声画联动与同步</h3><p>声画联动 9 / 20。轩染节点四项通过。一诺仅通过窗口亮框，大帅节点未得分。 同步 6 / 10，逐点记录见“同步检查”。</p><h3>成片与动态榜</h3><p>成片质量通过九项。动态榜抽查通过，得 1 / 1。</p></div></section>
+<section id="analysis" data-results-model="astra62-xhigh"><div class="section-heading"><h2>失分分析</h2></div><h3>终场承伤</h3><p>轩染误差超过最高得分档，长生得 6.25 / 25。</p><h3>声画联动与同步</h3><p>声画联动 12 / 30，五路同步 12 / 20。逐节点与逐点判项见测试结果。</p></section>
 <footer><a href="../">← 返回案例汇总</a><a href="#main">回到顶部 ↑</a></footer>
   </main>
 </body>
