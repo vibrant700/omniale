@@ -29,4 +29,14 @@ const tasks = data.tasks.map(t => {
 });
 const ids = new Set(tasks.flatMap(t => t.units.map(u => u.id)));
 const snapshot = {version:data.version, tasks, reviewed:review.units.filter(r => ids.has(r.id))};
+// The final export already incorporated Yinuo's corrected range in "original".
+// Recovered from vibrant700/omniale-annotation-review@54512de:data.js, unit/field below.
+// The Q10 marks transcribe the two distinct instants in the reviewer's free-text correction.
+const reviewContext = {
+  'coach-review-yinuo': {action:{before:[819,828]}},
+  'assembly-manual-Q10-source-gap': {'M08-05-review':{marks:[
+    {label:'第一只托盘',time:749.420}, {label:'第二只托盘',time:755.690}
+  ]}}
+};
+snapshot.reviewContext = Object.fromEntries(Object.entries(reviewContext).filter(([id]) => ids.has(id)));
 writeFileSync(path.join(site,'double-check-sample.js'), 'window.CROSSCHECK_SAMPLE = ' + JSON.stringify(snapshot,null,2) + ';\n');

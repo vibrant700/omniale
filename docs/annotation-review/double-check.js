@@ -99,7 +99,8 @@ function renderList() {
         const status = unitVerdict(u);
         return '<button class="unit-button" data-unit="' + u.id + '" aria-current="' + (current === u) + '"><span class="status-dot ' +
           (status === '一致' ? 'done' : status === '待讨论' ? 'attention' : '') + '"></span><span><span class="unit-title">' + esc(u.title) +
-          '</span><span class="unit-meta">' + status + ' · ' + u.fields.length + ' 项</span></span></button>';
+          '</span><span class="unit-meta">' + status + ' · ' + u.fields.length + ' 项' +
+          (first.get(u.id).fields.some(f => f.status === 'revise') ? ' · 含首审修改' : '') + '</span></span></button>';
       }).join('') + '</section>';
   }).join('') || '<p class="empty">此筛选下暂无单元</p>';
   document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active',b.dataset.filter === filter));
@@ -132,15 +133,37 @@ function renderEditor(f) {
     '</div><div class="correction"' + (r.status ? '' : ' hidden') + '>' + edit +
     '<label>' + (r.status === 'unsure' ? '哪里无法判断？' : r.status === 'revise' && f.kind === 'listening' ? '你听到了什么？' : '观察备注（选填）') + '<textarea data-note>' + esc(r.note || '') + '</textarea></label></div>';
 }
+function reviewCue(clip, value, label) {
+  if (!clip) return '';
+  const bounds = Array.isArray(value) ? value : [value];
+  if (!bounds.every(v => Number.isFinite(v) && v >= clip.origin && v <= clip.end)) return '';
+  return '<button type="button" class="play-field" data-review-clip="' + esc(clip.id) +
+    '" data-start="' + bounds[0] + '"' + (bounds.length === 2 ? ' data-end="' + bounds[1] + '"' : '') + '>' + esc(label) + '</button>';
+}
+function renderRevision(u,f,reviewed) {
+  const context = window.CROSSCHECK_SAMPLE.reviewContext?.[u.id]?.[f.id] || {};
+  const clip = u.media.find(c => c.id === f.player) || (u.media.length === 1 ? u.media[0] : null);
+  const range = f.kind === 'range', timed = range || f.kind === 'time';
+  const type = range ? '区间' : timed ? '时刻' : '内容';
+  function row(label,value,action) {
+    const times = Array.isArray(value) ? value : [value];
+    const formatted = timed && times.every(Number.isFinite) ? times.map(v => v.toFixed(3)).join('–') + ' 秒' : formatValue(value);
+    return '<div class="revision-row"><span>' + label + '</span><b>' + esc(formatted ?? '未填写') + '</b>' +
+      (timed && value != null ? reviewCue(clip,value,action) : '') + '</div>';
+  }
+  const marks = (context.marks || []).map(m => reviewCue(clip,m.time,'定位' + m.label + ' · ' + m.time.toFixed(3) + ' 秒')).join('');
+  return row('原' + type, context.before ?? reviewed.original, range ? '播放原区间' : '定位原时刻') +
+    row('季仲谋的修改' + type, reviewed.correction, range ? '播放修改区间' : '定位修改时刻') +
+    (marks ? '<div class="evidence-buttons">' + marks + '</div>' : '');
+}
 function renderField(u,f) {
   const reviewed = sourceField(u,f);
   const value = reviewed.correction ?? reviewed.original;
-  const original = same(value,reviewed.original) ? '' :
-    '<details class="field-evidence"><summary>修正前的内容</summary>' + esc(formatValue(reviewed.original)) + '</details>';
+  const body = reviewed.status === 'revise' ? renderRevision(u,f,reviewed) :
+    '<div>' + esc(formatValue(value)) + (f.kind === 'time' ? ' 秒' : '') + '</div>';
   return '<article class="field" data-field="' + esc(f.id) + '"><h3>' + esc(f.label) + '</h3><p class="field-question">' +
-    esc(f.question || '') + '</p><div class="original first-result"><strong>季仲谋的标注 · ' + esc(labels(f)[reviewed.status]) + '</strong><div>' +
-    esc(formatValue(value)) + (f.kind === 'time' ? ' 秒' : '') + '</div>' +
-    (reviewed.note ? '<p>备注 · ' + esc(reviewed.note) + '</p>' : '') + '</div>' + original + renderEvidence(u,f) +
+    esc(f.question || '') + '</p><div class="original first-result"><strong>季仲谋的标注 · ' + esc(labels(f)[reviewed.status]) + '</strong>' + body +
+    (reviewed.note ? '<p>备注 · ' + esc(reviewed.note) + '</p>' : '') + '</div>' + renderEvidence(u,f) +
     (visible(u) ? renderComparison(u,f) : inputsEnabled(u) ? renderEditor(f) : '') + '</article>';
 }
 function render() {
@@ -200,6 +223,19 @@ document.querySelector('.filters').addEventListener('click',e => {
   }
 });
 $('#unit').addEventListener('click',e => {
+  const cue = e.target.closest('[data-review-clip]');
+  if (cue) {
+    const control = mediaPlayers.get(cue.dataset.reviewClip);
+    const start = Number(cue.dataset.start);
+    if (cue.dataset.end !== undefined) playRange(control,[start,Number(cue.dataset.end)]);
+    else {
+      for (const player of mediaPlayers.values()) player.media.pause();
+      control.stop = null;
+      control.media.currentTime = start - control.clip.origin;
+    }
+    control.card.scrollIntoView({block:'nearest'});
+    return;
+  }
   if (e.target.closest('#next')) {
     const matches = filteredUnits();
     current = matches[(matches.indexOf(current) + 1) % matches.length]; render(); window.scrollTo(0,0); return;

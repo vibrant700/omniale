@@ -1418,5 +1418,29 @@ window.CROSSCHECK_SAMPLE = {
         }
       ]
     }
-  ]
+  ],
+  "reviewContext": {
+    "coach-review-yinuo": {
+      "action": {
+        "before": [
+          819,
+          828
+        ]
+      }
+    },
+    "assembly-manual-Q10-source-gap": {
+      "M08-05-review": {
+        "marks": [
+          {
+            "label": "第一只托盘",
+            "time": 749.42
+          },
+          {
+            "label": "第二只托盘",
+            "time": 755.69
+          }
+        ]
+      }
+    }
+  }
 };
