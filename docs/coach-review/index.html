@@ -7,7 +7,7 @@
   <title>AG 五人第一视角战术大屏 · OmniALE</title>
   <link rel="stylesheet" href="case.css?v=ten-checkpoints-20261201">
   <script src="case.js?v=kpl-3" defer></script>
-<link rel="stylesheet" href="../model-switch.css?v=1">
+<link rel="stylesheet" href="../model-switch.css?v=2">
 <script src="../model-switch.js?v=1" defer></script>
 </head>
 <body>
@@ -85,7 +85,36 @@
 </section>
 <section id="results">
 <div class="section-heading"><h2>测试结果</h2></div>
-<div id="score-overview"><div class="table-wrap" tabindex="0" role="region" aria-label="受测系统"><table class="results"><thead><tr><th scope="col">受测系统</th><th scope="col">承伤 / 50</th><th scope="col">声画 / 30</th><th scope="col">同步 / 20</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><th scope="row">GPT-6.2 Astra xhigh + Codex</th><td>6.25</td><td>12</td><td>12</td><td>30.25</td></tr><tr><th scope="row">GPT-6.2 Sol xhigh + Codex</th><td>25</td><td>8</td><td>8</td><td>41.00</td></tr></tbody></table></div></div>
+<div id="score-overview" class="score-overview" tabindex="0" role="region" aria-label="模型评分总览">
+  <table>
+    <caption>GPT-6.2 · xhigh + Codex</caption>
+    <thead>
+      <tr>
+        <th scope="col">模型</th>
+        <th scope="col">终场承伤 <span class="score-overview-weight">/ 50</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">声画联动 <span class="score-overview-weight">/ 30</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">五路同步 <span class="score-overview-weight">/ 20</span><span class="score-overview-method">代码</span></th>
+        <th scope="col" class="score-overview-total">总分 <span class="score-overview-weight">/ 100</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="#astra-results">Astra 6.2</a></th>
+        <td>6.25</td>
+        <td>12</td>
+        <td>12</td>
+        <td class="score-overview-total">30.25</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#sol-results">Sol 6.2</a></th>
+        <td>25</td>
+        <td>8</td>
+        <td>8</td>
+        <td class="score-overview-total">41.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="astra-results">Astra 6.2 <small>30.25</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>41.00</small></button></div>
 <article id="astra-results" data-results-model="astra62-xhigh">
 <div class="section-heading model-heading"><h3>GPT-6.2 Astra xhigh + Codex</h3><a href="current/score.json" download>下载评分（JSON） ↗</a></div>

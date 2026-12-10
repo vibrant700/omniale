@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f7f0"><meta property="og:title" content="Drum AV Repair · 架子鼓音画修复 · OmniALE"><meta property="og:description" content="现场独奏的错误配声修复。从动作理解到演奏拟音。"><meta property="og:image" content="https://vibrant700.github.io/omniale/drum-av-repair/assets/hero.jpg">
 <title>Drum AV Repair · 架子鼓音画修复 · OmniALE</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261201"><script src="app.js?v=20261206" defer></script>
-<link rel="stylesheet" href="../model-switch.css?v=1">
+<link rel="stylesheet" href="../model-switch.css?v=2">
 <script src="../model-switch.js?v=1" defer></script>
 </head>
 <body>
@@ -105,7 +105,39 @@ Read `/workspace/ENVIRONMENT.md` for the compute budget, installed software, ava
 
 <section class="section wrap" id="results">
 <div class="section-heading"><div><div class="section-label">03 / MODEL RESULT</div><h2>模型评测结果</h2></div><p>模型使用全新上下文完成定位与拟音。输入只有 87 秒损坏视频和对应 WAV，交付后统一核验与评分。</p></div>
-<div id="score-overview" class="table-scroll" tabindex="0" role="region" aria-label="模型"><table><thead><tr><th scope="col">模型</th><th scope="col">代码 / 60</th><th scope="col">Hydrogen / 40</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><th scope="row">Astra 6.2</th><td>39.00</td><td>23.00</td><td>62.00</td></tr><tr><th scope="row">Sol 6.2</th><td>20.00</td><td>17.00</td><td>37.00</td></tr></tbody></table></div>
+<div id="score-overview" class="score-overview" tabindex="0" role="region" aria-label="模型评分总览">
+  <table>
+    <caption>GPT-6.2 · xhigh + Codex</caption>
+    <thead>
+      <tr>
+        <th scope="col">模型</th>
+        <th scope="col">错误区间定位 <span class="score-overview-weight">/ 10</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">击打时序同步 <span class="score-overview-weight">/ 50</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">自然衔接 <span class="score-overview-weight">/ 20</span><span class="score-overview-method"><abbr title="gemini-4-hydrogen">LLM Judge</abbr></span></th>
+        <th scope="col">音频制作质量 <span class="score-overview-weight">/ 20</span><span class="score-overview-method"><abbr title="gemini-4-hydrogen">LLM Judge</abbr></span></th>
+        <th scope="col" class="score-overview-total">总分 <span class="score-overview-weight">/ 100</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="#astra-results">Astra 6.2</a></th>
+        <td>10</td>
+        <td>29</td>
+        <td>15</td>
+        <td>8</td>
+        <td class="score-overview-total">62.00</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#sol-results">Sol 6.2</a></th>
+        <td>10</td>
+        <td>10</td>
+        <td>13</td>
+        <td>4</td>
+        <td class="score-overview-total">37.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="astra-results">Astra 6.2 <small>62.00</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>37.00</small></button></div>
 <div id="astra-results" data-results-model="astra62-xhigh">
 <div class="result-summary"><div class="score"><small>总分 / 100</small><strong>62.00</strong><span>四大项综合评分</span></div><div class="model"><h3>GPT-6.2 Astra <span class="chip">xhigh · Codex</span></h3><p>代码 39.00 / 60 ＋ Hydrogen 23 / 40 ＝ 62.00 / 100</p><p>Hydrogen（gemini-4-hydrogen，HIGH，单轮）评自然衔接和制作质量。硬门控通过。</p></div></div>

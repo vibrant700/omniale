@@ -7,7 +7,7 @@
   <title>凤凰角色重建与自主拟音 · OmniALE</title>
   <link rel="canonical" href="https://vibrant700.github.io/omniale/phoenix-reconstruction/">
   <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><script defer src="app.js?v=model-switch-20261207"></script>
-<link rel="stylesheet" href="../model-switch.css?v=1">
+<link rel="stylesheet" href="../model-switch.css?v=2">
 <script src="../model-switch.js?v=1" defer></script>
 </head>
 <body><a class="skip" href="#main">跳至正文</a>
@@ -113,7 +113,39 @@
   <section class="section" id="results">
     <div class="section-heading"><h2><span class="sec-no">03</span>模型交付与评分</h2></div>
     <p class="result-scope">几何与视觉由代码评分，Hydrogen（gemini-4-hydrogen，HIGH，单轮）评实际成片及声音交付。</p>
-<div id="score-overview" class="table-wrap leaderboard-wrap" tabindex="0" role="region" aria-label="模型评分表，可横向滚动"><table class="leaderboard"><caption>实际完成的模型实验</caption><thead><tr><th>模型</th><th>推理强度</th><th>框架</th><th>三维 Chamfer / 40</th><th>视觉 SSIM＋IoU / 40</th><th>音效 / 20</th><th>合计 / 100</th></tr></thead><tbody><tr data-result-model="astra62-xhigh"><th scope="row"><a href="#model-astra62-xhigh" data-select-model="astra62-xhigh">Astra 6.2</a></th><td>xhigh</td><td>Codex</td><td>36.16</td><td>10.62</td><td>14.00</td><td><strong class="score-value">60.78</strong></td></tr><tr><th scope="row"><a href="#sol-results">Sol 6.2</a></th><td>xhigh</td><td>Codex</td><td>32.54</td><td>8.78</td><td>16.00</td><td><strong class="score-value">57.32</strong></td></tr></tbody></table></div>
+<div id="score-overview" class="score-overview" tabindex="0" role="region" aria-label="模型评分总览">
+  <table>
+    <caption>GPT-6.2 · xhigh + Codex</caption>
+    <thead>
+      <tr>
+        <th scope="col">模型</th>
+        <th scope="col">三维几何 <span class="score-overview-weight">/ 40</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">前景 RGB SSIM <span class="score-overview-weight">/ 28</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">四机位轮廓 IoU <span class="score-overview-weight">/ 12</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">拟音与混音 <span class="score-overview-weight">/ 20</span><span class="score-overview-method"><abbr title="gemini-4-hydrogen">LLM Judge</abbr></span></th>
+        <th scope="col" class="score-overview-total">总分 <span class="score-overview-weight">/ 100</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="#model-astra62-xhigh">Astra 6.2</a></th>
+        <td>36.16</td>
+        <td>2.29</td>
+        <td>8.33</td>
+        <td>14</td>
+        <td class="score-overview-total">60.78</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#sol-results">Sol 6.2</a></th>
+        <td>32.54</td>
+        <td>2.52</td>
+        <td>6.26</td>
+        <td>16</td>
+        <td class="score-overview-total">57.32</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="model-astra62-xhigh">Astra 6.2 <small>60.78</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>57.32</small></button></div>
     <div class="model-panel" data-model-panel="astra62-xhigh" id="model-astra62-xhigh" data-results-model="astra62-xhigh">
           <div class="model-heading"><h3>Astra 6.2 · xhigh ＋ Codex</h3><span>实际交付 · 六秒完整成片</span></div>

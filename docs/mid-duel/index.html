@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><script src="case.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="长生与向鱼中路双视角战术大屏 OmniALE 案例。估算长生、向鱼的终场承伤，核对声画联动及双路同步。"><meta name="theme-color" content="#f6f5f0"><title>长生 vs 向鱼 · 中路双视角战术大屏 · OmniALE</title><link rel="stylesheet" href="case.css?v=ten-checkpoints-20261201"><link rel="stylesheet" href="../model-switch.css?v=1">
+<html lang="zh-CN"><head><script src="case.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="长生与向鱼中路双视角战术大屏 OmniALE 案例。估算长生、向鱼的终场承伤，核对声画联动及双路同步。"><meta name="theme-color" content="#f6f5f0"><title>长生 vs 向鱼 · 中路双视角战术大屏 · OmniALE</title><link rel="stylesheet" href="case.css?v=ten-checkpoints-20261201"><link rel="stylesheet" href="../model-switch.css?v=2">
 <script src="../model-switch.js?v=1" defer></script>
 </head>
 <body><noscript><style>#panel-analysis[hidden]{display:block!important}.report-tabs,.clip-links{display:none}</style></noscript><a class="skip" href="#main">跳至正文</a><main id="main" class="page"><a class="back" href="../">← 返回案例汇总</a>
@@ -50,7 +50,36 @@
 </section>
 <section id="results">
 <div class="section-heading"><h2>实测结果</h2></div>
-<div id="score-overview"><div class="table-wrap" tabindex="0" role="region" aria-label="受测系统"><table class="results"><thead><tr><th scope="col">受测系统</th><th scope="col">承伤 / 50</th><th scope="col">声画 / 30</th><th scope="col">同步 / 20</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><th scope="row">GPT-6.2 Astra xhigh + Codex</th><td>31.25</td><td>2.5</td><td>16</td><td>49.75</td></tr><tr><th scope="row">GPT-6.2 Sol xhigh + Codex</th><td>9.375</td><td>5</td><td>18</td><td>32.375</td></tr></tbody></table></div></div>
+<div id="score-overview" class="score-overview" tabindex="0" role="region" aria-label="模型评分总览">
+  <table>
+    <caption>GPT-6.2 · xhigh + Codex</caption>
+    <thead>
+      <tr>
+        <th scope="col">模型</th>
+        <th scope="col">终场承伤 <span class="score-overview-weight">/ 50</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">声画联动 <span class="score-overview-weight">/ 30</span><span class="score-overview-method">代码</span></th>
+        <th scope="col">双路同步 <span class="score-overview-weight">/ 20</span><span class="score-overview-method">代码</span></th>
+        <th scope="col" class="score-overview-total">总分 <span class="score-overview-weight">/ 100</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="#astra-results">Astra 6.2</a></th>
+        <td>31.25</td>
+        <td>2.5</td>
+        <td>16</td>
+        <td class="score-overview-total">49.75</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#sol-results">Sol 6.2</a></th>
+        <td>9.375</td>
+        <td>5</td>
+        <td>18</td>
+        <td class="score-overview-total">32.375</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden><button type="button" value="astra62-xhigh" aria-pressed="true" aria-controls="astra-results">Astra 6.2 <small>49.75</small></button><button type="button" value="sol62-xhigh" aria-pressed="false" aria-controls="sol-results">Sol 6.2 <small>32.375</small></button></div>
 <article id="astra-results" data-results-model="astra62-xhigh">
 <div class="section-heading model-heading"><h3>GPT-6.2 Astra xhigh + Codex</h3><a href="current/score.json" download>下载评分（JSON） ↗</a></div>
