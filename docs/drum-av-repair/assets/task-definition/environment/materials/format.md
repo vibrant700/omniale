@@ -14,7 +14,7 @@ output/
 
 ## Audio and picture
 
-- Edit from `test_corrupted.wav` (48 kHz stereo 16-bit PCM). Its AAC counterpart is for watching/listening and is not sample-identical to the WAV.
+- Edit from `test_corrupted.wav` (48 kHz stereo 16-bit PCM). Its AAC counterpart is for watching/listening and is not sample-identical to the WAV. Preserve the sample values in normal regions when widening 16-bit to 24-bit. Local fades and decays may extend up to 0.5 seconds on either side of an affected portion.
 - Deliver 48 kHz stereo 24-bit PCM in `repaired.wav`: 87.000 seconds, 4,176,000 sample frames. Avoid clipping and non-finite samples.
 - Stream-copy the input H.264 picture into `repaired.mp4`; use one stereo 48 kHz ALAC audio track containing the delivered mix, with no second corrupted track. ALAC is the lossless delivery codec; browser AAC previews are not the submission master.
 - Preserve all 2,175 frames and their original timing. Do not change the video clock to fit replacement audio.

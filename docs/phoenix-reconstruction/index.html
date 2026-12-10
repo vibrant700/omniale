@@ -91,10 +91,10 @@
     <details open><summary>视觉质量 SSIM＋IoU · 40 分 · 确定性</summary><div class="detail-body">
       <p class="equation">S<sub>视觉</sub> = 40 × [0.7 × clip(mean<sub>十帧</sub> RGB SSIM, 0, 1) ＋ 0.3 × mean<sub>四机位×十帧</sub> IoU]</p>
       <h3>前景 RGB SSIM · 28 分</h3>
-      <p><strong>怎么测：</strong>解码实际提交 T1.mp4，在相同十帧与参考比较，不以工程补渲染替代成片。参考 RGBA 合成到 #202630；比较区域为参考前景、工程 T1 补渲染前景及成片非背景像素的并集。固定裁框为 [279,76,917,666)，有前景超出时改用完整画布，仍只在前景并集内平均。</p>
+      <p><strong>怎么测：</strong>解码实际提交 T1.mp4，在相同十帧与参考比较，不以工程补渲染替代成片。参考 RGBA 合成到 #202630。程序在固定裁框 [279,76,917,666) 内，只对参考图中 α≥0.5 的像素取平均。</p>
       <p class="equation">SSIM(x,y) = [(2μ<sub>x</sub>μ<sub>y</sub>＋C₁)(2σ<sub>xy</sub>＋C₂)] / [(μ<sub>x</sub>²＋μ<sub>y</sub>²＋C₁)(σ<sub>x</sub>²＋σ<sub>y</sub>²＋C₂)]</p>
       <p>μ 为局部均值，σ² 为局部方差，σ<sub>xy</sub> 为协方差。值域 0–1，C₁=0.01²、C₂=0.03²。使用高斯窗口 σ=1.5、总体协方差；RGB 分通道计算，再对通道和前景像素平均。</p>
-      <p><strong>为什么这样评：</strong>SSIM 比较局部明暗、对比度和结构相关性，RGB 使颜色差异进入测量。前景并集覆盖缺失与额外前景，避免相同背景抬分；实际视频反映最终交付的可见外观。依据 Wang 等的 SSIM（2004），前景与 RGB 配置为本题约定。</p>
+      <p><strong>为什么这样评：</strong>SSIM 比较局部明暗、对比度和结构相关性，RGB 使颜色差异进入测量。参考前景限定 SSIM 的平均范围。工程轮廓的额外区域由四机位 IoU 衡量，成片与工程的一致性另行验收。依据 Wang 等的 SSIM（2004），前景与 RGB 配置为本题约定。</p>
       <h3>四机位轮廓 IoU · 12 分</h3>
       <p><strong>怎么测：</strong>打开提交 Blender 工程，按 I1、I2、I3、T1 各补渲染十帧。Cycles 64 采样、种子 17，关闭降噪、运动模糊、合成与序列编辑输出；以 α ≥ 0.5 提取轮廓，40 个值等权平均。仅要求交付 T1 成片。</p>
       <p class="equation">IoU = |M<sub>提交</sub> ∩ M<sub>参考</sub>| / |M<sub>提交</sub> ∪ M<sub>参考</sub>|</p>

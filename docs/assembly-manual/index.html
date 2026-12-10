@@ -51,7 +51,7 @@
     <div class="formula">总分 <span>＝</span> 回答 <b>50</b> <span>＋</span> 时间 <b>30</b> <span>＋</span> 手册 <b>20</b></div>
     <div class="table-wrap"><table class="metric-overview"><thead><tr><th>项目</th><th>计分</th><th>怎样判断</th><th>为什么检查</th></tr></thead><tbody>
       <tr><td><a href="#rubric-facts" data-open-rubric="rubric-facts"><b>回答事实</b> ↓</a></td><td class="num">十题各 5 分</td><td>代码对照原标注逐题核对四条结构化事实，四条全对得 5 分。</td><td>检查是否理解事件，允许等价表达，不按关键词命中给分。</td></tr>
-      <tr><td><a href="#rubric-time" data-open-rubric="rubric-time"><b>时间定位</b> ↓</a></td><td id="time-events-count">57 个事件 · 共 30 分</td><td>按题号、事件角色、模态和出现次序匹配证据，再计算时间交并比。tIoU ≥ 0.5 算命中。</td><td>检查是否分别定位完整事件链，并避免无关区间借位命中或宽区间包围多个事件。</td></tr>
+      <tr><td><a href="#rubric-time" data-open-rubric="rubric-time"><b>时间定位</b> ↓</a></td><td id="time-events-count">57 个事件 · 共 30 分</td><td>按题号、事件角色、模态和出现次序匹配证据，再计算时间交并比。tIoU ≥ 0.5 算命中。<br>同一事件分行提交时，按区间并集计算 tIoU，重叠只计一次，间隙不计入时长。真值由多个原始片段组成时，同样按并集计算。</td><td>检查是否分别定位完整事件链，并避免无关区间借位命中或宽区间包围多个事件。</td></tr>
       <tr><td><a href="#rubric-manual" data-open-rubric="rubric-manual"><b>手册原子项</b> ↓</a></td><td class="num">20 项×1＝20 分</td><td>Hydrogen 逐页对照固定图文条件，每项通过得 1 分。</td><td>检查理解是否转化为可查阅的操作要求、有效标注和过程说明。</td></tr>
     </tbody></table></div>
     <p class="note"><b>代码 80 分，Hydrogen 20 分。</b> Hydrogen（gemini-4-hydrogen，HIGH，单轮）按 20 个固定条件评审 PDF。</p>
