@@ -1,0 +1,168 @@
+{
+  "version": "r04-single-project-preview",
+  "weights": {
+    "fade": 32.0,
+    "captions": 28.0,
+    "room": 16.0,
+    "transport": 14.0,
+    "bands": 10.0
+  },
+  "caption_subweights": {
+    "portrait_containment": 4.0,
+    "word_highlight": 6.0,
+    "vertical_lift": 10.0,
+    "box_width": 8.0
+  },
+  "raw": 62.375,
+  "no_damage_checks_failed": 0,
+  "no_damage_penalty": 0,
+  "adjusted": 62.375,
+  "points": {
+    "fade": 0.0,
+    "room": 16.0,
+    "bands": 10.0,
+    "captions": 22.375,
+    "transport": 14.0
+  },
+  "caption_breakdown": {
+    "portrait_containment": 4.0,
+    "word_highlight": 4.125,
+    "vertical_lift": 6.25,
+    "box_width": 8.0
+  },
+  "projects": {
+    "reel_single": {
+      "fade": [
+        {
+          "window_1_db": 6.3195779060928485,
+          "window_2_db": 1.3685161671230415,
+          "window_3_db": 1.561772305518792,
+          "window_4_db": 4.666705011439193
+        },
+        {
+          "window_1_db": 6.6601716158369255,
+          "window_2_db": 1.2191021358515624,
+          "window_3_db": 1.5823912951991324,
+          "window_4_db": 4.753603595521287
+        }
+      ],
+      "room": {
+        "early_tail_db": 5.7965742428223166e-08,
+        "mid_tail_db": 1.5241847535207853e-06,
+        "late_tail_db": 2.6756941267080947e-06,
+        "decay_end_db": 2.9772554000828677e-05
+      },
+      "bands": {
+        "bass": 5.475527942166991e-07,
+        "mid": 1.2312227788413566e-06,
+        "treble": 1.9497387171441005e-07
+      },
+      "captions": {
+        "inside_picture": {
+          "passed": 16,
+          "samples": 16
+        },
+        "portrait_containment": {
+          "passed": 16,
+          "samples": 16
+        },
+        "vertical_lift": {
+          "passed": 10,
+          "samples": 16
+        },
+        "box_width": {
+          "passed": 16,
+          "samples": 16
+        },
+        "box_position_and_width": {
+          "passed": 10,
+          "samples": 16
+        },
+        "word_highlight": {
+          "passed": 11,
+          "samples": 16
+        },
+        "complete_frame": {
+          "passed": 8,
+          "samples": 16
+        }
+      },
+      "export_captions": {
+        "inside_picture": {
+          "passed": 16,
+          "samples": 16
+        },
+        "portrait_containment": {
+          "passed": 16,
+          "samples": 16
+        },
+        "vertical_lift": {
+          "passed": 13,
+          "samples": 16
+        },
+        "box_width": {
+          "passed": 16,
+          "samples": 16
+        },
+        "box_position_and_width": {
+          "passed": 13,
+          "samples": 16
+        },
+        "word_highlight": {
+          "passed": 10,
+          "samples": 14
+        },
+        "complete_frame": {
+          "passed": 11,
+          "samples": 16
+        }
+      },
+      "preview_captions": {
+        "inside_picture": {
+          "passed": 16,
+          "samples": 16
+        },
+        "portrait_containment": {
+          "passed": 16,
+          "samples": 16
+        },
+        "vertical_lift": {
+          "passed": 13,
+          "samples": 16
+        },
+        "box_width": {
+          "passed": 16,
+          "samples": 16
+        },
+        "box_position_and_width": {
+          "passed": 13,
+          "samples": 16
+        },
+        "word_highlight": {
+          "passed": 11,
+          "samples": 14
+        },
+        "complete_frame": {
+          "passed": 11,
+          "samples": 16
+        }
+      },
+      "sample_rate": 48000,
+      "sample_rate_matches": true,
+      "transport": {
+        "cue_button": true,
+        "cue_enter": true,
+        "waveform_audition": true,
+        "zoomed_audition": true
+      },
+      "preservation": {
+        "eq_initially_enabled": true,
+        "eq_roundtrip": true,
+        "mute_roundtrip": true,
+        "solo_roundtrip": true,
+        "reset_paused_at_zero": true,
+        "portrait_logo": true
+      }
+    }
+  }
+}

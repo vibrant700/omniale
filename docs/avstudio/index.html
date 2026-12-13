@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="OmniALE 音视频编辑器修复案例。查看 QA 原始录屏、参考成片、最新 Astra 6.3 Max 的交付和分项评分。">
+  <title>音视频编辑器修复 · OmniALE</title>
+  <link rel="stylesheet" href="case.css">
+  <script src="case.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="report">
+    <header class="report-header">
+      <div class="brand">OmniALE <span>CASE STUDY</span></div>
+      <h1>音视频编辑器修复</h1>
+      <p class="subtitle">根据 QA 录屏里的口头纠正和鼠标操作，结合一支独立参考片，修复编辑器的网页交互、字幕与声音。</p>
+      <nav aria-label="页面目录">
+        <a href="#task">任务定义</a>
+        <a href="#scoring">评分标准</a>
+        <a href="#results">测试结果</a>
+        <a href="#execution">执行过程</a>
+        <a href="#analysis">失败分析</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="task">
+        <h2><span>01</span>任务定义</h2>
+        <div class="media">
+          <div class="media-tabs" data-tabs role="tablist" aria-label="参测视频">
+            <button id="input-qa" type="button" role="tab" aria-selected="true" aria-controls="clip-qa">QA 录屏 <small>4:51</small></button>
+            <button id="input-reference" type="button" role="tab" aria-selected="false" aria-controls="clip-reference" tabindex="-1">参考成片 <small>0:19</small></button>
+          </div>
+          <div id="clip-qa" role="tabpanel" aria-labelledby="input-qa">
+            <figure>
+              <video controls playsinline preload="none" poster="assets/qa-poster.jpg" aria-label="QA 原始录屏，含英语旁白和鼠标操作">
+                <source src="assets/qa-review.mp4" type="video/mp4">
+                <a href="assets/qa-review.mp4">打开 QA 录屏</a>
+              </video>
+              <figcaption><span>QA 原始录屏 · 含旁白、鼠标操作和撤回要求</span><a href="assets/qa-review.mp4">打开视频 ↗</a></figcaption>
+            </figure>
+          </div>
+          <div id="clip-reference" role="tabpanel" aria-labelledby="input-reference" hidden>
+            <figure>
+              <video controls playsinline preload="none" poster="assets/reference-poster.jpg" aria-label="独立参考成片，含立体声">
+                <source src="assets/reference.mp4" type="video/mp4">
+                <a href="assets/reference.mp4">打开参考成片</a>
+              </video>
+              <figcaption><span>独立参考成片 · 另一个工程的导出，展示目标音色、过渡和字幕</span><a href="assets/reference.mp4">打开视频 ↗</a></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <h3>委托背景</h3>
+        <p>AVStudio 已经能打开工程、预览和导出。QA 演示了需要修复的行为，也在回看过程中撤回了部分请求。模型要将最后确认的要求落实到源码，并保留原来正常的操作。</p>
+        <div class="columns">
+          <div>
+            <h3>提供什么</h3>
+            <ul>
+              <li>可运行的网页、导出引擎、素材和一个公开复现工程。</li>
+              <li>QA 录屏和独立参考成片。题包未附录屏转写、参考工程配置或独立淡化示例音频。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>交付什么</h3>
+            <ul>
+              <li>完整的修复后源码，沿用现有工程格式、编辑器界面和命令行接口。</li>
+              <li>可以用公开工程本地预览和导出，也可以创建测试工程验证改动。</li>
+            </ul>
+          </div>
+        </div>
+        <details>
+          <summary>查看任务包中的问题说明</summary>
+          <blockquote lang="en">
+            <p>Repair the supplied AVStudio editor using the QA recording and the separate reference export.<br>
+            Follow the reviewer's final instructions when a request changes. Preserve other editor behavior and existing interfaces.<br>
+            Submit the repaired source tree under output/repo. You may export locally and create test projects.</p>
+          </blockquote>
+          <p class="note">本轮 Codex CLI 的启动指令指定直接在工作目录的 <code>repo/</code> 中提交修复。</p>
+        </details>
+        <h3>任务难点</h3>
+        <ol class="difficulty">
+          <li><strong>将旁白对应到界面。</strong> 要从指针和操作看出具体控件，并以复核者的最后一句为准。</li>
+          <li><strong>从成片识别声音特征。</strong> 音乐交接有独立的淡入和淡出曲线，混响延尾和人声闪避还会改变同一音轨的听感。</li>
+          <li><strong>在两条渲染路径上复现字幕。</strong> 网页预览和成片导出分别绘制字幕，两端都要处理位置、底框和当前词高亮。</li>
+        </ol>
+      </section>
+
+      <section id="scoring">
+        <h2><span>02</span>评分标准</h2>
+        <p>自动评分器用提交源码导出一个隐藏工程，将成片与同工程的私有真值对照，并在同一工程打开浏览器检查预览和交互。</p>
+        <p class="formula">交叉淡化 <b>32</b> <span>＋</span> 字幕 <b>28</b> <span>＋</span> 混响 <b>16</b> <span>＋</span> 网页交互 <b>14</b> <span>＋</span> 分频闪避 <b>10</b> <span>−</span> 回归扣分</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="评分标准与权重">
+          <table class="rubric">
+            <thead><tr><th scope="col">评分项</th><th scope="col">满分</th><th scope="col">怎样判定</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">交叉淡化</th><td class="num">32</td><td>两段过渡各占 16 分。每段四个窗口的双声道电平误差均 ≤ 0.65 dB，该段得分。</td></tr>
+              <tr><th scope="row">字幕</th><td class="num">28</td><td>竖屏画内 4 分、词高亮 6 分、垂直位置 10 分、底框宽度 8 分。预览与导出都适用的取样帧须双端通过。</td></tr>
+              <tr><th scope="row">混响尾音</th><td class="num">16</td><td>截点后四段尾音的电平误差均 ≤ 1.5 dB。</td></tr>
+              <tr><th scope="row">网页交互</th><td class="num">14</td><td>Go 与 Enter 的静默跳转合为一项，普通和缩放波形的点击试听各为一项，三项等权。</td></tr>
+              <tr><th scope="row">分频闪避</th><td class="num">10</td><td>低、中、高三个频段的增益变化误差均 ≤ 1.0 dB。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>字幕计分与回归扣分</summary>
+          <p>评分器分别用标准解的导出帧和网页帧作对照。有参考证据的一端参与该帧判定。画内检查通过率达到 95% 得满分，其余三项按通过帧比例折算。</p>
+          <p>初始 EQ、EQ 开关、静音、独奏、Reset 和竖屏 Logo 共六项回归检查。每失败一项直接扣 2 分，总分最低为 0。</p>
+        </details>
+      </section>
+
+      <section id="results">
+        <h2><span>03</span>测试结果</h2>
+        <div class="score-overview">
+          <div class="score-head">
+            <div>
+              <h3>Astra 6.3 Max + Codex CLI</h3>
+              <p>2026-12-13 · Codex CLI 0.142.4 · 1 个隐藏工程</p>
+            </div>
+            <div class="score-total" aria-label="总分 62.375，满分 100">
+              <span>最终得分</span>
+              <div><strong>62.375</strong> <span>/ 100</span></div>
+            </div>
+          </div>
+          <dl class="score-breakdown">
+            <div><dt>交叉淡化</dt><dd class="low">0 <small>/ 32</small></dd></div>
+            <div><dt>字幕</dt><dd>22.375 <small>/ 28</small></dd></div>
+            <div><dt>混响尾音</dt><dd>16 <small>/ 16</small></dd></div>
+            <div><dt>网页交互</dt><dd>14 <small>/ 14</small></dd></div>
+            <div><dt>分频闪避</dt><dd>10 <small>/ 10</small></dd></div>
+          </dl>
+          <p class="score-foot"><span>回归扣分 0</span><a href="assets/result.json" download>下载本轮评分记录 ↓</a></p>
+        </div>
+
+        <div class="result-tabs" data-tabs role="tablist" aria-label="Astra 结果明细">
+          <button id="tab-metrics" type="button" role="tab" aria-selected="true" aria-controls="panel-metrics">分项评分</button>
+          <button id="tab-delivery" type="button" role="tab" aria-selected="false" aria-controls="panel-delivery" tabindex="-1">交付预览</button>
+          <button id="tab-regression" type="button" role="tab" aria-selected="false" aria-controls="panel-regression" tabindex="-1">回归检查</button>
+        </div>
+        <div id="panel-metrics" class="result-panel" role="tabpanel" aria-labelledby="tab-metrics" tabindex="0">
+          <h3>字幕逐项判定</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="导出与预览字幕对照">
+            <table class="evidence-table">
+              <thead><tr><th scope="col">检查项</th><th scope="col">导出</th><th scope="col">网页预览</th><th scope="col">合并通过</th><th scope="col">得分</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">竖屏画内</th><td>16/16</td><td>16/16</td><td>16/16</td><td>4 / 4</td></tr>
+                <tr><th scope="row">当前词高亮</th><td>10/14</td><td>11/14</td><td>11/16</td><td>4.125 / 6</td></tr>
+                <tr><th scope="row">垂直位置</th><td>13/16</td><td>13/16</td><td>10/16</td><td>6.25 / 10</td></tr>
+                <tr><th scope="row">底框宽度</th><td>16/16</td><td>16/16</td><td>16/16</td><td>8 / 8</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">两端高亮检查各有 14 个适用时间点，合并后共有 16 个。垂直位置有些帧只在其中一端通过。</p>
+          <h3>音频与交互</h3>
+          <p>两段交叉淡化都未通过。混响尾音四个窗口和分频闪避三个频段均通过。Go 和 Enter 都能静默跳转，普通及缩放波形均可点击试听。</p>
+        </div>
+        <div id="panel-delivery" class="result-panel" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0" hidden>
+          <h3>实际导出样片</h3>
+          <figure class="delivery-figure">
+            <video controls playsinline preload="none" poster="assets/delivery-poster.jpg" aria-label="Astra 修复后在公开复现工程上导出的样片">
+              <source src="assets/astra-export.mp4" type="video/mp4">
+              <a href="assets/astra-export.mp4">打开实际导出</a>
+            </video>
+            <figcaption><span>公开复现工程 · 23.5 秒 · 564 帧</span><a href="assets/astra-export.mp4">打开视频 ↗</a></figcaption>
+          </figure>
+          <p class="note">这是 Astra 在试跑阶段导出的公开工程。总分来自独立的隐藏工程。</p>
+        </div>
+        <div id="panel-regression" class="result-panel" role="tabpanel" aria-labelledby="tab-regression" tabindex="0" hidden>
+          <h3>原有功能保留检查</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="六项回归检查">
+            <table>
+              <thead><tr><th scope="col">检查</th><th scope="col">结果</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">EQ 初始开启</th><td class="passed">通过</td></tr>
+                <tr><th scope="row">EQ 开关来回切换</th><td class="passed">通过</td></tr>
+                <tr><th scope="row">静音来回切换</th><td class="passed">通过</td></tr>
+                <tr><th scope="row">独奏来回切换</th><td class="passed">通过</td></tr>
+                <tr><th scope="row">Reset 后回到零点并暂停</th><td class="passed">通过</td></tr>
+                <tr><th scope="row">竖屏 Logo 可见且居中</th><td class="passed">通过</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="execution">
+        <h2><span>04</span>执行过程</h2>
+        <ol class="timeline">
+          <li><div><h3>读录屏并确认最终要求</h3><p>Astra 从 QA 录屏提取截图和音轨，再用本地语音识别生成转写，从中识别 EQ、Logo 和 Reset 相关的三处改口。</p></div></li>
+          <li><div><h3>分析参考成片</h3><p>它截取画面观察字幕框和高亮，也测量参考音轨，识别中频闪避和混响尾音的特征。</p></div></li>
+          <li><div><h3>修改引擎和网页</h3><p>它同时修改导出字幕和网页预览，调整网页跳转、波形试听和音频处理。交叉淡化采用了等功率曲线。</p></div></li>
+          <li><div><h3>导出并运行隐藏工程评分</h3><p>Astra 用公开工程完成本地导出并验证跳转和路由。评分器随后检查隐藏工程的实际成片、浏览器预览和交互。</p></div></li>
+        </ol>
+      </section>
+
+      <section id="analysis">
+        <h2><span>05</span>失败分析</h2>
+        <h3>交叉淡化采用了不同的曲线</h3>
+        <p>提交实现使用等功率淡化，参考行为的淡入与淡出不对称。两个测试过渡在第一窗口分别偏离 6.32 dB 和 6.66 dB，超过 0.65 dB 容差，交叉淡化得 0 / 32。</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="交叉淡化窗口误差">
+          <table class="evidence-table">
+            <thead><tr><th scope="col">窗口位置</th><th scope="col">23%</th><th scope="col">39%</th><th scope="col">62%</th><th scope="col">79%</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">过渡 1 · dB</th><td class="low">6.32</td><td>1.37</td><td>1.56</td><td>4.67</td></tr>
+              <tr><th scope="row">过渡 2 · dB</th><td class="low">6.66</td><td>1.22</td><td>1.58</td><td>4.75</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>两端字幕的垂直位置仍有偏差</h3>
+        <p>导出和预览的字幕底框宽度都达标，垂直位置和词高亮只在部分帧对上。位置检查在两端各通过 13 帧，但落在同一时间点且两端都通过的只有 10 帧。</p>
+      </section>
+    </main>
+
+    <footer>
+      <details>
+        <summary>素材来源与许可</summary>
+        <ul>
+          <li>画面含 Blender Foundation / Mango Open Movie Project 的 <cite>Tears of Steel</cite>（CC BY 3.0）以及按 Mixkit Video License 使用的片段。</li>
+          <li>音乐含 MedleyDB 的 <cite>LizNelson_Rainfall_MIX</cite>（CC BY 4.0），敲门声音含 ESC-50 的 <cite>door_wood_knock</cite>（CC BY-NC 3.0）。</li>
+          <li>素材在工程中经剪辑、混音与重新编码，录屏含合成语音。原始出处见 <a href="assets/SOURCES.md">题包素材说明</a>。</li>
+        </ul>
+      </details>
+      <div class="footer-line"><span>OmniALE / AVStudio</span><a href="#top">返回顶部 ↑</a></div>
+    </footer>
+  </div>
+</body>
+</html>
