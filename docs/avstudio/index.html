@@ -96,7 +96,7 @@
           <table class="rubric">
             <thead><tr><th scope="col">评分项</th><th scope="col">满分</th><th scope="col">怎样判定</th></tr></thead>
             <tbody>
-              <tr><th scope="row">交叉淡化</th><td class="num">32</td><td>两段过渡各占 16 分。每段四个窗口的双声道电平误差均 ≤ 0.65 dB，该段得分。</td></tr>
+              <tr><th scope="row">交叉淡化</th><td class="num">32</td><td>两段过渡各取四个窗口。采样率匹配时，每个窗口独立计分，双声道电平误差 ≤ 0.65 dB 得 4 分。</td></tr>
               <tr><th scope="row">字幕</th><td class="num">28</td><td>竖屏画内 4 分、词高亮 6 分、垂直位置 10 分、底框宽度 8 分。预览与导出都适用的取样帧须双端通过。</td></tr>
               <tr><th scope="row">混响尾音</th><td class="num">16</td><td>截点后四段尾音的电平误差均 ≤ 1.5 dB。</td></tr>
               <tr><th scope="row">网页交互</th><td class="num">14</td><td>Go 与 Enter 的静默跳转合为一项，普通和缩放波形的点击试听各为一项，三项等权。</td></tr>
@@ -154,7 +154,7 @@
           </div>
           <p class="note">两端高亮检查各有 14 个适用时间点，合并后共有 16 个。垂直位置有些帧只在其中一端通过。</p>
           <h3>音频与交互</h3>
-          <p>两段交叉淡化都未通过。混响尾音四个窗口和分频闪避三个频段均通过。Go 和 Enter 都能静默跳转，普通及缩放波形均可点击试听。</p>
+          <p>交叉淡化通过 0 / 8 个窗口。混响尾音四个窗口和分频闪避三个频段均通过。Go 和 Enter 都能静默跳转，普通及缩放波形均可点击试听。</p>
         </div>
         <div id="panel-delivery" class="result-panel" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0" hidden>
           <h3>实际导出样片</h3>
@@ -198,7 +198,7 @@
       <section id="analysis">
         <h2><span>05</span>失败分析</h2>
         <h3>交叉淡化采用了不同的曲线</h3>
-        <p>提交实现使用等功率淡化，参考行为的淡入与淡出不对称。两个测试过渡在第一窗口分别偏离 6.32 dB 和 6.66 dB，超过 0.65 dB 容差，交叉淡化得 0 / 32。</p>
+        <p>提交实现使用等功率淡化，参考行为的淡入与淡出不对称。八个窗口的误差均超过 0.65 dB，其中最小的是 1.22 dB。按每窗独立计分，交叉淡化得 0 / 32。</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="交叉淡化窗口误差">
           <table class="evidence-table">
             <thead><tr><th scope="col">窗口位置</th><th scope="col">23%</th><th scope="col">39%</th><th scope="col">62%</th><th scope="col">79%</th></tr></thead>

@@ -1,5 +1,5 @@
 {
-  "version": "r04-single-project-preview",
+  "version": "r04-single-project-preview-per-window",
   "weights": {
     "fade": 32.0,
     "captions": 28.0,
