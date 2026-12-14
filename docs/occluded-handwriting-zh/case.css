@@ -80,6 +80,29 @@
   white-space: normal;
 }
 
+.completed-handwriting {
+  max-width: 920px;
+  margin: 26px 0;
+}
+
+.completed-handwriting img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.completed-handwriting figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .submission-link {
   margin-top: 20px;
   font-size: 13px;
