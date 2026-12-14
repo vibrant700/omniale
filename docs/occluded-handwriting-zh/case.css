@@ -1,0 +1,124 @@
+.result-tabs[hidden] {
+  display: none;
+}
+
+.score-overview {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+}
+
+.score-overview caption {
+  padding: 12px 16px;
+  text-align: left;
+  color: var(--teal);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+
+.score-overview table {
+  table-layout: fixed;
+}
+
+.score-overview td {
+  font: 700 23px/1.45 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.score-overview .total-score {
+  background: var(--pale);
+  color: var(--teal);
+  font-size: 30px;
+}
+
+.score-overview th small {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.score-overview th,
+.score-overview td {
+  white-space: normal;
+}
+
+.rubric-table thead th:first-child,
+.rubric-table tbody th,
+.prediction-table thead th {
+  white-space: normal;
+}
+
+.rubric-table td:nth-child(2),
+.prediction-table td:nth-child(n+3),
+.event-metrics td,
+.submitted-events td {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose pre {
+  overflow-wrap: anywhere;
+  padding: 12px 16px;
+  background: var(--pale);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.event-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.event-columns .table-wrap {
+  align-self: start;
+  margin-top: 6px;
+}
+
+.event-metrics th {
+  white-space: normal;
+}
+
+.submission-link {
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .score-overview th,
+  .score-overview td {
+    padding-inline: 8px;
+  }
+
+  .score-overview td {
+    font-size: 19px;
+  }
+
+  .score-overview .total-score {
+    font-size: clamp(20px, 6.4vw, 25px);
+  }
+
+  .score-overview th small {
+    display: block;
+  }
+
+  .result-tabs button {
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+
+  .event-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .event-metrics th,
+  .event-metrics td,
+  .prediction-table th,
+  .prediction-table td,
+  .rubric-table th,
+  .rubric-table td {
+    padding-inline: 8px;
+  }
+}

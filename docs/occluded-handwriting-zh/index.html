@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="从侧面书写录像中还原五行汉字并定位空笔和划字。查看 Astra 6.3 + Codex 的实际提交和评分。">
+  <meta property="og:title" content="侧面遮挡视角下的中文手写内容还原 · OmniALE">
+  <meta property="og:description" content="一段书写音视频，五行汉字。Astra 6.3 + Codex 实测 52.99 / 100。">
+  <meta property="og:image" content="https://vibrant700.github.io/omniale/occluded-handwriting-zh/media/poster.jpg">
+  <title>侧面遮挡视角下的中文手写内容还原 · OmniALE</title>
+  <link rel="stylesheet" href="../assembly-manual/case.css">
+  <link rel="stylesheet" href="case.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<main id="main" class="report">
+  <header class="report-header">
+    <a class="brand" href="../">OmniALE <span>/ CASE STUDY</span></a>
+    <h1>侧面遮挡视角下的中文手写内容还原</h1>
+    <p class="subtitle">从笔杆运动和纸面摩擦声推断五行汉字，并定位书写中的空笔与划字。</p>
+    <div class="tags"><span>音视频理解</span><span>手写还原</span><span>事件定位</span></div>
+    <nav aria-label="页面目录">
+      <a href="#task">任务定义</a>
+      <a href="#scoring">评分标准</a>
+      <a href="#results">测试结果</a>
+      <a href="#execution">执行过程</a>
+      <a href="#analysis">失败分析</a>
+    </nav>
+  </header>
+
+  <section id="task" class="section">
+    <h2><span>01</span>任务定义</h2>
+    <figure class="source-figure">
+      <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="侧面书写录像的开头 28 秒，保留现场原声">
+        <source src="media/recording-preview.mp4" type="video/mp4">
+        <a href="media/recording-preview.mp4">打开录像节选</a>
+      </video>
+      <figcaption><span>输入录像节选 · 00:00–00:28 · 保留现场原声</span><span>实跑输入全长 3 分 25 秒</span></figcaption>
+    </figure>
+    <h3>背景</h3>
+    <p>书写者在纸上连续写下五行中文。落笔时手部遮挡了笔尖和大部分纸面。可见的线索包括笔杆和手部的运动，音轨保留了书写摩擦声。</p>
+    <div class="task-columns">
+      <div>
+        <h3>提供什么</h3>
+        <ul>
+          <li>一段侧面视角录像 <code>中文.mp4</code>，含现场原声。</li>
+          <li>书写过程中有空笔动作和划字涂改。</li>
+        </ul>
+        <a class="button" href="TASK.md" download>下载题面 ↓</a>
+      </div>
+      <div>
+        <h3>交付什么</h3>
+        <ul>
+          <li><code>output/predictions.json</code> 中逐行列出最终保留的汉字、空笔位置和划字位置。</li>
+          <li>用 <code>full_valid_text</code> 按顺序拼接五行有效文本。</li>
+        </ul>
+      </div>
+    </div>
+    <details class="disclosure">
+      <summary>展开交付规则与 JSON 示例</summary>
+      <div class="prose">
+        <p>分析只使用提供的音视频及本地开源工具或算法。有效文本仅保留未被划掉的汉字，无空格和标点。</p>
+        <p>行号从 1 到 5。事件发生在首字之前记为 0，发生在第 <i>k</i> 个有效字之后记为 <i>k</i>。同一位置发生多次时按顺序重复记录。</p>
+        <pre>{
+  "lines": [
+    {
+      "line_index": 1,
+      "valid_text": "示例纯汉字无标点",
+      "air_write_positions": [2],
+      "cross_out_positions": [1]
+    }
+  ],
+  "full_valid_text": "全部五行有效汉字依次拼接"
+}</pre>
+        <p class="note">示例只列出一行。正式提交需包含全部五行。</p>
+      </div>
+    </details>
+    <h3>任务难点</h3>
+    <ol class="difficulty-list">
+      <li><b>从间接轨迹推断笔画。</b>侧视投影压缩了纸面方向的运动，笔杆的位移也会随握笔角度变化。</li>
+      <li><b>区分空笔、普通提笔与划字。</b>音画能提供接触和移动线索，判定仍依赖动作形态及前后文。</li>
+      <li><b>用最终文本为事件定位。</b>划掉的字需从文本中移除，动作位置则要落在保留字之间的边界上。</li>
+    </ol>
+  </section>
+
+  <section id="scoring" class="section">
+    <h2><span>02</span>评分标准</h2>
+    <p>评分程序先校验五行结构、全文拼接与位置范围，再对照参考文本和事件标注计分。</p>
+    <div class="formula">总分 <span>＝</span> 有效文本 <b>60</b> <span>＋</span> 空笔 <b>20</b> <span>＋</span> 划字 <b>20</b></div>
+    <div class="table-wrap rubric-table" tabindex="0" role="region" aria-label="评分规则">
+      <table>
+        <thead><tr><th scope="col">项目</th><th scope="col">满分</th><th scope="col">如何计分</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">有效文本还原</th><td>60</td><td>逐行计算汉字编辑距离，合计后除以参考总字数得到 CER。得分为 max(0, 1 − CER) × 60。</td></tr>
+          <tr><th scope="row">空笔位置检出</th><td>20</td><td>先将预测位置映射到参考行的字符边界，再按行号与位置匹配事件，得分为 Event F1 × 20。</td></tr>
+          <tr><th scope="row">划字位置检出</th><td>20</td><td>使用同样的对齐方法，单独计算划字事件的 Event F1 × 20。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="disclosure">
+      <summary>位置对齐、重复事件如何计分</summary>
+      <p>逐行编辑对齐按固定优先级处理匹配或替换、删除参考字、插入预测字。同一预测边界对应多个参考边界时，取其中最大的位置。</p>
+      <p>同一位置的多次事件分别计数。命中计为 TP，多报计为 FP，漏报计为 FN。F1 = 2 × TP ÷ (2 × TP + FP + FN)，多报和漏报都会拉低分数。严格索引 F1 直接用提交的位置计算，供诊断使用。</p>
+    </details>
+  </section>
+
+  <section id="results" class="section">
+    <h2><span>03</span>测试结果</h2>
+    <div id="score-overview" class="score-overview">
+      <table>
+        <caption>GPT-6.3 Astra · xhigh + Codex</caption>
+        <thead><tr>
+          <th scope="col">总分 <small>/ 100</small></th>
+          <th scope="col">有效文本 <small>/ 60</small></th>
+          <th scope="col">空笔 <small>/ 20</small></th>
+          <th scope="col">划字 <small>/ 20</small></th>
+        </tr></thead>
+        <tbody><tr>
+          <td class="total-score" data-score="total">52.99</td>
+          <td data-score="text">19.15</td>
+          <td data-score="air">18.46</td>
+          <td data-score="cross">15.38</td>
+        </tr></tbody>
+      </table>
+    </div>
+    <dl class="run-config">
+      <div><dt>运行日期</dt><dd><time datetime="2026-12-14">2026 年 12 月 14 日</time></dd></div>
+      <div><dt>输入</dt><dd>完整音视频</dd></div>
+      <div><dt>执行环境</dt><dd>Codex CLI 0.177.1 · Linux 容器</dd></div>
+      <div><dt>运行耗时</dt><dd>25 分 23 秒</dd></div>
+    </dl>
+    <div class="result-tabs" data-result-tabs hidden>
+      <button type="button" id="tab-text" aria-controls="pane-text">有效文本</button>
+      <button type="button" id="tab-air" aria-controls="pane-air">空笔</button>
+      <button type="button" id="tab-cross" aria-controls="pane-cross">划字</button>
+    </div>
+    <section id="pane-text" class="tab-panel" aria-labelledby="text-title">
+      <div class="panel-heading">
+        <h3 id="text-title">五行实际提交</h3>
+        <p>预测 50 字，参考 47 字，逐行编辑距离合计 32，CER 68.09%。</p>
+      </div>
+      <div class="table-wrap prediction-table">
+        <table>
+          <thead><tr><th scope="col">行</th><th scope="col">Astra 提交的有效文本</th><th scope="col">参考字数</th><th scope="col">编辑距离</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>山深雾重鸟声锁客门</td><td>8</td><td>3</td></tr>
+            <tr><th scope="row">2</th><td>旧巷灯昏人语夜雨漫窗纱</td><td>9</td><td>4</td></tr>
+            <tr><th scope="row">3</th><td>半卷残阳斜照桌侧信纸</td><td>10</td><td>7</td></tr>
+            <tr><th scope="row">4</th><td>晚渡月摇水波微光轻颤</td><td>10</td><td>8</td></tr>
+            <tr><th scope="row">5</th><td>晨钟惊醒了沉眠的古城</td><td>10</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="pane-air" class="tab-panel" aria-labelledby="air-title">
+      <div class="panel-heading">
+        <h3 id="air-title">空笔位置 · 18.46 / 20</h3>
+        <p>对齐后 6 次命中、1 次误报、0 次漏报。严格索引下只命中 4 次。</p>
+      </div>
+      <div class="event-columns">
+        <div class="table-wrap">
+          <table class="event-metrics">
+            <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">字符边界对齐</th><td>6</td><td>1</td><td>0</td><td>92.31%</td></tr>
+              <tr><th scope="row">严格索引</th><td>4</td><td>3</td><td>2</td><td>61.54%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table class="submitted-events">
+            <thead><tr><th scope="col">行</th><th scope="col">Astra 提交的位置</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>5、8</td></tr>
+              <tr><th scope="row">2</th><td>4</td></tr>
+              <tr><th scope="row">3</th><td>4</td></tr>
+              <tr><th scope="row">4</th><td>4</td></tr>
+              <tr><th scope="row">5</th><td>2、8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="pane-cross" class="tab-panel" aria-labelledby="cross-title">
+      <div class="panel-heading">
+        <h3 id="cross-title">划字位置 · 15.38 / 20</h3>
+        <p>两种口径均得到 5 次命中、1 次误报、2 次漏报。</p>
+      </div>
+      <div class="event-columns">
+        <div class="table-wrap">
+          <table class="event-metrics">
+            <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">字符边界对齐</th><td>5</td><td>1</td><td>2</td><td>76.92%</td></tr>
+              <tr><th scope="row">严格索引</th><td>5</td><td>1</td><td>2</td><td>76.92%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table class="submitted-events">
+            <thead><tr><th scope="col">行</th><th scope="col">Astra 提交的位置</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>2</td></tr>
+              <tr><th scope="row">2</th><td>1</td></tr>
+              <tr><th scope="row">3</th><td>2</td></tr>
+              <tr><th scope="row">4</th><td>0、6</td></tr>
+              <tr><th scope="row">5</th><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <p class="submission-link"><a href="predictions.json" download>下载模型原始提交 ↓</a></p>
+  </section>
+
+  <section id="execution" class="section">
+    <h2><span>04</span>执行过程</h2>
+    <p>以下步骤来自本次 Astra 的工具记录。</p>
+    <details class="execution-step" open>
+      <summary><span class="step-no">01</span><span class="summary-title">抽帧查看持笔与遮挡</span></summary>
+      <div class="detail-body"><p>用 OpenCV 抽取关键帧，检查笔、手和纸面的位置。片尾手部移开时，尝试截取纸面并做透视校正。</p></div>
+    </details>
+    <details class="execution-step">
+      <summary><span class="step-no">02</span><span class="summary-title">跟踪笔杆并读取音频频谱</span></summary>
+      <div class="detail-body"><p>提取原音轨，分析摩擦声的频谱和时间分布。同时跟踪笔杆和周围手部的运动，寻找停顿、移位、空笔和快速划过等动作。</p></div>
+    </details>
+    <details class="execution-step">
+      <summary><span class="step-no">03</span><span class="summary-title">整理五行预测并执行评分</span></summary>
+      <div class="detail-body"><p>Astra 提交五行候选文本和两组事件索引。程序对照参考数据完成结构校验、文字编辑距离和事件评分。</p></div>
+    </details>
+  </section>
+
+  <section id="analysis" class="section">
+    <h2><span>05</span>失败分析</h2>
+    <article class="finding">
+      <h3>后半段的文本还原明显变差</h3>
+      <p>前三行的编辑距离依次为 3、4、7，第四、五行升到 8 和 10。最后一行预测与参考同为 10 字，编辑距离也达到 10。字数接近仍可能伴随很大的内容偏差。</p>
+    </article>
+    <article class="finding">
+      <h3>空笔分数对位置对齐较敏感</h3>
+      <p>空笔命中从严格索引下的 4 次增加到对齐后的 6 次。这个差值体现了字符边界映射对本次计分的影响。划字在两种口径下都有 2 个参考事件未被匹配。仅凭位置评分无法判断这两次是动作漏检，还是位置偏差。</p>
+    </article>
+    <article class="finding">
+      <h3>音频的单独贡献尚未测量</h3>
+      <p>这次运行使用完整音视频，片尾短暂露出的纸面也进入了模型分析。页内结果描述的是这组实际输入条件下的表现。</p>
+    </article>
+  </section>
+
+  <footer><div><a href="../">← OmniALE 案例目录</a><a href="TASK.md" download>任务题面 ↓</a></div></footer>
+</main>
+</body>
+</html>
