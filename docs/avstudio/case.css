@@ -109,6 +109,13 @@ tbody tr:last-child > * { border-bottom: 0; }
 .result-panel { padding-top: 15px; }
 .result-panel > h3:first-child { margin-top: 0; }
 .delivery-figure { max-width: 760px; margin-bottom: 10px; }
+.sync-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 12px; }
+.sync-audio-group { display: inline-flex; gap: 6px; margin-left: auto; }
+.sync-btn { appearance: none; border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 500 13px/1.2 var(--sans); padding: 6px 11px; border-radius: 6px; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.sync-btn:hover { background: var(--pale); border-color: var(--green); }
+.sync-btn.sync-primary { background: var(--green); border-color: var(--green); color: #fff; }
+.sync-btn.sync-primary:hover { opacity: 0.92; }
+.sync-btn.is-active { background: var(--pale); border-color: var(--green); color: var(--green); font-weight: 600; }
 
 .timeline { counter-reset: step; list-style: none; padding: 0; margin: 0; }
 .timeline li { counter-increment: step; display: grid; grid-template-columns: 35px 1fr; gap: 9px; border-bottom: 1px solid var(--line); margin: 0; padding: 13px 0; }

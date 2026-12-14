@@ -54,3 +54,90 @@ for (const tablist of document.querySelectorAll("[data-tabs]")) {
     tabs[next].focus();
   });
 }
+
+for (const bar of document.querySelectorAll("[data-sync-pair]")) {
+  const ids = (bar.getAttribute("data-sync-pair") || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const videos = ids.map((id) => document.getElementById(id)).filter(Boolean);
+  if (videos.length < 2) continue;
+
+  const toggleBtn = bar.querySelector("[data-sync-toggle]");
+  const restartBtn = bar.querySelector("[data-sync-restart]");
+  const audioBtns = Array.from(bar.querySelectorAll("[data-sync-audio]"));
+  let audioIndex = 0;
+  let syncing = false;
+
+  function applyAudio() {
+    videos.forEach((v, i) => {
+      v.muted = i !== audioIndex;
+    });
+    audioBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", Number(btn.getAttribute("data-sync-audio")) === audioIndex);
+    });
+  }
+
+  function updateToggleLabel() {
+    if (!toggleBtn) return;
+    const playing = videos.some((v) => !v.paused && !v.ended);
+    toggleBtn.textContent = playing ? "⏸ 同步暂停" : "▶ 同步播放";
+  }
+
+  function syncPlay(targetTime) {
+    applyAudio();
+    syncing = true;
+    const t = typeof targetTime === "number" ? targetTime : videos[0].currentTime;
+    for (const v of videos) {
+      if (Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
+    }
+    Promise.all(videos.map((v) => v.play().catch(() => {}))).finally(() => {
+      syncing = false;
+      updateToggleLabel();
+    });
+  }
+
+  function syncPause() {
+    for (const v of videos) v.pause();
+    updateToggleLabel();
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      if (videos.some((v) => !v.paused && !v.ended)) syncPause();
+      else syncPlay();
+    });
+  }
+
+  if (restartBtn) {
+    restartBtn.addEventListener("click", () => syncPlay(0));
+  }
+
+  for (const jumpBtn of bar.querySelectorAll("[data-sync-jump]")) {
+    jumpBtn.addEventListener("click", () => {
+      const t = Number(jumpBtn.getAttribute("data-sync-jump"));
+      if (Number.isFinite(t)) syncPlay(t);
+    });
+  }
+
+  for (const btn of audioBtns) {
+    btn.addEventListener("click", () => {
+      audioIndex = Number(btn.getAttribute("data-sync-audio")) || 0;
+      applyAudio();
+    });
+  }
+
+  videos.forEach((v, idx) => {
+    v.addEventListener("seeked", () => {
+      if (syncing) return;
+      syncing = true;
+      const t = v.currentTime;
+      videos.forEach((other, j) => {
+        if (j !== idx && Math.abs(other.currentTime - t) > 0.08) other.currentTime = t;
+      });
+      setTimeout(() => { syncing = false; }, 60);
+    });
+    v.addEventListener("play", updateToggleLabel);
+    v.addEventListener("pause", updateToggleLabel);
+    v.addEventListener("ended", updateToggleLabel);
+  });
+
+  applyAudio();
+}

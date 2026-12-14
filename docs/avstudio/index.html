@@ -158,23 +158,33 @@
         </div>
         <div id="panel-delivery" class="result-panel" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0" hidden>
           <h3>隐藏工程评分成片对比（Astra 导出 vs 隐藏真值）</h3>
+          <div class="sync-bar" data-sync-pair="video-astra,video-oracle" role="group" aria-label="双视频同步播放控制">
+            <button type="button" class="sync-btn sync-primary" data-sync-toggle>▶ 同步播放</button>
+            <button type="button" class="sync-btn" data-sync-restart>↺ 从头同步</button>
+            <button type="button" class="sync-btn" data-sync-jump="1.8">跳至淡化 (1.8s)</button>
+            <button type="button" class="sync-btn" data-sync-jump="17.5">跳至字幕 (17.5s)</button>
+            <span class="sync-audio-group" role="group" aria-label="同步播放时监听音轨">
+              <button type="button" class="sync-btn is-active" data-sync-audio="0">听 Astra</button>
+              <button type="button" class="sync-btn" data-sync-audio="1">听标准解</button>
+            </span>
+          </div>
           <div class="columns">
             <figure class="delivery-figure">
-              <video controls playsinline preload="none" poster="assets/delivery-poster.jpg?v=hidden2" aria-label="评分器用 Astra 提交的源码导出的隐藏工程成片">
+              <video id="video-astra" controls playsinline preload="metadata" poster="assets/delivery-poster.jpg?v=hidden2" aria-label="评分器用 Astra 提交的源码导出的隐藏工程成片">
                 <source src="assets/astra-export.mp4?v=hidden2" type="video/mp4">
                 <a href="assets/astra-export.mp4?v=hidden2">打开 Astra 评分成片</a>
               </video>
               <figcaption><span>Astra 评分成片 · 隐藏工程 · 30.1 秒 · 901 帧</span><a href="assets/astra-export.mp4?v=hidden2">打开视频 ↗</a></figcaption>
             </figure>
             <figure class="delivery-figure">
-              <video controls playsinline preload="none" poster="assets/oracle-poster.jpg?v=hidden2" aria-label="同一隐藏工程的标准解私有真值成片">
+              <video id="video-oracle" controls playsinline preload="metadata" poster="assets/oracle-poster.jpg?v=hidden2" aria-label="同一隐藏工程的标准解私有真值成片">
                 <source src="assets/oracle-hidden.mp4?v=hidden2" type="video/mp4">
                 <a href="assets/oracle-hidden.mp4?v=hidden2">打开隐藏真值片</a>
               </video>
               <figcaption><span>隐藏真值成片 · 标准解 · 30.1 秒 · 901 帧</span><a href="assets/oracle-hidden.mp4?v=hidden2">打开视频 ↗</a></figcaption>
             </figure>
           </div>
-          <p class="note">两支视频均由同一隐藏评分工程 <code>reel_single</code> 导出（网页播放转码版），音频和导出字幕分直接来自这两支成片的对照；注：8–11 秒与 22–30 秒音轨包含自动评分专用的分频闪避与网页跳转正弦测试音。</p>
+          <p class="note">两支视频均由同一隐藏评分工程 <code>reel_single</code> 导出（网页播放转码版），音频和导出字幕分直接来自这两支成片的对照；同步播放时可随时切换“听 Astra / 听标准解”无回声盲听对比。注：8–11 秒与 22–30 秒音轨包含自动评分专用的分频闪避与网页跳转正弦测试音。</p>
         </div>
         <div id="panel-regression" class="result-panel" role="tabpanel" aria-labelledby="tab-regression" tabindex="0" hidden>
           <h3>原有功能保留检查</h3>
