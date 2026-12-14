@@ -80,6 +80,119 @@
           </blockquote>
           <p class="note">本轮 Codex CLI 的启动指令指定直接在工作目录的 <code>repo/</code> 中提交修复。</p>
         </details>
+        <details>
+          <summary>查看 15 处待修复子错误与提示来源对照（QA 录屏 vs 独立参考片）</summary>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="15 处待修复子错误与提示来源对照表">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">所属大项（满分）</th>
+                  <th scope="col">子错误</th>
+                  <th scope="col">题目如何提示修改（QA 录屏 + 独立参考片）</th>
+                  <th scope="col">初始错误表现</th>
+                  <th scope="col">目标修复行为</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">交叉淡化（32）</th>
+                  <td>1.1 过渡包络线性化</td>
+                  <td><strong>QA 旁白 + 参考片音轨</strong>：旁白明确提示听参考片里右侧音乐如何接过左侧；参考片两段音乐分摆左/右声道</td>
+                  <td><code>_xfade_gains</code> 使用线性斜坡 <code>1-p, p</code></td>
+                  <td>改为参考片非对称立体声包络（淡出慢退、淡入快进）</td>
+                </tr>
+                <tr>
+                  <th scope="row" rowspan="2">混响尾音（16）</th>
+                  <td>2.1 室内混响时长偏短</td>
+                  <td><strong>QA 旁白 + 参考片音轨</strong>：旁白提示听参考片最后敲门声在切点后的房间延尾</td>
+                  <td><code>indoor</code> 的 <code>rt60_s = 0.45s</code></td>
+                  <td>还原为 <code>1.32s</code></td>
+                </tr>
+                <tr>
+                  <td>2.2 混响湿声比例偏低</td>
+                  <td><strong>参考片音轨</strong>：对比参考片敲门声切点后尾音电平强度</td>
+                  <td><code>indoor</code> 的 <code>wet = 0.12</code></td>
+                  <td>还原为 <code>0.41</code></td>
+                </tr>
+                <tr>
+                  <th scope="row" rowspan="2">分频闪避（10）</th>
+                  <td>3.1 全频段统一压低</td>
+                  <td><strong>QA 录屏/旁白 + 参考片音轨</strong>：旁白指着中轨提示听人声进入时音乐如何让位，并与参考片对比</td>
+                  <td><code>_BAND_SHARE = (1, 1, 1)</code>，低中高频同压</td>
+                  <td>改为仅中频闪避 <code>_BAND_SHARE = (0, 1, 0)</code></td>
+                </tr>
+                <tr>
+                  <td>3.2 低高频未保真</td>
+                  <td><strong>参考片音轨</strong>：参考片人声段低频（55–110 Hz）与高频（5200–7000 Hz）保持不降</td>
+                  <td>低频与高频随中频同步衰减</td>
+                  <td>保持低频与高频增益不变</td>
+                </tr>
+                <tr>
+                  <th scope="row" rowspan="8">字幕渲染（28）</th>
+                  <td>4.1 导出未传有效画框</td>
+                  <td><strong>QA 画面/旁白 + 参考片画面</strong>：旁白指出竖屏字幕在画面内，并要求对齐参考片构图</td>
+                  <td>导出端按整张画布排版，竖屏字幕溢出黑边</td>
+                  <td>传入 <code>content_rect</code>，约束在竖屏有效画内</td>
+                </tr>
+                <tr>
+                  <td>4.2 导出底框过宽</td>
+                  <td><strong>参考片画面</strong>：参考片底框更窄，不超过有效画宽 72%</td>
+                  <td>直接按原始 <code>safe_width_ratio</code> 绘制</td>
+                  <td>上限收紧为 <code>min(safe_width_ratio, 0.72)</code></td>
+                </tr>
+                <tr>
+                  <td>4.3 导出垂直位置偏低</td>
+                  <td><strong>QA 画面/旁白 + 参考片画面</strong>：旁白指明字幕在底边上方；参考片抬升了 12% 画高</td>
+                  <td>直接按 <code>y_norm</code> 绘制，贴近底边</td>
+                  <td>向上抬升 <code>max(0, y_norm - 0.12)</code></td>
+                </tr>
+                <tr>
+                  <td>4.4 导出缺逐词高亮</td>
+                  <td><strong>QA 画面/旁白 + 参考片画面</strong>：旁白提示看哪个词随播放亮起并匹配参考片颜色</td>
+                  <td>全部文字绘成纯白，无高亮</td>
+                  <td>按 <code>start &lt;= t &lt;= end + 0.08</code> 绘成薄荷绿 <code>(81, 241, 178)</code></td>
+                </tr>
+                <tr>
+                  <td>4.5 预览未传有效画框</td>
+                  <td><strong>QA 网页画面</strong>：录屏直接展示网页预览竖屏字幕留在画内</td>
+                  <td>预览端按整张 <code>ctx.canvas</code> 排版，竖屏溢出</td>
+                  <td>传入有效画面 <code>rect</code>，约束在竖屏画内</td>
+                </tr>
+                <tr>
+                  <td>4.6 预览底框过宽</td>
+                  <td><strong>QA 网页画面 + 参考片画面</strong>：预览端与导出端保持一致窄框</td>
+                  <td>未限制宽度上限</td>
+                  <td>上限收紧为 <code>min(safe_width_ratio, 0.72)</code></td>
+                </tr>
+                <tr>
+                  <td>4.7 预览垂直位置偏低</td>
+                  <td><strong>QA 网页画面 + 参考片画面</strong>：预览端同样位于底边留白上方</td>
+                  <td>直接按 <code>y_norm</code> 绘制</td>
+                  <td>向上抬升 <code>max(0, y_norm - 0.12)</code></td>
+                </tr>
+                <tr>
+                  <td>4.8 预览缺逐词高亮</td>
+                  <td><strong>QA 网页画面</strong>：录屏展示网页预览随播放逐词变薄荷绿</td>
+                  <td>全部文字绘成纯白 <code>#f6f8fc</code></td>
+                  <td>按 <code>start &lt;= t &lt;= end + 0.08</code> 高亮为 <code>#51f1b2</code></td>
+                </tr>
+                <tr>
+                  <th scope="row" rowspan="2">网页交互（14）</th>
+                  <td>5.1 跳转框（Go/Enter）未静音停帧</td>
+                  <td><strong>QA 操作/旁白 + 网页音频</strong>：旁白明确说明播放中输入时间点 Go 会落在该帧并静音等待</td>
+                  <td><code>gotoTime</code> 只调用 <code>seekTo</code>，播放中跳转不会暂停静音</td>
+                  <td>跳转前先 <code>pause()</code>、<code>stopAll()</code>、取消 <code>rafId</code>，再停在目标帧</td>
+                </tr>
+                <tr>
+                  <td>5.2 暂停时点波形不自动播放</td>
+                  <td><strong>QA 操作/旁白 + 网页音频</strong>：旁白明确说明从停帧状态点击波形会跳转并直接开始播放试听</td>
+                  <td>波形点击回调仅调用 <code>seekTo(tSec)</code>，暂停时点击不会开播</td>
+                  <td>若当前未播放，点击波形先定位并触发播放再 <code>seekTo</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
         <h3>任务难点</h3>
         <ol class="difficulty">
           <li><strong>将旁白对应到界面。</strong> 要从指针和操作看出具体控件，并以录屏中对该功能最后确认的要求为准。</li>
