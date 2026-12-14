@@ -1,5 +1,5 @@
 {
-  "version": "r04-single-project-preview-per-window",
+  "version": "r04-single-project-word-highlight-40ms",
   "weights": {
     "fade": 32.0,
     "captions": 28.0,
@@ -8,27 +8,21 @@
     "bands": 10.0
   },
   "caption_subweights": {
-    "portrait_containment": 4.0,
-    "word_highlight": 6.0,
-    "vertical_lift": 10.0,
-    "box_width": 8.0
+    "word_highlight": 28.0
   },
-  "raw": 62.375,
+  "raw": 61.0,
   "no_damage_checks_failed": 0,
   "no_damage_penalty": 0,
-  "adjusted": 62.375,
+  "adjusted": 61.0,
   "points": {
     "fade": 0.0,
     "room": 16.0,
     "bands": 10.0,
-    "captions": 22.375,
+    "captions": 21.0,
     "transport": 14.0
   },
   "caption_breakdown": {
-    "portrait_containment": 4.0,
-    "word_highlight": 4.125,
-    "vertical_lift": 6.25,
-    "box_width": 8.0
+    "word_highlight": 21.0
   },
   "projects": {
     "reel_single": {
@@ -58,95 +52,205 @@
         "treble": 1.9497387171441005e-07
       },
       "captions": {
-        "inside_picture": {
-          "passed": 16,
-          "samples": 16
-        },
-        "portrait_containment": {
-          "passed": 16,
-          "samples": 16
-        },
-        "vertical_lift": {
-          "passed": 10,
-          "samples": 16
-        },
-        "box_width": {
-          "passed": 16,
-          "samples": 16
-        },
-        "box_position_and_width": {
-          "passed": 10,
-          "samples": 16
-        },
         "word_highlight": {
-          "passed": 11,
-          "samples": 16
-        },
-        "complete_frame": {
-          "passed": 8,
-          "samples": 16
+          "passed": 15,
+          "samples": 20
         }
       },
       "export_captions": {
-        "inside_picture": {
-          "passed": 16,
-          "samples": 16
-        },
-        "portrait_containment": {
-          "passed": 16,
-          "samples": 16
-        },
-        "vertical_lift": {
-          "passed": 13,
-          "samples": 16
-        },
-        "box_width": {
-          "passed": 16,
-          "samples": 16
-        },
-        "box_position_and_width": {
-          "passed": 13,
-          "samples": 16
-        },
         "word_highlight": {
-          "passed": 10,
-          "samples": 14
-        },
-        "complete_frame": {
-          "passed": 11,
-          "samples": 16
+          "passed": 15,
+          "samples": 20
         }
       },
       "preview_captions": {
-        "inside_picture": {
-          "passed": 16,
-          "samples": 16
-        },
-        "portrait_containment": {
-          "passed": 16,
-          "samples": 16
-        },
-        "vertical_lift": {
-          "passed": 13,
-          "samples": 16
-        },
-        "box_width": {
-          "passed": 16,
-          "samples": 16
-        },
-        "box_position_and_width": {
-          "passed": 13,
-          "samples": 16
-        },
         "word_highlight": {
-          "passed": 11,
-          "samples": 14
-        },
-        "complete_frame": {
-          "passed": 11,
-          "samples": 16
+          "passed": 15,
+          "samples": 20
         }
       },
+      "highlight_probes": [
+        {
+          "preview_s": 17.55,
+          "export_frame": 526,
+          "export_s": 17.550867,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 17.796667,
+          "export_frame": 533,
+          "export_s": 17.784433,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 18.043333,
+          "export_frame": 541,
+          "export_s": 18.051367,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 18.29,
+          "export_frame": 548,
+          "export_s": 18.284933,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 18.37,
+          "export_frame": 551,
+          "export_s": 18.385033,
+          "next_onset_s": 18.41,
+          "export_ok": false,
+          "preview_ok": false,
+          "passed": false
+        },
+        {
+          "preview_s": 18.536667,
+          "export_frame": 556,
+          "export_s": 18.551867,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 18.783333,
+          "export_frame": 563,
+          "export_s": 18.785433,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 19.01,
+          "export_frame": 570,
+          "export_s": 19.019,
+          "next_onset_s": 19.05,
+          "export_ok": false,
+          "preview_ok": false,
+          "passed": false
+        },
+        {
+          "preview_s": 19.276667,
+          "export_frame": 578,
+          "export_s": 19.285933,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 19.523333,
+          "export_frame": 585,
+          "export_s": 19.5195,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 19.65,
+          "export_frame": 589,
+          "export_s": 19.652967,
+          "next_onset_s": 19.69,
+          "export_ok": false,
+          "preview_ok": false,
+          "passed": false
+        },
+        {
+          "preview_s": 19.77,
+          "export_frame": 593,
+          "export_s": 19.786433,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 20.016667,
+          "export_frame": 600,
+          "export_s": 20.02,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 20.13,
+          "export_frame": 603,
+          "export_s": 20.1201,
+          "next_onset_s": 20.17,
+          "export_ok": false,
+          "preview_ok": false,
+          "passed": false
+        },
+        {
+          "preview_s": 20.263333,
+          "export_frame": 607,
+          "export_s": 20.253567,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 20.51,
+          "export_frame": 615,
+          "export_s": 20.5205,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 20.71,
+          "export_frame": 621,
+          "export_s": 20.7207,
+          "next_onset_s": 20.75,
+          "export_ok": false,
+          "preview_ok": false,
+          "passed": false
+        },
+        {
+          "preview_s": 20.756667,
+          "export_frame": 622,
+          "export_s": 20.754067,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 21.003333,
+          "export_frame": 629,
+          "export_s": 20.987633,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        },
+        {
+          "preview_s": 21.25,
+          "export_frame": 637,
+          "export_s": 21.254567,
+          "next_onset_s": null,
+          "export_ok": true,
+          "preview_ok": true,
+          "passed": true
+        }
+      ],
       "sample_rate": 48000,
       "sample_rate_matches": true,
       "transport": {
@@ -161,7 +265,9 @@
         "mute_roundtrip": true,
         "solo_roundtrip": true,
         "reset_paused_at_zero": true,
-        "portrait_logo": true
+        "portrait_logo": true,
+        "live_mute_audio": true,
+        "live_solo_audio": true
       }
     }
   }

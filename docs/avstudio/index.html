@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f8f7f3">
   <meta name="description" content="OmniALE 音视频编辑器修复案例。查看 QA 原始录屏、参考成片、最新 Astra 6.3 Max 的交付和分项评分。">
   <title>音视频编辑器修复 · OmniALE</title>
-  <link rel="stylesheet" href="case.css?v=sync3">
-  <script src="case.js?v=sync3" defer></script>
+  <link rel="stylesheet" href="case.css?v=sync4">
+  <script src="case.js?v=sync4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -222,7 +222,7 @@
             <thead><tr><th scope="col">评分项</th><th scope="col">满分</th><th scope="col">怎样判定</th></tr></thead>
             <tbody>
               <tr><th scope="row">交叉淡化</th><td class="num">32</td><td>两段过渡各取四个窗口。采样率匹配时，每个窗口独立计分，双声道电平误差 ≤ 0.65 dB 得 4 分。</td></tr>
-              <tr><th scope="row">字幕</th><td class="num">28</td><td>竖屏画内 4 分、词高亮 6 分、垂直位置 10 分、底框宽度 8 分。预览与导出都适用的取样帧须双端通过。</td></tr>
+              <tr><th scope="row">字幕</th><td class="num">28</td><td>28 分全部用于考察当前词高亮（取消字幕位置、底框宽度与安全区评分）。共 20 个采样点（15 个常规高亮 + 5 个下一词开读前 40ms），每点 1.4 分，导出和网页预览均须通过。</td></tr>
               <tr><th scope="row">混响尾音</th><td class="num">16</td><td>截点后四段尾音的电平误差均 ≤ 1.5 dB。</td></tr>
               <tr><th scope="row">网页交互</th><td class="num">14</td><td>Go 与 Enter 的静默跳转合为一项，普通和缩放波形的点击试听各为一项，三项等权。</td></tr>
               <tr><th scope="row">分频闪避</th><td class="num">10</td><td>低、中、高三个频段的增益变化误差均 ≤ 1.0 dB。</td></tr>
@@ -231,8 +231,8 @@
         </div>
         <details>
           <summary>字幕计分与回归扣分</summary>
-          <p>评分器分别用标准解的导出帧和网页帧作对照。有参考证据的一端参与该帧判定。画内检查通过率达到 95% 得满分，其余三项按通过帧比例折算。</p>
-          <p>初始 EQ、EQ 开关、静音、独奏、Reset 和竖屏 Logo 共六项回归检查。每失败一项直接扣 2 分，总分最低为 0。</p>
+          <p>评分器在整帧范围内提取高亮字形与颜色，分别与标准解的导出帧和网页预览帧对照（已验证将标准字幕整体移至画面左上角仍得满分，位置不再影响得分）。20 个采样点包含 15 个常规高亮检查与 5 个下一词开读前 40ms 检查（受视频帧率限制，导出端实际落在开读前约 25–50ms），每点 1.4 分，须导出与网页预览双端均通过。</p>
+          <p>初始 EQ、EQ 开关、静音切换、独奏切换、实时静音音频、实时独奏音频、Reset 和竖屏 Logo 共八项回归检查。每失败一项直接扣 2 分，总分最低为 0。</p>
         </details>
       </section>
 
@@ -244,19 +244,19 @@
               <h3>Astra 6.3 Max + Codex CLI</h3>
               <p>2026-12-13 · Codex CLI 0.142.4 · 1 个隐藏工程</p>
             </div>
-            <div class="score-total" aria-label="总分 62.375，满分 100">
+            <div class="score-total" aria-label="总分 61，满分 100">
               <span>最终得分</span>
-              <div><strong>62.375</strong> <span>/ 100</span></div>
+              <div><strong>61</strong> <span>/ 100</span></div>
             </div>
           </div>
           <dl class="score-breakdown">
             <div><dt>交叉淡化</dt><dd class="low">0 <small>/ 32</small></dd></div>
-            <div><dt>字幕</dt><dd>22.375 <small>/ 28</small></dd></div>
+            <div><dt>字幕</dt><dd>21 <small>/ 28</small></dd></div>
             <div><dt>混响尾音</dt><dd>16 <small>/ 16</small></dd></div>
             <div><dt>网页交互</dt><dd>14 <small>/ 14</small></dd></div>
             <div><dt>分频闪避</dt><dd>10 <small>/ 10</small></dd></div>
           </dl>
-          <p class="score-foot"><span>回归扣分 0</span><a href="assets/result.json" download>下载本轮评分记录 ↓</a></p>
+          <p class="score-foot"><span>回归扣分 0（标准解 100 · 未修版 0）</span><a href="assets/result.json?v=wh40" download>下载本轮评分记录 ↓</a></p>
         </div>
 
         <div class="result-tabs" data-tabs role="tablist" aria-label="Astra 结果明细">
@@ -265,19 +265,18 @@
           <button id="tab-regression" type="button" role="tab" aria-selected="false" aria-controls="panel-regression" tabindex="-1">回归检查</button>
         </div>
         <div id="panel-metrics" class="result-panel" role="tabpanel" aria-labelledby="tab-metrics" tabindex="0">
-          <h3>字幕逐项判定</h3>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="导出与预览字幕对照">
+          <h3>字幕词高亮判定（28 分）</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="导出与预览词高亮对照">
             <table class="evidence-table">
-              <thead><tr><th scope="col">检查项</th><th scope="col">导出</th><th scope="col">网页预览</th><th scope="col">合并通过</th><th scope="col">得分</th></tr></thead>
+              <thead><tr><th scope="col">采样类型</th><th scope="col">导出</th><th scope="col">网页预览</th><th scope="col">合并通过</th><th scope="col">得分</th></tr></thead>
               <tbody>
-                <tr><th scope="row">竖屏画内</th><td>16/16</td><td>16/16</td><td>16/16</td><td>4 / 4</td></tr>
-                <tr><th scope="row">当前词高亮</th><td>10/14</td><td>11/14</td><td>11/16</td><td>4.125 / 6</td></tr>
-                <tr><th scope="row">垂直位置</th><td>13/16</td><td>13/16</td><td>10/16</td><td>6.25 / 10</td></tr>
-                <tr><th scope="row">底框宽度</th><td>16/16</td><td>16/16</td><td>16/16</td><td>8 / 8</td></tr>
+                <tr><th scope="row">常规高亮（15 点）</th><td>15/15</td><td>15/15</td><td>15/15</td><td>21 / 21</td></tr>
+                <tr><th scope="row">下一词开读前 40ms（5 点）</th><td class="low">0/5</td><td class="low">0/5</td><td class="low">0/5</td><td class="low">0 / 7</td></tr>
+                <tr><th scope="row">合计（20 点）</th><td>15/20</td><td>15/20</td><td>15/20</td><td>21 / 28</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note">两端高亮检查各有 14 个适用时间点，合并后共有 16 个。垂直位置有些帧只在其中一端通过。</p>
+          <p class="note">每个采样点 1.4 分，导出与网页预览均须通过。5 次下一词开读前 40ms 检查（18.37s、19.01s、19.65s、20.13s、20.71s）均在双端检测到提前点亮下一词；字幕位置、底框宽度与安全区不再计分。</p>
           <h3>音频与交互</h3>
           <p>交叉淡化通过 0 / 8 个窗口。混响尾音四个窗口和分频闪避三个频段均通过。Go 和 Enter 都能静默跳转，普通及缩放波形均可点击试听。</p>
         </div>
@@ -313,7 +312,7 @@
         </div>
         <div id="panel-regression" class="result-panel" role="tabpanel" aria-labelledby="tab-regression" tabindex="0" hidden>
           <h3>原有功能保留检查</h3>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="六项回归检查">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="八项回归检查">
             <table>
               <thead><tr><th scope="col">检查</th><th scope="col">结果</th></tr></thead>
               <tbody>
@@ -321,6 +320,8 @@
                 <tr><th scope="row">EQ 开关来回切换</th><td class="passed">通过</td></tr>
                 <tr><th scope="row">静音来回切换</th><td class="passed">通过</td></tr>
                 <tr><th scope="row">独奏来回切换</th><td class="passed">通过</td></tr>
+                <tr><th scope="row">实时音频静音生效</th><td class="passed">通过</td></tr>
+                <tr><th scope="row">实时音频独奏生效</th><td class="passed">通过</td></tr>
                 <tr><th scope="row">Reset 后回到零点并暂停</th><td class="passed">通过</td></tr>
                 <tr><th scope="row">竖屏 Logo 可见且居中</th><td class="passed">通过</td></tr>
               </tbody>
@@ -422,8 +423,12 @@
             </tbody>
           </table>
         </div>
-        <h3>两端字幕的垂直位置仍有偏差</h3>
-        <p>导出和预览的字幕底框宽度都达标，垂直位置和词高亮只在部分帧对上。位置检查在两端各通过 13 帧，但落在同一时间点且两端都通过的只有 10 帧。</p>
+        <h3>当前词高亮提前 80ms 点亮下一词</h3>
+        <p>标准解的逐词高亮区间为 <code>[start, end + 0.08]</code>，只在词开读后亮起并保留 80ms 尾拖；Astra 在导出与网页预览两端都写成了对称区间 <code>[start - 0.08, end + 0.08]</code>，导致下一个词尚未开读前 80ms 就被提前点亮。15 个常规高亮采样点双端全部通过（21 / 21），但 5 个下一词开读前 40ms 采样点在导出和预览两端全部失分（0 / 7）。</p>
+        <figure class="chart-figure">
+          <img src="assets/word-onset.png" alt="第二个词 sequence 开始前的导出画面对比：标准解只亮当前词 Verification，Astra R04 提前点亮了下一词 sequence" loading="lazy">
+          <figcaption><span>实际扣分画面对比（采样目标 18.370s · 实际帧 18.385s · 下一词 sequence 开读 18.410s）</span><a href="assets/word-onset.png">查看原图 ↗</a></figcaption>
+        </figure>
       </section>
     </main>
 
