@@ -116,6 +116,9 @@ tbody tr:last-child > * { border-bottom: 0; }
 .sync-btn.sync-primary { background: var(--green); border-color: var(--green); color: #fff; }
 .sync-btn.sync-primary:hover { opacity: 0.92; }
 .sync-btn.is-active { background: var(--pale); border-color: var(--green); color: var(--green); font-weight: 600; }
+.chart-figure { margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); padding: 10px 12px 8px; }
+.chart-figure svg { display: block; width: 100%; height: auto; }
+.chart-figure figcaption { margin-top: 4px; color: var(--muted); font-size: 12.5px; }
 
 .timeline { counter-reset: step; list-style: none; padding: 0; margin: 0; }
 .timeline li { counter-increment: step; display: grid; grid-template-columns: 35px 1fr; gap: 9px; border-bottom: 1px solid var(--line); margin: 0; padding: 13px 0; }
