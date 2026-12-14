@@ -1,0 +1,35 @@
+{
+  "lines": [
+    {
+      "line_index": 1,
+      "valid_text": "千山鸟飞绝万径人踪灭",
+      "air_write_positions": [0, 4, 8],
+      "cross_out_positions": [2]
+    },
+    {
+      "line_index": 2,
+      "valid_text": "孤舟蓑笠翁独钓寒江雪",
+      "air_write_positions": [5],
+      "cross_out_positions": [9]
+    },
+    {
+      "line_index": 3,
+      "valid_text": "白日依山尽黄河入海流",
+      "air_write_positions": [5],
+      "cross_out_positions": [2]
+    },
+    {
+      "line_index": 4,
+      "valid_text": "欲穷千里目更上一层楼",
+      "air_write_positions": [2, 5],
+      "cross_out_positions": [6]
+    },
+    {
+      "line_index": 5,
+      "valid_text": "床前明月光疑是地上霜",
+      "air_write_positions": [2, 5],
+      "cross_out_positions": [4]
+    }
+  ],
+  "full_valid_text": "千山鸟飞绝万径人踪灭孤舟蓑笠翁独钓寒江雪白日依山尽黄河入海流欲穷千里目更上一层楼床前明月光疑是地上霜"
+}

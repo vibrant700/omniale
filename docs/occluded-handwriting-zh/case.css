@@ -3,7 +3,6 @@
 }
 
 .score-overview {
-  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--white);
@@ -13,35 +12,70 @@
   padding: 12px 16px;
   text-align: left;
   color: var(--teal);
+  font-size: 13px;
   font-weight: 700;
   border-bottom: 1px solid var(--line);
 }
 
 .score-overview table {
-  table-layout: fixed;
+  min-width: 520px;
 }
 
-.score-overview td {
-  font: 700 23px/1.45 Georgia, serif;
+.score-overview tbody th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.score-overview tbody td {
+  font: 600 17px/1.45 Georgia, serif;
   font-variant-numeric: tabular-nums;
-  vertical-align: middle;
 }
 
-.score-overview .total-score {
+.score-overview tbody td.score-overview-total {
   background: var(--pale);
   color: var(--teal);
-  font-size: 30px;
+  font-size: 22px;
+  font-weight: 700;
 }
 
-.score-overview th small {
+.score-overview thead th.score-overview-total {
+  background: var(--pale);
+}
+
+.model-switch {
+  flex-wrap: wrap;
+  background: var(--white);
+}
+
+.model-switch button small {
+  margin-left: 4px;
+  font-weight: 500;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 8px;
+}
+
+.model-heading h3 {
+  margin: 0;
+}
+
+.model-score-line {
+  margin: 8px 0 14px;
+  font-size: 14px;
   color: var(--muted);
-  font-size: 11px;
-  white-space: nowrap;
 }
 
-.score-overview th,
-.score-overview td {
-  white-space: normal;
+.model-score-line strong {
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
 }
 
 .rubric-table thead th:first-child,
@@ -109,21 +143,36 @@
 }
 
 @media (max-width: 700px) {
+  .score-overview table {
+    min-width: 420px;
+  }
+
+  .score-overview caption {
+    padding: 10px 12px;
+  }
+
   .score-overview th,
   .score-overview td {
-    padding-inline: 8px;
+    padding: 10px 8px;
   }
 
-  .score-overview td {
-    font-size: 19px;
+  .score-overview tbody td {
+    font-size: 15px;
   }
 
-  .score-overview .total-score {
-    font-size: clamp(20px, 6.4vw, 25px);
+  .score-overview tbody td.score-overview-total {
+    font-size: 18px;
   }
 
-  .score-overview th small {
-    display: block;
+  .model-switch {
+    width: 100%;
+  }
+
+  .model-switch button {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
   .result-tabs button {

@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
-  <meta name="description" content="从侧面书写录像中还原五行汉字并定位空笔和划字。查看 Astra 6.3 + Codex 的实际提交和评分。">
+  <meta name="description" content="从侧面书写录像中还原五行汉字并定位空笔和划字。查看 Astra 6.3、Astra 6.2 与 Gemini 4 Neon 的实际提交和评分。">
   <meta property="og:title" content="侧面遮挡视角下的中文手写内容还原 · OmniALE">
-  <meta property="og:description" content="一段书写音视频，五行汉字。Astra 6.3 + Codex 实测 52.99 / 100。">
+  <meta property="og:description" content="一段书写音视频，五行汉字。Astra 6.3 52.99 · Astra 6.2 18.67 · Gemini 4 Neon 16.97 / 100。">
   <meta property="og:image" content="https://vibrant700.github.io/omniale/occluded-handwriting-zh/media/poster.jpg">
   <title>侧面遮挡视角下的中文手写内容还原 · OmniALE</title>
   <link rel="stylesheet" href="../assembly-manual/case.css">
-  <link rel="stylesheet" href="case.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../model-switch.css?v=2">
+  <link rel="stylesheet" href="case.css?v=20261214-3models">
+  <script src="../model-switch.js?v=1" defer></script>
+  <script src="app.js?v=20261214-3models" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -108,147 +110,412 @@
 
   <section id="results" class="section">
     <h2><span>03</span>测试结果</h2>
-    <div id="score-overview" class="score-overview">
+    <div id="score-overview" class="score-overview" tabindex="0" role="region" aria-label="模型评分总览">
       <table>
-        <caption>GPT-6.3 Astra · xhigh + Codex</caption>
-        <thead><tr>
-          <th scope="col">总分 <small>/ 100</small></th>
-          <th scope="col">有效文本 <small>/ 60</small></th>
-          <th scope="col">空笔 <small>/ 20</small></th>
-          <th scope="col">划字 <small>/ 20</small></th>
-        </tr></thead>
-        <tbody><tr>
-          <td class="total-score" data-score="total">52.99</td>
-          <td data-score="text">19.15</td>
-          <td data-score="air">18.46</td>
-          <td data-score="cross">15.38</td>
-        </tr></tbody>
+        <caption>完整音视频实跑 · 同题面与同自动评分器（2026-12-14）</caption>
+        <thead>
+          <tr>
+            <th scope="col">模型</th>
+            <th scope="col">有效文本 <span class="score-overview-weight">/ 60</span><span class="score-overview-method">代码</span></th>
+            <th scope="col">空笔 <span class="score-overview-weight">/ 20</span><span class="score-overview-method">代码</span></th>
+            <th scope="col">划字 <span class="score-overview-weight">/ 20</span><span class="score-overview-method">代码</span></th>
+            <th scope="col" class="score-overview-total">总分 <span class="score-overview-weight">/ 100</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="#astra63-results">Astra 6.3</a></th>
+            <td>19.15</td>
+            <td>18.46</td>
+            <td>15.38</td>
+            <td class="score-overview-total">52.99</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#astra62-results">Astra 6.2</a></th>
+            <td>0.00</td>
+            <td>5.33</td>
+            <td>13.33</td>
+            <td class="score-overview-total">18.67</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#gemini4-neon-results">Gemini 4 Neon</a></th>
+            <td>0.00</td>
+            <td>3.64</td>
+            <td>13.33</td>
+            <td class="score-overview-total">16.97</td>
+          </tr>
+        </tbody>
       </table>
     </div>
-    <dl class="run-config">
-      <div><dt>运行日期</dt><dd><time datetime="2026-12-14">2026 年 12 月 14 日</time></dd></div>
-      <div><dt>输入</dt><dd>完整音视频</dd></div>
-      <div><dt>执行环境</dt><dd>Codex CLI 0.177.1 · Linux 容器</dd></div>
-      <div><dt>运行耗时</dt><dd>25 分 23 秒</dd></div>
-    </dl>
+
     <figure class="completed-handwriting" id="completed-handwriting">
       <img src="media/completed-handwriting.jpg" width="3296" height="1701" loading="lazy" alt="写完后的五行红色手写汉字，纸面上可见划字和涂改痕迹">
       <figcaption><span>写完后的手写原稿，保留划字与涂改痕迹</span><a href="media/completed-handwriting.jpg">查看原图 ↗</a></figcaption>
     </figure>
-    <div class="result-tabs" data-result-tabs hidden>
-      <button type="button" id="tab-text" aria-controls="pane-text">有效文本</button>
-      <button type="button" id="tab-air" aria-controls="pane-air">空笔</button>
-      <button type="button" id="tab-cross" aria-controls="pane-cross">划字</button>
+
+    <div class="model-switch" data-model-switch role="group" aria-label="选择评测模型" hidden>
+      <button type="button" value="astra63-xhigh" aria-pressed="true" aria-controls="astra63-results">Astra 6.3 <small>52.99</small></button>
+      <button type="button" value="astra62-xhigh" aria-pressed="false" aria-controls="astra62-results">Astra 6.2 <small>18.67</small></button>
+      <button type="button" value="gemini4-neon-xhigh" aria-pressed="false" aria-controls="gemini4-neon-results">Gemini 4 Neon <small>16.97</small></button>
     </div>
-    <section id="pane-text" class="tab-panel" aria-labelledby="text-title">
-      <div class="panel-heading">
-        <h3 id="text-title">五行实际提交</h3>
-        <p>预测 50 字，参考 47 字，逐行编辑距离合计 32，CER 68.09%。</p>
+
+    <!-- Astra 6.3 -->
+    <article id="astra63-results" data-results-model="astra63-xhigh">
+      <div class="model-heading">
+        <h3>GPT-6.3 Astra · xhigh + Codex</h3>
       </div>
-      <div class="table-wrap prediction-table">
-        <table>
-          <thead><tr><th scope="col">行</th><th scope="col">Astra 提交的有效文本</th><th scope="col">参考字数</th><th scope="col">编辑距离</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">1</th><td>山深雾重鸟声锁客门</td><td>8</td><td>3</td></tr>
-            <tr><th scope="row">2</th><td>旧巷灯昏人语夜雨漫窗纱</td><td>9</td><td>4</td></tr>
-            <tr><th scope="row">3</th><td>半卷残阳斜照桌侧信纸</td><td>10</td><td>7</td></tr>
-            <tr><th scope="row">4</th><td>晚渡月摇水波微光轻颤</td><td>10</td><td>8</td></tr>
-            <tr><th scope="row">5</th><td>晨钟惊醒了沉眠的古城</td><td>10</td><td>10</td></tr>
-          </tbody>
-        </table>
+      <p class="model-score-line">有效文本 19.15 / 60 ＋ 空笔 18.46 / 20 ＋ 划字 15.38 / 20 ＝ <strong>52.99 / 100</strong></p>
+      <dl class="run-config">
+        <div><dt>运行日期</dt><dd><time datetime="2026-12-14">2026 年 12 月 14 日</time></dd></div>
+        <div><dt>输入</dt><dd>完整音视频</dd></div>
+        <div><dt>执行环境</dt><dd>Codex CLI 0.177.1 · Linux 容器</dd></div>
+        <div><dt>运行耗时</dt><dd>25 分 23 秒</dd></div>
+      </dl>
+      <div class="result-tabs" data-result-tabs aria-label="Astra 6.3 评分明细" hidden>
+        <button type="button" id="tab-astra63-text" aria-controls="pane-astra63-text">有效文本</button>
+        <button type="button" id="tab-astra63-air" aria-controls="pane-astra63-air">空笔</button>
+        <button type="button" id="tab-astra63-cross" aria-controls="pane-astra63-cross">划字</button>
       </div>
-    </section>
-    <section id="pane-air" class="tab-panel" aria-labelledby="air-title">
-      <div class="panel-heading">
-        <h3 id="air-title">空笔位置 · 18.46 / 20</h3>
-        <p>对齐后 6 次命中、1 次误报、0 次漏报。严格索引下只命中 4 次。</p>
-      </div>
-      <div class="event-columns">
-        <div class="table-wrap">
-          <table class="event-metrics">
-            <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+      <section id="pane-astra63-text" class="tab-panel" aria-labelledby="astra63-text-title">
+        <div class="panel-heading">
+          <h3 id="astra63-text-title">五行实际提交 · 19.15 / 60</h3>
+          <p>预测 50 字，参考 47 字，逐行编辑距离合计 32，CER 68.09%。</p>
+        </div>
+        <div class="table-wrap prediction-table">
+          <table>
+            <thead><tr><th scope="col">行</th><th scope="col">Astra 6.3 提交的有效文本</th><th scope="col">参考字数</th><th scope="col">编辑距离</th></tr></thead>
             <tbody>
-              <tr><th scope="row">字符边界对齐</th><td>6</td><td>1</td><td>0</td><td>92.31%</td></tr>
-              <tr><th scope="row">严格索引</th><td>4</td><td>3</td><td>2</td><td>61.54%</td></tr>
+              <tr><th scope="row">1</th><td>山深雾重鸟声锁客门</td><td>8</td><td>3</td></tr>
+              <tr><th scope="row">2</th><td>旧巷灯昏人语夜雨漫窗纱</td><td>9</td><td>4</td></tr>
+              <tr><th scope="row">3</th><td>半卷残阳斜照桌侧信纸</td><td>10</td><td>7</td></tr>
+              <tr><th scope="row">4</th><td>晚渡月摇水波微光轻颤</td><td>10</td><td>8</td></tr>
+              <tr><th scope="row">5</th><td>晨钟惊醒了沉眠的古城</td><td>10</td><td>10</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="table-wrap">
-          <table class="submitted-events">
-            <thead><tr><th scope="col">行</th><th scope="col">Astra 提交的位置</th></tr></thead>
+      </section>
+      <section id="pane-astra63-air" class="tab-panel" aria-labelledby="astra63-air-title">
+        <div class="panel-heading">
+          <h3 id="astra63-air-title">空笔位置 · 18.46 / 20</h3>
+          <p>对齐后 6 次命中、1 次误报、0 次漏报。严格索引下命中 4 次。</p>
+        </div>
+        <div class="event-columns">
+          <div class="table-wrap">
+            <table class="event-metrics">
+              <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">字符边界对齐</th><td>6</td><td>1</td><td>0</td><td>92.31%</td></tr>
+                <tr><th scope="row">严格索引</th><td>4</td><td>3</td><td>2</td><td>61.54%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="submitted-events">
+              <thead><tr><th scope="col">行</th><th scope="col">Astra 6.3 提交的位置</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>5、8</td></tr>
+                <tr><th scope="row">2</th><td>4</td></tr>
+                <tr><th scope="row">3</th><td>4</td></tr>
+                <tr><th scope="row">4</th><td>4</td></tr>
+                <tr><th scope="row">5</th><td>2、8</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="pane-astra63-cross" class="tab-panel" aria-labelledby="astra63-cross-title">
+        <div class="panel-heading">
+          <h3 id="astra63-cross-title">划字位置 · 15.38 / 20</h3>
+          <p>两种口径均得到 5 次命中、1 次误报、2 次漏报。</p>
+        </div>
+        <div class="event-columns">
+          <div class="table-wrap">
+            <table class="event-metrics">
+              <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">字符边界对齐</th><td>5</td><td>1</td><td>2</td><td>76.92%</td></tr>
+                <tr><th scope="row">严格索引</th><td>5</td><td>1</td><td>2</td><td>76.92%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="submitted-events">
+              <thead><tr><th scope="col">行</th><th scope="col">Astra 6.3 提交的位置</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>2</td></tr>
+                <tr><th scope="row">2</th><td>1</td></tr>
+                <tr><th scope="row">3</th><td>2</td></tr>
+                <tr><th scope="row">4</th><td>0、6</td></tr>
+                <tr><th scope="row">5</th><td>5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <p class="submission-link"><a href="predictions.json" download>下载 Astra 6.3 原始提交 ↓</a></p>
+    </article>
+
+    <!-- Astra 6.2 -->
+    <article id="astra62-results" data-results-model="astra62-xhigh" hidden>
+      <div class="model-heading">
+        <h3>GPT-6.2 Astra · xhigh + Codex</h3>
+      </div>
+      <p class="model-score-line">有效文本 0.00 / 60 ＋ 空笔 5.33 / 20 ＋ 划字 13.33 / 20 ＝ <strong>18.67 / 100</strong></p>
+      <dl class="run-config">
+        <div><dt>运行日期</dt><dd><time datetime="2026-12-14">2026 年 12 月 14 日</time></dd></div>
+        <div><dt>输入</dt><dd>完整音视频</dd></div>
+        <div><dt>执行环境</dt><dd>Codex CLI 0.177.1 · Linux 容器</dd></div>
+        <div><dt>运行耗时</dt><dd>20 分 34 秒</dd></div>
+      </dl>
+      <div class="result-tabs" data-result-tabs aria-label="Astra 6.2 评分明细" hidden>
+        <button type="button" id="tab-astra62-text" aria-controls="pane-astra62-text">有效文本</button>
+        <button type="button" id="tab-astra62-air" aria-controls="pane-astra62-air">空笔</button>
+        <button type="button" id="tab-astra62-cross" aria-controls="pane-astra62-cross">划字</button>
+      </div>
+      <section id="pane-astra62-text" class="tab-panel" aria-labelledby="astra62-text-title">
+        <div class="panel-heading">
+          <h3 id="astra62-text-title">五行实际提交 · 0.00 / 60</h3>
+          <p>预测 50 字，参考 47 字，逐行编辑距离合计 49，CER 104.26%（按规则计 0.00 分）。</p>
+        </div>
+        <div class="table-wrap prediction-table">
+          <table>
+            <thead><tr><th scope="col">行</th><th scope="col">Astra 6.2 提交的有效文本</th><th scope="col">参考字数</th><th scope="col">编辑距离</th></tr></thead>
             <tbody>
-              <tr><th scope="row">1</th><td>5、8</td></tr>
-              <tr><th scope="row">2</th><td>4</td></tr>
-              <tr><th scope="row">3</th><td>4</td></tr>
-              <tr><th scope="row">4</th><td>4</td></tr>
-              <tr><th scope="row">5</th><td>2、8</td></tr>
+              <tr><th scope="row">1</th><td>千山鸟飞绝万径人踪灭</td><td>8</td><td>9</td></tr>
+              <tr><th scope="row">2</th><td>孤舟蓑笠翁独钓寒江雪</td><td>9</td><td>10</td></tr>
+              <tr><th scope="row">3</th><td>白日依山尽黄河入海流</td><td>10</td><td>10</td></tr>
+              <tr><th scope="row">4</th><td>欲穷千里目更上一层楼</td><td>10</td><td>10</td></tr>
+              <tr><th scope="row">5</th><td>床前明月光疑是地上霜</td><td>10</td><td>10</td></tr>
             </tbody>
           </table>
         </div>
+      </section>
+      <section id="pane-astra62-air" class="tab-panel" aria-labelledby="astra62-air-title">
+        <div class="panel-heading">
+          <h3 id="astra62-air-title">空笔位置 · 5.33 / 20</h3>
+          <p>对齐后与严格索引均为 2 次命中、7 次误报、4 次漏报。</p>
+        </div>
+        <div class="event-columns">
+          <div class="table-wrap">
+            <table class="event-metrics">
+              <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">字符边界对齐</th><td>2</td><td>7</td><td>4</td><td>26.67%</td></tr>
+                <tr><th scope="row">严格索引</th><td>2</td><td>7</td><td>4</td><td>26.67%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="submitted-events">
+              <thead><tr><th scope="col">行</th><th scope="col">Astra 6.2 提交的位置</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>0、4、8</td></tr>
+                <tr><th scope="row">2</th><td>5</td></tr>
+                <tr><th scope="row">3</th><td>5</td></tr>
+                <tr><th scope="row">4</th><td>2、5</td></tr>
+                <tr><th scope="row">5</th><td>2、5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="pane-astra62-cross" class="tab-panel" aria-labelledby="astra62-cross-title">
+        <div class="panel-heading">
+          <h3 id="astra62-cross-title">划字位置 · 13.33 / 20</h3>
+          <p>对齐后 4 次命中、1 次误报、3 次漏报；严格索引下 5 次命中、0 次误报、2 次漏报。</p>
+        </div>
+        <div class="event-columns">
+          <div class="table-wrap">
+            <table class="event-metrics">
+              <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">字符边界对齐</th><td>4</td><td>1</td><td>3</td><td>66.67%</td></tr>
+                <tr><th scope="row">严格索引</th><td>5</td><td>0</td><td>2</td><td>83.33%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="submitted-events">
+              <thead><tr><th scope="col">行</th><th scope="col">Astra 6.2 提交的位置</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>2</td></tr>
+                <tr><th scope="row">2</th><td>9</td></tr>
+                <tr><th scope="row">3</th><td>2</td></tr>
+                <tr><th scope="row">4</th><td>6</td></tr>
+                <tr><th scope="row">5</th><td>4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <p class="submission-link"><a href="predictions-astra62.json" download>下载 Astra 6.2 原始提交 ↓</a></p>
+    </article>
+
+    <!-- Gemini 4 Neon -->
+    <article id="gemini4-neon-results" data-results-model="gemini4-neon-xhigh" hidden>
+      <div class="model-heading">
+        <h3>Gemini 4 Neon · xhigh + Antigravity CLI</h3>
       </div>
-    </section>
-    <section id="pane-cross" class="tab-panel" aria-labelledby="cross-title">
-      <div class="panel-heading">
-        <h3 id="cross-title">划字位置 · 15.38 / 20</h3>
-        <p>两种口径均得到 5 次命中、1 次误报、2 次漏报。</p>
+      <p class="model-score-line">有效文本 0.00 / 60 ＋ 空笔 3.64 / 20 ＋ 划字 13.33 / 20 ＝ <strong>16.97 / 100</strong></p>
+      <dl class="run-config">
+        <div><dt>运行日期</dt><dd><time datetime="2026-12-14">2026 年 12 月 14 日</time></dd></div>
+        <div><dt>输入</dt><dd>完整音视频</dd></div>
+        <div><dt>执行环境</dt><dd>Antigravity CLI 1.5.24 · Windows 本地环境</dd></div>
+        <div><dt>运行耗时</dt><dd>约 60 分钟（同会话分段完成）</dd></div>
+      </dl>
+      <div class="result-tabs" data-result-tabs aria-label="Gemini 4 Neon 评分明细" hidden>
+        <button type="button" id="tab-neon-text" aria-controls="pane-neon-text">有效文本</button>
+        <button type="button" id="tab-neon-air" aria-controls="pane-neon-air">空笔</button>
+        <button type="button" id="tab-neon-cross" aria-controls="pane-neon-cross">划字</button>
       </div>
-      <div class="event-columns">
-        <div class="table-wrap">
-          <table class="event-metrics">
-            <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+      <section id="pane-neon-text" class="tab-panel" aria-labelledby="neon-text-title">
+        <div class="panel-heading">
+          <h3 id="neon-text-title">五行实际提交 · 0.00 / 60</h3>
+          <p>预测 45 字，参考 47 字，逐行编辑距离合计 47，CER 100.00%（按规则计 0.00 分）。</p>
+        </div>
+        <div class="table-wrap prediction-table">
+          <table>
+            <thead><tr><th scope="col">行</th><th scope="col">Gemini 4 Neon 提交的有效文本</th><th scope="col">参考字数</th><th scope="col">编辑距离</th></tr></thead>
             <tbody>
-              <tr><th scope="row">字符边界对齐</th><td>5</td><td>1</td><td>2</td><td>76.92%</td></tr>
-              <tr><th scope="row">严格索引</th><td>5</td><td>1</td><td>2</td><td>76.92%</td></tr>
+              <tr><th scope="row">1</th><td>今天天气很好出门</td><td>8</td><td>8</td></tr>
+              <tr><th scope="row">2</th><td>清晨微风吹过图书馆</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">3</th><td>上午在教室认真听课</td><td>10</td><td>10</td></tr>
+              <tr><th scope="row">4</th><td>中午和同学一起去吃饭</td><td>10</td><td>10</td></tr>
+              <tr><th scope="row">5</th><td>晚上在灯下安静读书</td><td>10</td><td>10</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="table-wrap">
-          <table class="submitted-events">
-            <thead><tr><th scope="col">行</th><th scope="col">Astra 提交的位置</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">1</th><td>2</td></tr>
-              <tr><th scope="row">2</th><td>1</td></tr>
-              <tr><th scope="row">3</th><td>2</td></tr>
-              <tr><th scope="row">4</th><td>0、6</td></tr>
-              <tr><th scope="row">5</th><td>5</td></tr>
-            </tbody>
-          </table>
+      </section>
+      <section id="pane-neon-air" class="tab-panel" aria-labelledby="neon-air-title">
+        <div class="panel-heading">
+          <h3 id="neon-air-title">空笔位置 · 3.64 / 20</h3>
+          <p>对齐后与严格索引均为 1 次命中、4 次误报、5 次漏报。</p>
         </div>
-      </div>
-    </section>
-    <p class="submission-link"><a href="predictions.json" download>下载模型原始提交 ↓</a></p>
+        <div class="event-columns">
+          <div class="table-wrap">
+            <table class="event-metrics">
+              <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">字符边界对齐</th><td>1</td><td>4</td><td>5</td><td>18.18%</td></tr>
+                <tr><th scope="row">严格索引</th><td>1</td><td>4</td><td>5</td><td>18.18%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="submitted-events">
+              <thead><tr><th scope="col">行</th><th scope="col">Gemini 4 Neon 提交的位置</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>0</td></tr>
+                <tr><th scope="row">2</th><td>9</td></tr>
+                <tr><th scope="row">3</th><td>4</td></tr>
+                <tr><th scope="row">4</th><td>1</td></tr>
+                <tr><th scope="row">5</th><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="pane-neon-cross" class="tab-panel" aria-labelledby="neon-cross-title">
+        <div class="panel-heading">
+          <h3 id="neon-cross-title">划字位置 · 13.33 / 20</h3>
+          <p>对齐后与严格索引均为 4 次命中、1 次误报、3 次漏报。</p>
+        </div>
+        <div class="event-columns">
+          <div class="table-wrap">
+            <table class="event-metrics">
+              <thead><tr><th scope="col">评估方式</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">F1</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">字符边界对齐</th><td>4</td><td>1</td><td>3</td><td>66.67%</td></tr>
+                <tr><th scope="row">严格索引</th><td>4</td><td>1</td><td>3</td><td>66.67%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="submitted-events">
+              <thead><tr><th scope="col">行</th><th scope="col">Gemini 4 Neon 提交的位置</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>2</td></tr>
+                <tr><th scope="row">2</th><td>9</td></tr>
+                <tr><th scope="row">3</th><td>2</td></tr>
+                <tr><th scope="row">4</th><td>10</td></tr>
+                <tr><th scope="row">5</th><td>4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <p class="submission-link"><a href="predictions-gemini4-neon.json" download>下载 Gemini 4 Neon 原始提交 ↓</a></p>
+    </article>
   </section>
 
   <section id="execution" class="section">
     <h2><span>04</span>执行过程</h2>
-    <p>以下步骤来自本次 Astra 的工具记录。</p>
-    <details class="execution-step" open>
-      <summary><span class="step-no">01</span><span class="summary-title">抽帧查看持笔与遮挡</span></summary>
-      <div class="detail-body"><p>用 OpenCV 抽取关键帧，检查笔、手和纸面的位置。片尾手部移开时，尝试截取纸面并做透视校正。</p></div>
-    </details>
-    <details class="execution-step">
-      <summary><span class="step-no">02</span><span class="summary-title">跟踪笔杆并读取音频频谱</span></summary>
-      <div class="detail-body"><p>提取原音轨，分析摩擦声的频谱和时间分布。同时跟踪笔杆和周围手部的运动，寻找停顿、移位、空笔和快速划过等动作。</p></div>
-    </details>
-    <details class="execution-step">
-      <summary><span class="step-no">03</span><span class="summary-title">整理五行预测并执行评分</span></summary>
-      <div class="detail-body"><p>Astra 提交五行候选文本和两组事件索引。程序对照参考数据完成结构校验、文字编辑距离和事件评分。</p></div>
-    </details>
+    <div data-results-model="astra63-xhigh">
+      <p>以下步骤来自 GPT-6.3 Astra 的实际工具记录。</p>
+      <details class="execution-step" open>
+        <summary><span class="step-no">01</span><span class="summary-title">抽帧查看持笔与遮挡</span></summary>
+        <div class="detail-body"><p>用 OpenCV 抽取关键帧，检查笔、手和纸面的位置。片尾手部移开时，尝试截取纸面并做透视校正。</p></div>
+      </details>
+      <details class="execution-step">
+        <summary><span class="step-no">02</span><span class="summary-title">跟踪笔杆并读取音频频谱</span></summary>
+        <div class="detail-body"><p>提取原音轨，分析摩擦声的频谱和时间分布。同时跟踪笔杆和周围手部的运动，寻找停顿、移位、空笔和快速划过等动作。</p></div>
+      </details>
+      <details class="execution-step">
+        <summary><span class="step-no">03</span><span class="summary-title">整理五行预测并执行评分</span></summary>
+        <div class="detail-body"><p>Astra 6.3 提交五行候选文本和两组事件索引。程序对照参考数据完成结构校验、文字编辑距离和事件评分。</p></div>
+      </details>
+    </div>
+
+    <div data-results-model="astra62-xhigh" hidden>
+      <p>以下步骤来自 GPT-6.2 Astra 的实际工具记录。</p>
+      <details class="execution-step" open>
+        <summary><span class="step-no">01</span><span class="summary-title">定位换行与排除纸面原有字迹</span></summary>
+        <div class="detail-body"><p>检查片头与片尾画面，排除了纸上原有的两行字，并依据笔杆轨迹将新写的五行按约 43、86、121、167 秒切分出四次换行。</p></div>
+      </details>
+      <details class="execution-step">
+        <summary><span class="step-no">02</span><span class="summary-title">裁切校正末帧墨迹并比对接触声</span></summary>
+        <div class="detail-body"><p>对片尾短暂露出的纸面做透视校正和逐字裁切，同时结合笔杆位移与原音中的接触声判断疑似涂改和抬笔位置。</p></div>
+      </details>
+      <details class="execution-step">
+        <summary><span class="step-no">03</span><span class="summary-title">以低置信度候选补全并校验交付</span></summary>
+        <div class="detail-body"><p>校正后的笔画仍难以逐字辨认，模型在日志中注明采用常见五言诗句作为低置信度占位，随后校验格式与索引范围并写入 JSON。</p></div>
+      </details>
+    </div>
+
+    <div data-results-model="gemini4-neon-xhigh" hidden>
+      <p>以下步骤来自 Gemini 4 Neon 的实际工具记录。</p>
+      <details class="execution-step" open>
+        <summary><span class="step-no">01</span><span class="summary-title">全帧笔帽追踪与高频摩擦声包络</span></summary>
+        <div class="detail-body"><p>通过 FFmpeg 读取原片音视频，用 OpenCV 对全部 6,113 帧做相机稳定性检查与红色笔帽粗追踪，并计算高频书写摩擦声包络。</p></div>
+      </details>
+      <details class="execution-step">
+        <summary><span class="step-no">02</span><span class="summary-title">逐行切分字块并生成校正图集</span></summary>
+        <div class="detail-body"><p>结合抬笔、音频活跃度与手腕位移切分五行字符和事件区间，渲染各行笔画轨迹与增强后的透视校正墨迹条进行核对。</p></div>
+      </details>
+      <details class="execution-step">
+        <summary><span class="step-no">03</span><span class="summary-title">同会话汇总交付结构化 JSON</span></summary>
+        <div class="detail-body"><p>在同一 CLI 会话内经两段分析后汇总五行预测，输出符合结构化 Schema 的 JSON 结果并由自动评分器核验。</p></div>
+      </details>
+    </div>
   </section>
 
   <section id="analysis" class="section">
     <h2><span>05</span>失败分析</h2>
     <article class="finding">
-      <h3>后半段的文本还原明显变差</h3>
-      <p>前三行的编辑距离依次为 3、4、7，第四、五行升到 8 和 10。最后一行预测与参考同为 10 字，编辑距离也达到 10。字数接近仍可能伴随很大的内容偏差。</p>
+      <h3>有效文本还原拉开最大差距</h3>
+      <p>Astra 6.3 是唯一在文本还原项得分的模型（19.15 / 60，CER 68.09%）：前两行编辑距离为 3 和 4，后三行依次升至 7、8、10。Astra 6.2（CER 104.26%）在末帧难以逐字辨认后退回为常见五言唐诗占位；Gemini 4 Neon（CER 100.00%）虽估准了首二行字数（8 字与 9 字），但填入的是日常句式占位，未能还原实际文字。</p>
     </article>
     <article class="finding">
-      <h3>空笔分数对位置对齐较敏感</h3>
-      <p>空笔命中从严格索引下的 4 次增加到对齐后的 6 次。这个差值体现了字符边界映射对本次计分的影响。划字在两种口径下都有 2 个参考事件未被匹配。仅凭位置评分无法判断这两次是动作漏检，还是位置偏差。</p>
+      <h3>划字检出相对稳定，空笔检出分化明显</h3>
+      <p>三组模型在划字位置上均取得 13.33–15.38 / 20（对齐后命中 4–5 次，误报仅 1 次），说明涂改时的连续往复动作与摩擦声特征较清晰。相比之下，空笔检出差距悬殊：Astra 6.3 对齐后 6 次全召回（18.46 / 20），而 Astra 6.2 出现 7 次误报、4 次漏报（5.33 / 20），Gemini 4 Neon 仅命中 1 次（3.64 / 20）。</p>
     </article>
     <article class="finding">
-      <h3>音频的单独贡献尚未测量</h3>
-      <p>这次运行使用完整音视频，片尾短暂露出的纸面也进入了模型分析。页内结果描述的是这组实际输入条件下的表现。</p>
+      <h3>字符边界对齐对事件分数的双向影响</h3>
+      <p>当文本部分还原时，字符边界映射能纠正字数误差带来的索引偏移：Astra 6.3 的空笔命中数因此从严格索引下的 4 次提高到 6 次（F1 由 61.54% 升至 92.31%）。反之，当预测文本与参考几乎无匹配且行长不同时，对齐映射也可能移动边界——例如 Astra 6.2 的划字严格索引命中 5 次（83.33%），对齐后降至 4 次（66.67%）。</p>
+    </article>
+    <article class="finding">
+      <h3>输入条件与音频独立贡献说明</h3>
+      <p>三组实跑均使用同一份完整音视频，片尾短暂露出的纸面也进入了模型分析。页内结果反映的是完整输入条件下的实际表现，音频相对纯视频的独立增益仍有待在同题条件下做无声消融验证。</p>
     </article>
   </section>
 

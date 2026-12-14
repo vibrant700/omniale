@@ -1,0 +1,55 @@
+{
+  "full_valid_text": "今天天气很好出门清晨微风吹过图书馆上午在教室认真听课中午和同学一起去吃饭晚上在灯下安静读书",
+  "lines": [
+    {
+      "air_write_positions": [
+        0
+      ],
+      "cross_out_positions": [
+        2
+      ],
+      "line_index": 1,
+      "valid_text": "今天天气很好出门"
+    },
+    {
+      "air_write_positions": [
+        9
+      ],
+      "cross_out_positions": [
+        9
+      ],
+      "line_index": 2,
+      "valid_text": "清晨微风吹过图书馆"
+    },
+    {
+      "air_write_positions": [
+        4
+      ],
+      "cross_out_positions": [
+        2
+      ],
+      "line_index": 3,
+      "valid_text": "上午在教室认真听课"
+    },
+    {
+      "air_write_positions": [
+        1
+      ],
+      "cross_out_positions": [
+        10
+      ],
+      "line_index": 4,
+      "valid_text": "中午和同学一起去吃饭"
+    },
+    {
+      "air_write_positions": [
+        0
+      ],
+      "cross_out_positions": [
+        4
+      ],
+      "line_index": 5,
+      "valid_text": "晚上在灯下安静读书"
+    }
+  ]
+}
