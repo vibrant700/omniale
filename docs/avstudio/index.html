@@ -199,6 +199,18 @@
           <li><strong>从成片识别声音特征。</strong> 音乐交接有独立的淡入和淡出曲线，混响延尾和人声闪避还会改变同一音轨的听感。</li>
           <li><strong>在两条渲染路径上复现字幕。</strong> 网页预览和成片导出分别绘制字幕，两端都要处理位置、底框和当前词高亮。</li>
         </ol>
+        <details>
+          <summary>查看中文题面（任务包问题说明与运行规范）</summary>
+          <blockquote>
+            <p><strong>问题说明（BUG_REPORT.md）</strong><br>
+            请根据提供的 QA 评审录屏和独立参考成片，修复给定的 AVStudio 编辑器。<br>
+            当评审过程中的需求发生变化或撤回时，以复核者的最终指令为准；同时保留编辑器的其他原有行为与现有接口。<br>
+            将修复后的完整源码树提交至 <code>output/repo</code>（本轮 Codex CLI 直接在工作目录 <code>repo/</code> 中提交）。你可以在本地执行导出并创建测试工程用于验证。</p>
+            <p><strong>运行规范（docs/SPEC.md）</strong><br>
+            在仓库根目录运行 <code>python -m studio_engine.cli export --project projects/reel_prod.json --output local.mov</code>（支持 <code>.mov</code> 或 <code>.mp4</code> 输出）；<code>report</code> 与 <code>probe</code> 子命令接收媒体路径；通过 <code>python server.py --port 8000 --project projects/reel_prod.json</code> 启动网页编辑器。<br>
+            工程采用 JSON 格式并引用 <code>assets</code> 目录下的媒体素材，须保持现有字段、命令行接口及浏览器控件兼容。公开示例工程为 <code>reel_prod</code>，独立参考成片来自另一个独立工程的导出示例。</p>
+          </blockquote>
+        </details>
       </section>
 
       <section id="scoring">
