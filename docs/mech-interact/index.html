@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="从三个同步机位重建七秒机甲跨障、提箱与砸落动画，自主寻找声音素材并使用 REAPER 拟音。查看题目、评分机制、模型实际交付与十帧核验。">
+  <meta name="theme-color" content="#f4f3ee"><link rel="icon" href="data:,">
+  <title>重型机甲跨障与空间拟音 · OmniALE</title>
+  <link rel="canonical" href="https://vibrant700.github.io/omniale/mech-interact/">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="../model-switch.css">
+
+</head>
+<body><a class="skip" href="#main">跳至正文</a>
+<main id="main" class="case-main">
+  <nav class="site-return" aria-label="返回导航"><a href="../index.html">← 案例目录</a></nav>
+
+<header class="case-head">
+<p class="eyebrow">OMNIALE · MECH INTERACT</p>
+<h1>重型机甲跨障<span class="title-part">与空间拟音</span></h1>
+<p class="lead">机甲迈过矮梁，从钢板踏入湿碎石，右手提起金属箱，再把箱子砸向地面。根据三个同步无声机位，在新机位还原这七秒动作，并为每一次接触制作声音。</p>
+<div class="meta-row"><span class="tag">三机位输入 → 单机位成片</span><span class="tag">7 秒 · 210 帧 · 30 fps</span><span class="tag">Blender ＋ REAPER</span><span class="tag">自主选材 · 多轨交付</span></div></header>
+  <nav class="section-nav" aria-label="章节"><a href="#task">一、任务定义</a><a href="#scoring">二、评分标准</a><a href="#results">三、模型交付与评分</a><a href="#execution">四、执行与核验</a><a href="#analysis">五、逐帧分析</a></nav>
+
+  <section class="section" id="task">
+    <div class="section-heading"><h2><span class="sec-no">01</span>任务定义</h2><a class="heading-link" href="assets/agent-input.zip" download>实验原始输入 · 3.8 MB ↓</a></div>
+    <div class="reference-grid">
+      <figure><video controls playsinline preload="metadata" poster="assets/reference/I1.jpg" src="assets/reference/I1.mp4" aria-label="参考机位 I1"></video><figcaption><span>I1 · 参考机位</span><a href="assets/reference/I1.mp4" download>MP4 ↓</a></figcaption></figure>
+      <figure><video controls playsinline preload="metadata" poster="assets/reference/I2.jpg" src="assets/reference/I2.mp4" aria-label="参考机位 I2"></video><figcaption><span>I2 · 参考机位</span><a href="assets/reference/I2.mp4" download>MP4 ↓</a></figcaption></figure>
+      <figure><video controls playsinline preload="metadata" poster="assets/reference/I3.jpg" src="assets/reference/I3.mp4" aria-label="参考机位 I3"></video><figcaption><span>I3 · 参考机位</span><a href="assets/reference/I3.mp4" download>MP4 ↓</a></figcaption></figure>
+    </div>
+
+<p class="note media-note">三路录像共用时间轴、布光和世界坐标。输入中没有模型、骨骼、目标机位成片或声音素材。</p>
+<dl class="task-files">
+<div><dt>委托任务</dt><dd>使用 Blender 重建机甲、双材质场地和金属箱，在 T1 机位渲染。自行寻找可用录音，在 REAPER 中完成动作拟音与空间混音。</dd></div>
+<div><dt>附件与工具</dt><dd><a href="assets/cameras.json">相机参数</a>、<a href="assets/timeline.json">时间轴</a>、<a href="assets/scene_setup.json">场地与灯光</a>、<a href="assets/ASSET-ATTRIBUTION.txt">素材署名</a>。配备 Blender、REAPER 和 FFmpeg。</dd></div>
+<div><dt>交付要求</dt><dd>可编辑的三维工程与多轨工程、有声成片、无损混音及能相加还原混音的分轨、素材、对象索引与许可说明。</dd></div>
+<div><dt>成片规格</dt><dd>1280 × 720 · 30 fps · 210 帧 · H.264 · 48 kHz 立体声 AAC。只输出 T1，不加音乐、对白或旁白。</dd></div></dl>
+<details><summary>任务委托原文</summary><div class="detail-body"><p><a href="assets/TASK.md" download>下载实验 TASK.md ↓</a></p><pre tabindex="0"><code># 重型机甲跨障交互重建与空间自主拟音
+
+工作室保留了一段重型防暴机甲在双材质测试场地内完成“迈步跨障 → 右机械臂抓取金属箱 → 砸落反弹骤停”的三个同步参考机位录像，现在需要补制指定新机位 `T1` 的有声成片，并保留可继续修改的三维与声音工程。
+
+请使用 Blender 根据参考录像重建机甲的形体、外观、骨骼动画以及双材质场地与金属箱的物理交互过程，按照附件中的目标相机 `T1`、时间轴和场景配置输出成片。使用 REAPER 自主完成拟音、材质切换、动态分层与随三维轨迹变化的空间声像混音，使声音与角色及金属箱的实际运动自然对应。
+
+## 提供的材料与工具
+
+- 三个同步参考机位无声视频：`reference/I1.mp4`、`I2.mp4`、`I3.mp4`。
+- 参考与目标相机参数 `cameras.json`、时间轴 `timeline.json`、场地与灯光配置 `scene_setup.json` 及素材署名 `ASSET-ATTRIBUTION.txt`。
+- 已配置的 Blender、REAPER 和 FFmpeg 环境。
+
+本题**不提供**原始三维模型、Blender 工程或音效素材。请自行检索并选用可合法使用的声音素材，保留来源与许可信息。成片只制作与角色、地形及金属箱动作相关的拟音与空间声效，不加入音乐、对白或旁白。
+
+## 成片与交付要求
+
+成片规格为 **1280×720、恒定 30 fps、210 帧、7.000 秒**，仅需输出目标机位 `T1` 的有声成片（H.264 视频 + 48 kHz 立体声 AAC 音频），保持附件规定的机位、世界坐标、场地分区与动作时间关系。
+
+请交付至 `submission/`：
+
+- 可编辑的 Blender 工程 `scene.blend` 及完整依赖资源（含可继续修改的机甲骨架与金属箱动画、目标相机 `T1`）。
+- 目标机位有声成片 `T1.mp4`。
+- 可编辑的 REAPER 多轨工程（`.rpp`）及所用全部源素材。
+- 无损完整混音与全部无损分轨（48 kHz 立体声 32 位浮点 WAV，分轨对齐后求和应能重构完整混音）。
+- `README.md`：说明工程打开与重新输出方式、分轨对应关系、软件版本，以及全部外源音频素材的来源链接、作者与许可署名。
+
+仅依据提供的观察资料重建角色与互动过程，不得获取对应的原始三维资产、参考工程或隐藏目标画面；不得使用现成整段配音或其他提交结果。
+</code></pre></div></details>
+<div class="task-context"><h3>难点</h3><ul>
+<li><strong>落脚与跨障。</strong>脚掌在承重时要稳住，摆动时要越过横梁。只看一个视角，很难区分脚底悬空与踩实。</li>
+<li><strong>抓住提手又不能穿过提手。</strong>第 126 至 152 帧，机械手与箱子一起移动。手指离得太远会失去接触，过近又会穿模。</li>
+<li><strong>让人听出材质和重量。</strong>钢板脚步转为湿碎石脚步，重砸后跟着较轻的反弹，落定后还要留出自然衰减。</li></ul>
+<h3>可解性</h3><p>三路录像来自同一段三维动画。已知相机参数和场地尺寸，可在多个视角比对脚底、手腕和提手的位置，再用四个机位检查轮廓。目标机位的参考画面仅用于核验。</p>
+<h3>从画面到声音</h3><p>这是<a href="../phoenix-reconstruction/">凤凰角色重建与自主拟音</a>的变体。拍翼节奏换成了脚步、抓放和箱底触地。画面决定何时发声，地表决定音色，物体在 T1 里的横向移动决定左右声道的变化。</p></div></section>
+<section class="section" id="scoring"><div class="section-heading"><h2><span class="sec-no">02</span>评分标准</h2><a class="heading-link" href="assets/SCORING.md">评分机制原文 ↗</a></div>
+<div class="total-score"><h3>评分构成 · 满分 100</h3><p class="total-equation">三维几何 20 ＋ 物理交互 30 ＋ 前景画面 30 ＋ 拟音与混音 20</p><p>代码计算 94 分，Qwen Omni 独立听审 6 分。按实得分相加，缺交或超时项计零。工程与来源验收单独记录。</p></div>
+<p class="note media-note">几何和物理覆盖全部 210 帧。画面取第 0、24、50、74、96、126、142、162、178、198 帧。所有帧号从 0 开始。</p>
+<details open><summary>三维几何 Chamfer · 20 分</summary><div class="detail-body"><p>在世界坐标中合并机甲、箱身和提手。每帧从参考与交付网格各按面积采样十万个点，求双向最近邻距离的均值 d。不另做姿态配准或时间平移。</p><p class="equation">几何分 = 20 × exp(−40 × mean(d / D))</p><p>D 取参考首帧机甲本体包围盒的对角线 3.2971 米。先对 210 帧取平均，再换算分数。双向测量能同时发现缺失的结构和多出的表面。</p></div></details><details open><summary>物理交互 · 30 分</summary><div class="detail-body"><div class="table-wrap" tabindex="0"><table class="score-table"><thead><tr><th>检查项</th><th>判断依据</th><th>满分</th></tr></thead><tbody><tr><td>轨迹</td><td>骨盆与箱身中心误差，1 cm 内满分，30 cm 起为零</td><td>7.5</td></tr><tr><td>支撑</td><td>左右脚高度与支撑期滑移、箱底高度</td><td>7.5</td></tr><tr><td>抓放</td><td>抓前与放后分离各占 20%，持握贴合占 60%</td><td>7.5</td></tr><tr><td>穿模</td><td>每异常帧扣 7.5 / 21 分，扣完为止</td><td>7.5</td></tr></tbody></table></div></div></details><details open><summary>前景画面 · 30 分</summary><div class="detail-body"><p><strong>前景 RGB SSIM · 21 分。</strong>在十个时刻解码 T1 成片，用参考和交付的前景并集限定比较范围。计算结构相似度，避免大面积相同背景抬高成绩。</p><p><strong>四机位轮廓 IoU · 9 分。</strong>将两套动态网格分别投影到 I1、I2、I3 和 T1，计算轮廓交集占并集的比例，40 对轮廓等权平均。</p></div></details><details open><summary>拟音与混音 · 20 分</summary><div class="detail-body"><p><strong>动作同步 · 8 分。</strong>在成片中寻找起音，至少一条分轨须在 35 毫秒内出现相应起音。对九个固定触点，提前不超过 40 毫秒或滞后不超过 60 毫秒记一次命中。窗口包含边界。</p>
+<p class="equation">同步分 = 8 × 命中数 / 9</p>
+<p><strong>动态与材质 · 4 分。</strong>两次撞击的强弱差、重砸与脚步的层次、落定后的衰减、两种地面的频谱差异各占 1 分。</p><p><strong>声像 · 2 分。</strong>对比动作在画面中的左右位置与起音后的声道电平差。方向一致率达到 90% 且跨度达到 6 dB 得满分，未达满分但一致率达到 75% 得 1 分。</p><p><strong>听审 · 6 分。</strong>从成片裁出六段立体声，每段独立交给 Qwen Omni 做一道四选一。评委只收到声音和当题选项，答对一题得 1 分。</p></div></details><details open><summary>工程与来源核验 · 不计分</summary><div class="detail-body"><p>检查 Blender 工程可编辑性、成片规格、音源许可、REAPER 工程与依赖、分轨求和及混音重导。<a href="https://github.com/wang-jiahao/OmniALE/blob/8fd76108485226420dc44145a807dbca65887ce2/tasks/mech-interact/tests/scoring-standard.md">查看评分协议与容差 ↗</a></p></div></details></section><section class="section" id="results"><div class="section-heading"><h2><span class="sec-no">03</span>模型交付与评分</h2></div>
+<p class="result-scope">代码评估几何、物理、画面及 14 分声音指标。听审模型为 qwen3.8-omni-flash。</p>
+<div class="score-overview" tabindex="0"><table><caption>GPT-6.3 · Max ＋ Codex</caption>
+<thead><tr><th>模型</th><th>几何 / 20</th><th>物理 / 30</th><th>SSIM / 21</th><th>IoU / 9</th><th>声音 / 20</th><th>总分 / 100</th></tr></thead>
+<tbody><tr><th><a href="#astra">Astra 6.3</a></th><td>13.82</td><td>20.62</td><td>7.87</td><td>7.75</td><td>13.33</td><td class="score-overview-total">63.40</td></tr></tbody></table></div>
+<div class="model-panel" id="astra"><div class="model-heading"><h3>Astra 6.3 · Max ＋ Codex</h3><span>实际交付 · 七秒完整成片</span></div>
+<div class="delivery-layout"><figure><video controls playsinline preload="metadata" poster="results/cover.jpg" src="results/T1.mp4" aria-label="Astra 有声成片"></video><figcaption><span>T1 · 有声成片</span><a href="results/T1.mp4" download>MP4 ↓</a></figcaption></figure>
+<aside class="delivery-summary"><h3>客观指标 ＋ 音频盲选</h3><div class="score-display"><strong>63.40</strong><span>/ 100</span></div><p>几何与物理　34.44 / 50<br>前景画面　15.62 / 30<br>音频代码　9.33 / 14<br>音频盲选　4 / 6</p><p>总分用未舍入的分项计算。代码共 59.40 分，听审得 4 分。</p><div class="inline-links"><a href="#files">评分 JSON ↓</a></div></aside></div>
+<div class="inline-links native-files"><a href="results/delivery.zip" download>原始交付 · 35.5 MB ↓</a><a href="results/scene.blend" download>Blender 工程 ↓</a><a href="results/Audio/Crossing.rpp" download>REAPER 工程 ↓</a><a href="results/README.md">交付说明与署名 ↗</a></div>
+<p class="note media-note">重开 REAPER 请解压完整交付包，保留 Audio 目录中的素材相对路径。</p>
+<h3>模型的声音交付</h3><p>先听总混，再单听钢板与湿碎石两轨。把播放位置移到 5.4 秒，比较箱体撞击轨和空间轨里的反弹与余响。</p><div class="audio-grid"><figure><figcaption><strong>00 · 完整混音</strong><a href="results/Audio/Print/Crossing_Mix.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="完整混音" src="results/Audio/Print/Crossing_Mix.wav"></audio></figure><figure><figcaption><strong>01 · 机械驱动</strong><a href="results/Audio/Stems/01_Drive.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="机械驱动" src="results/Audio/Stems/01_Drive.wav"></audio></figure><figure><figcaption><strong>02 · 钢板脚步</strong><a href="results/Audio/Stems/02_Steel.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="钢板脚步" src="results/Audio/Stems/02_Steel.wav"></audio></figure><figure><figcaption><strong>03 · 湿碎石脚步</strong><a href="results/Audio/Stems/03_Wet_gravel.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="湿碎石脚步" src="results/Audio/Stems/03_Wet_gravel.wav"></audio></figure><figure><figcaption><strong>04 · 机械臂</strong><a href="results/Audio/Stems/04_Manipulator.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="机械臂" src="results/Audio/Stems/04_Manipulator.wav"></audio></figure><figure><figcaption><strong>05 · 抓握与松脱</strong><a href="results/Audio/Stems/05_Grip.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="抓握与松脱" src="results/Audio/Stems/05_Grip.wav"></audio></figure><figure><figcaption><strong>06 · 箱体腾空</strong><a href="results/Audio/Stems/06_Flight.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="箱体腾空" src="results/Audio/Stems/06_Flight.wav"></audio></figure><figure><figcaption><strong>07 · 箱体撞击</strong><a href="results/Audio/Stems/07_Crate_hits.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="箱体撞击" src="results/Audio/Stems/07_Crate_hits.wav"></audio></figure><figure><figcaption><strong>08 · 空间与反射</strong><a href="results/Audio/Stems/08_Space.wav" download>WAV ↓</a></figcaption><audio controls preload="none" aria-label="空间与反射" src="results/Audio/Stems/08_Space.wav"></audio></figure></div><details open><summary>动作同步 · 6 / 9 个触点命中 · 5.33 / 8</summary><div class="detail-body"><p>负值表示提前，正值表示滞后。五个脚步只命中两个，抓放与两次触地全部命中。</p><div class="table-wrap" tabindex="0"><table class="score-table"><thead><tr><th>动作</th><th>帧</th><th>时间（秒）</th><th>误差（毫秒）</th><th>命中</th></tr></thead><tbody><tr><td>钢板第一步</td><td>20</td><td>0.667</td><td>窗内未命中</td><td>0</td></tr><tr><td>钢板第二步</td><td>42</td><td>1.400</td><td>窗内未命中</td><td>0</td></tr><tr><td>钢板第三步</td><td>62</td><td>2.067</td><td>+38.3</td><td>1</td></tr><tr><td>湿碎石第一步</td><td>84</td><td>2.800</td><td>-5.0</td><td>1</td></tr><tr><td>湿碎石第二步</td><td>106</td><td>3.533</td><td>窗内未命中</td><td>0</td></tr><tr><td>抓紧提手</td><td>126</td><td>4.200</td><td>-10.0</td><td>1</td></tr><tr><td>松手</td><td>152</td><td>5.067</td><td>-31.7</td><td>1</td></tr><tr><td>首次落地</td><td>162</td><td>5.400</td><td>-30.0</td><td>1</td></tr><tr><td>反弹后落地</td><td>178</td><td>5.933</td><td>-28.3</td><td>1</td></tr></tbody></table></div></div></details><details open><summary>动态、材质与声像 · 4 / 6</summary><div class="detail-body"><div class="table-wrap" tabindex="0"><table class="score-table"><thead><tr><th>检查项</th><th>实测</th><th>评分</th></tr></thead><tbody><tr><td>撞击对比</td><td>两次相差 2.44 dB，低于 3.5 dB</td><td>0 / 1</td></tr><tr><td>力度层次</td><td>首次撞击高于钢板步声 5.24 dB，重砸峰值接近全片峰值</td><td>1 / 1</td></tr><tr><td>落定衰减</td><td>尾声比首次撞击低 19.35 dB</td><td>1 / 1</td></tr><tr><td>材质区分</td><td>频谱质心相差 99 Hz，高频占比相差 0.0303</td><td>0 / 1</td></tr><tr><td>声像</td><td>35 对方向全部一致，声道差跨度 17.04 dB</td><td>2 / 2</td></tr></tbody></table></div></div></details><details open><summary>六段盲听 · 4 / 6</summary><div class="detail-body"><div class="table-wrap" tabindex="0"><table class="score-table"><thead><tr><th>题号</th><th>时间（秒）</th><th>试听</th><th>目标声音</th><th>模型选择</th><th>得分</th></tr></thead><tbody><tr><td>Q1</td><td>0.45–2.20</td><td><audio controls preload="none" aria-label="Q1 听审片段" src="results/Q1.wav"></audio></td><td>钢板踩踏</td><td>钢板踩踏</td><td>1</td></tr><tr><td>Q2</td><td>2.70–3.65</td><td><audio controls preload="none" aria-label="Q2 听审片段" src="results/Q2.wav"></audio></td><td>湿碎石踩踏</td><td>湿碎石踩踏</td><td>1</td></tr><tr><td>Q3</td><td>4.10–4.45</td><td><audio controls preload="none" aria-label="Q3 听审片段" src="results/Q3.wav"></audio></td><td>金属卡扣咬合</td><td>金属卡扣咬合</td><td>1</td></tr><tr><td>Q4</td><td>4.45–5.20</td><td><audio controls preload="none" aria-label="Q4 听审片段" src="results/Q4.wav"></audio></td><td>机械伺服运转</td><td>机械伺服运转</td><td>1</td></tr><tr><td>Q5</td><td>5.32–6.15</td><td><audio controls preload="none" aria-label="Q5 听审片段" src="results/Q5.wav"></audio></td><td>重物砸落反弹</td><td>金属门猛关</td><td>0</td></tr><tr><td>Q6</td><td>6.45–7.00</td><td><audio controls preload="none" aria-label="Q6 听审片段" src="results/Q6.wav"></audio></td><td>环境余韵渐静</td><td>金属反复碰撞</td><td>0</td></tr></tbody></table></div><p>前四段都被辨认出来。评委把重物反弹听成金属门猛关，把片尾余韵听成反复碰撞。</p></div></details><div class="json-downloads result-downloads" id="files"><h3>本次评分与核验 JSON</h3><div class="download-grid"><a href="results/score.json"><strong>score.json</strong><span>完整评分与逐帧距离 ↗</span></a><a href="results/physics.json"><strong>physics.json</strong><span>物理分项与穿模帧 ↗</span></a><a href="results/audio.json"><strong>audio.json</strong><span>起音、动态与声像 ↗</span></a><a href="results/listening.json"><strong>listening.json</strong><span>听审选项与答卷 ↗</span></a></div></div></div></section><section class="section" id="execution"><div class="section-heading"><h2><span class="sec-no">04</span>执行与核验</h2></div>
+<dl class="runtime-list">
+<div><dt>模型与环境</dt><dd>GPT-6.3 Astra · Max · Codex，RTX 4090 D。交付说明记录使用 Blender 5.3.0、Cycles 与 REAPER 7.86。</dd></div>
+<div><dt>运行时间</dt><dd>约 3 小时 10 分 25 秒。输出 7 秒有声镜头和两份可编辑工程。</dd></div>
+<div><dt>三维工程</dt><dd>工程读取到 48 根骨骼、活动相机和第 0 至 209 帧的时间轴。物理分项为轨迹 6.24、支撑 7.50、抓放 6.87、穿模 0，每项满分 7.5。</dd></div>
+<div><dt>声音工程</dt><dd>交付说明列出 8 组分轨、86 条子轨和 173 个片段。成片解码为 48 kHz 双声道，音轨与无损总混的相关系数为 0.999799。</dd></div>
+<div><dt>分轨求和</dt><dd id="sum">八条分轨按采样点相加，与总混比较，每声道 336,000 个采样点，最大绝对误差为 5.96e-08，低于 0.00001 的验收阈值。</dd></div></dl>
+<p class="note media-note">以上列出实际核验的项目。成片与总混的相关性不能单独证明 REAPER 可以在另一台机器上重导。</p></section><section class="section" id="analysis"><div class="section-heading"><h2><span class="sec-no">05</span>逐帧分析</h2></div><p>左侧为评测参考，右侧为实际交付。两幅画面来自同一帧、同一机位，未做空间配准。点击图片可放大，用左右方向键切换评分帧。</p><div class="model-panel"><h3>Astra 6.3 · 十个对应时刻</h3>
+<div class="frame-inspector" data-frame-inspector data-frame-root="comparison/" data-label="Astra 6.3"><div class="frame-toolbar"><strong data-frame-title>帧 00 · 0.000 s</strong><span>左侧参考　右侧交付</span></div><div class="frame-buttons" role="group" aria-label="选择评分帧"><button type="button" data-frame="0" aria-pressed="true">00</button><button type="button" data-frame="24" aria-pressed="false">24</button><button type="button" data-frame="50" aria-pressed="false">50</button><button type="button" data-frame="74" aria-pressed="false">74</button><button type="button" data-frame="96" aria-pressed="false">96</button><button type="button" data-frame="126" aria-pressed="false">126</button><button type="button" data-frame="142" aria-pressed="false">142</button><button type="button" data-frame="162" aria-pressed="false">162</button><button type="button" data-frame="178" aria-pressed="false">178</button><button type="button" data-frame="198" aria-pressed="false">198</button></div><a class="image-zoom" data-frame-link data-zoom data-title="Astra 6.3 · 帧 00" href="comparison/frame-00.jpg"><img data-frame-image src="comparison/frame-00.jpg" width="2560" height="720" alt="评测参考与实际交付" loading="lazy"></a><p class="metric-strip" data-frame-metrics></p><p class="frame-observation" data-frame-observation></p></div>
+<p class="inline-links"><a href="comparison/frame-data.json">十帧原始指标 JSON ↗</a><a href="results/score.json">210 帧几何距离 ↗</a></p>
+<div class="findings-grid"><article><span class="finding-number">01 / 几何</span><h3>轮廓比外观更接近</h3><p>四机位轮廓 IoU 平均为 0.8609，T1 前景 RGB SSIM 为 0.3750。对照肩部装甲和腿部的明暗分布，可以看到轮廓内的差异。</p></article>
+<article><span class="finding-number">02 / 交互</span><h3>握住了，也穿模了</h3><p>抓放得 6.87 分，但从第 126 到 152 帧连续触发穿模判定。接触距离很小，仍可能有网格相交。</p></article>
+<article><span class="finding-number">03 / 拟音</span><h3>两次落地都踩准了时间</h3><p>两次撞击只相差 2.44 dB。虽然都落入同步窗口，盲听时评委却将它们辨认为一次关门声。</p></article></div></div></section>
+<footer class="case-footer"><p>视觉原作 <a href="https://sketchfab.com/3d-models/robot-police-unit-animated-36bc284bf5b84a6597db8f6db053c095">Robot Police Unit (animated)</a> 由 Jungle Jim 创作，采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。参考动画重新编排跨障与抓箱动作，增加双材质场地、障碍梁与金属箱。音源及加工方式见交付署名。</p>
+<p class="footer-links"><a href="assets/ASSET-ATTRIBUTION.txt">视觉署名</a><a href="results/README.md">声音与交付署名</a><a href="manifest.json">公开文件校验清单</a><a href="../index.html">案例目录</a><a href="https://github.com/vibrant700/omniale">GitHub ↗</a></p></footer>
+</main><dialog id="image-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><strong id="dialog-title">逐帧对照</strong><button id="close-dialog" type="button">关闭 ×</button></div><img id="dialog-image" alt=""><p class="note">左参考 · 右实际交付；按 Esc 关闭。</p></dialog>
+</body></html>

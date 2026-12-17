@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "frame_start": 0,
+  "frame_end": 209,
+  "num_frames": 210,
+  "duration_s": 7.0,
+  "timestamp_formula": "t = frame / 30.0",
+  "eval_10_frames": [
+    0,
+    24,
+    50,
+    74,
+    96,
+    126,
+    142,
+    162,
+    178,
+    198
+  ]
+}

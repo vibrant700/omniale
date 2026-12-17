@@ -1,0 +1,6 @@
+Source 3D Asset Attribution:
+- Title: Robot Police Unit (animated)
+- Author: Jungle Jim
+- Source URL: https://sketchfab.com/3d-models/robot-police-unit-animated-36bc284bf5b84a6597db8f6db053c095
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Modifications for benchmark truth: Normalized world orientation (+X travel), added dual-material test environment (steel deck, hazard barrier, wet gravel/puddle zone, metal crate & stand), re-choreographed 7.0s (210-frame, 30fps) interactive barrier step-over, right-arm IK crate grab, lift, slam, and ballistic bounce sequence, and rendered synchronized calibrated camera views.

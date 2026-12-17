@@ -1,0 +1,272 @@
+[
+  {
+    "path": "app.js",
+    "bytes": 3779,
+    "sha256": "d87b25ebcdbf73de5134d4f024fb151035f5af75a539439c12f3e4947d5efd16"
+  },
+  {
+    "path": "assets/agent-input.zip",
+    "bytes": 4012493,
+    "sha256": "c57a503893890bc5e540f7a2e4211b9eca8dd35d48f179167b08e53d36e18567"
+  },
+  {
+    "path": "assets/ASSET-ATTRIBUTION.txt",
+    "bytes": 644,
+    "sha256": "8fef456927eac255cf910e2c0b2a3cbce36f05476b228e9c921d4d8733a21cd9"
+  },
+  {
+    "path": "assets/cameras.json",
+    "bytes": 5960,
+    "sha256": "18836c43fd9c5fd0d1b2e5e1650aee4f010fc612ab8a6599c37d4f4ef45c5f72"
+  },
+  {
+    "path": "assets/reference/I1.jpg",
+    "bytes": 85044,
+    "sha256": "68bef4b41a091d116066841c0d3b178f186976ae0f087dcb4ed2ec10dd84bf12"
+  },
+  {
+    "path": "assets/reference/I1.mp4",
+    "bytes": 1241956,
+    "sha256": "7451f7be362a8a0c9169db0c6c38dfbd53bccf58e58470c6f26465bb8ba9a9dd"
+  },
+  {
+    "path": "assets/reference/I2.jpg",
+    "bytes": 102357,
+    "sha256": "4a66e26ef7ea8ecca4379dab89a612c9cb7a3eb3f5e1befcf6afb2b6aaca60b1"
+  },
+  {
+    "path": "assets/reference/I2.mp4",
+    "bytes": 1339076,
+    "sha256": "834cd650cf0b2376844dd0a4e1d09ffb71d5b3a90ff1c94c83640eebcb5a10c1"
+  },
+  {
+    "path": "assets/reference/I3.jpg",
+    "bytes": 148506,
+    "sha256": "16921b6b9cd5fe2d77ad1a7666c119021ea09c5866aacd33fb156956ba89b571"
+  },
+  {
+    "path": "assets/reference/I3.mp4",
+    "bytes": 1432955,
+    "sha256": "27b080049af70a5d15d75504556ddbcf30c38513b14f4e08ddb56455e6890a24"
+  },
+  {
+    "path": "assets/scene_setup.json",
+    "bytes": 2697,
+    "sha256": "34bf8ce8ac7cc9d4de55bfb6b2de773e3ca981563f0b88e43b99d5b677031225"
+  },
+  {
+    "path": "assets/SCORING.md",
+    "bytes": 6860,
+    "sha256": "9810c556df6cf8c801746bf06c9bfef8fb2f8fdd856dfa9062433c5614800c15"
+  },
+  {
+    "path": "assets/TASK.md",
+    "bytes": 2402,
+    "sha256": "1ba6f4d680897193f40d091824b537bc75719026443991938f39a298cae0dba6"
+  },
+  {
+    "path": "assets/timeline.json",
+    "bytes": 269,
+    "sha256": "54f7319779510c3b2a32c380af085e1ba12189919a1c0e4bdf640b93f5b632f6"
+  },
+  {
+    "path": "case.css",
+    "bytes": 2242,
+    "sha256": "34a00a056c285a89a43408e7c2034306f5a492ad21fd986e8912c2d94308fb72"
+  },
+  {
+    "path": "comparison/frame-00.jpg",
+    "bytes": 194124,
+    "sha256": "02c5c12bb81e9ff97781f7bf2ccdd8d8bde75743f6aa7177444641f000dee760"
+  },
+  {
+    "path": "comparison/frame-126.jpg",
+    "bytes": 181262,
+    "sha256": "10501a29eb462b6c3a135e42590d1311cd679c698f182f746807524f6af8f0de"
+  },
+  {
+    "path": "comparison/frame-142.jpg",
+    "bytes": 181471,
+    "sha256": "8b7fdb3ccb313256c1fa7e5f7fed6990c10cb5d713776ce53997dc6fc96b42c4"
+  },
+  {
+    "path": "comparison/frame-162.jpg",
+    "bytes": 181179,
+    "sha256": "c79aef3bf0640aa4f5330a98fd4a80e522a0ff2737298b92ac34be35192d136e"
+  },
+  {
+    "path": "comparison/frame-178.jpg",
+    "bytes": 179503,
+    "sha256": "74373095a586c89fa7f7d0a19c23a75c11fa0aa309cccb5b4f5bfb421f3fe974"
+  },
+  {
+    "path": "comparison/frame-198.jpg",
+    "bytes": 180391,
+    "sha256": "4d8bb6c99a8a9dbd2fdc1ad2f4c0acb54de4c2c79100ad9d2d5435c50df66758"
+  },
+  {
+    "path": "comparison/frame-24.jpg",
+    "bytes": 191359,
+    "sha256": "b091184205d582a8b77248da6524c553cd0ee5ae80219282e7868eddc5a1e903"
+  },
+  {
+    "path": "comparison/frame-50.jpg",
+    "bytes": 190629,
+    "sha256": "3a9f84655fb2e98a8de79b18b53f1829656c10ad1155de57a9a9d9ab569ca57f"
+  },
+  {
+    "path": "comparison/frame-74.jpg",
+    "bytes": 189814,
+    "sha256": "6a23835a4b908fe87e9e8edb765a8fb980902180e02f8a38eccd54feaf27125f"
+  },
+  {
+    "path": "comparison/frame-96.jpg",
+    "bytes": 186176,
+    "sha256": "5f32a5149ac5ee712dd632f450a1105d2984d36e2987a33f02e1233b5518ee19"
+  },
+  {
+    "path": "comparison/frame-data.json",
+    "bytes": 3380,
+    "sha256": "1d8de72f04132af9fcc1043616768e9959628844e0ea083d3ece0b3bd5105467"
+  },
+  {
+    "path": "index.html",
+    "bytes": 24960,
+    "sha256": "58de940d30ff46f06930a259a467a7f3903508d29f65704693ada1dd3f78a2b1"
+  },
+  {
+    "path": "results/Audio/Crossing.rpp",
+    "bytes": 674808,
+    "sha256": "1d259ac20d46cd392bac43a66562457cdbede4e8cbfc0e14d4b701b940c603e2"
+  },
+  {
+    "path": "results/Audio/Print/Crossing_Mix.wav",
+    "bytes": 2688744,
+    "sha256": "dc94cddf9d31f75d9b68916b54a64f19ce97add5ebf9c038353c8f86615f7f32"
+  },
+  {
+    "path": "results/Audio/Stems/01_Drive.wav",
+    "bytes": 2688744,
+    "sha256": "97ce75d4dfaf4db92bd166b1e066193a9dfa45699c37fb12c7283188fa97f61e"
+  },
+  {
+    "path": "results/Audio/Stems/02_Steel.wav",
+    "bytes": 2688744,
+    "sha256": "20d6106caefe9d82bc164600e8b6a0c559d48ccac4953cd093bcf3d01a3ced7c"
+  },
+  {
+    "path": "results/Audio/Stems/03_Wet_gravel.wav",
+    "bytes": 2688744,
+    "sha256": "fe4f26fe77e002dcd596c15d049687482c3b5893cb0f1ab42e235302c50666e5"
+  },
+  {
+    "path": "results/Audio/Stems/04_Manipulator.wav",
+    "bytes": 2688744,
+    "sha256": "60b4ea12aeec95114ade98b94090f97e88e8b22c8e64c451ed71151c1c80a11e"
+  },
+  {
+    "path": "results/Audio/Stems/05_Grip.wav",
+    "bytes": 2688744,
+    "sha256": "568a098ab7ef09ac24e4ba6ef808e993bf18a4ef7fb26e3723a8b39c81927522"
+  },
+  {
+    "path": "results/Audio/Stems/06_Flight.wav",
+    "bytes": 2688744,
+    "sha256": "d503401a44afadab91c361f39cb4eb8c010ffeb1169a3be93af56f0a0c467037"
+  },
+  {
+    "path": "results/Audio/Stems/07_Crate_hits.wav",
+    "bytes": 2688744,
+    "sha256": "96c975381a4134d236a803967e277e0517b8af656b3ea4d3b8266c7bce00a378"
+  },
+  {
+    "path": "results/Audio/Stems/08_Space.wav",
+    "bytes": 2688744,
+    "sha256": "c5d461d1e21a482fa24878ec3d174e1410d9d0797c8cc371eea00555bd5cf413"
+  },
+  {
+    "path": "results/audio.json",
+    "bytes": 2332,
+    "sha256": "32c5ab70a8d9285ae06ce8d2a5f04bdd9d2041e3f2458f7a216e1b1a40964c45"
+  },
+  {
+    "path": "results/cover.jpg",
+    "bytes": 89625,
+    "sha256": "49932cb46bfd2ffc0b75c784b79d849d0ef89e3386e43f37ba270f2299f04dcc"
+  },
+  {
+    "path": "results/delivery.json",
+    "bytes": 1941,
+    "sha256": "aa314feadbde71b9e14bdf48f30e143477074a3c677e7a689eda511ef9a1af2a"
+  },
+  {
+    "path": "results/delivery.zip",
+    "bytes": 37207556,
+    "sha256": "ac47d5ba79dc3ddce0f6be7a0b65de896f02d9e5dbaae532a1c0218b0a6364d6"
+  },
+  {
+    "path": "results/listening.json",
+    "bytes": 1912,
+    "sha256": "bb26e528247a6aeb2863839214c4ca255146ef21aac6ecb86eee8c6814f301e4"
+  },
+  {
+    "path": "results/physics.json",
+    "bytes": 572,
+    "sha256": "72a943afdac6dfdf4130f130d199aee1b441c7dc44575e7f7a05ba7b19939271"
+  },
+  {
+    "path": "results/Q1.wav",
+    "bytes": 336078,
+    "sha256": "e7d2efd2acafb18b9e4a85ef7c80ef5bc6262c38ee6c0852131e0756603ac378"
+  },
+  {
+    "path": "results/Q2.wav",
+    "bytes": 182478,
+    "sha256": "50d1c07b0932b0800caf0c7e5a7fa7b07893dce28b96f3bd2abca731c3c0316d"
+  },
+  {
+    "path": "results/Q3.wav",
+    "bytes": 67278,
+    "sha256": "d903cca45f98c126328469a0deeb61557c988a4baa4bec6f524904177e819300"
+  },
+  {
+    "path": "results/Q4.wav",
+    "bytes": 144078,
+    "sha256": "a67e0e7122e8a0183049633de196dfa2330515234f7820576e77752f1c9f2d32"
+  },
+  {
+    "path": "results/Q5.wav",
+    "bytes": 159438,
+    "sha256": "14c35945f3f1dd94629c622f303aa0ca080e7773ae12587ecab5486bda08444b"
+  },
+  {
+    "path": "results/Q6.wav",
+    "bytes": 105678,
+    "sha256": "9ab0885053ce0bd7ced4684ef9f5ef3c7bb03de0b1070fc4eff14b28ca3219b2"
+  },
+  {
+    "path": "results/README.md",
+    "bytes": 9151,
+    "sha256": "841f883fc8bebe24825e98e6fc6d7f4af25aeb6745e0c9431bf7f00218366817"
+  },
+  {
+    "path": "results/scene.blend",
+    "bytes": 1912445,
+    "sha256": "c8f3ebd19d894035da1871b4c135262c34b6e2e0e07765565883d7f2ee61f840"
+  },
+  {
+    "path": "results/score.json",
+    "bytes": 20617,
+    "sha256": "0c18ec5d9c5d658eb2f0c9762125ae0a68ccf87c4ce1b09475f70cfa41171371"
+  },
+  {
+    "path": "results/T1.mp4",
+    "bytes": 1727234,
+    "sha256": "681121ff73e471741a22720e90e58ca285aea176d3e7bc50ca5ae383b2738431"
+  },
+  {
+    "path": "style.css",
+    "bytes": 11489,
+    "sha256": "b0a6d6482f01932c46162255403573b5e64addf3d56f1a39b8f2094cc7b9af5c"
+  }
+]

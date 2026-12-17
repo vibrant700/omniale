@@ -1,0 +1,87 @@
+{
+  "scores": {
+    "impact_difference": 0,
+    "impact_hierarchy": 1,
+    "decay": 1,
+    "material": 0,
+    "synchronization": 5.3333,
+    "spatial": 2
+  },
+  "total": 9.3333,
+  "matches": [
+    {
+      "frame": 20,
+      "hit": 0,
+      "error_ms": null
+    },
+    {
+      "frame": 42,
+      "hit": 0,
+      "error_ms": null
+    },
+    {
+      "frame": 62,
+      "hit": 1,
+      "error_ms": 38.333333333333336
+    },
+    {
+      "frame": 84,
+      "hit": 1,
+      "error_ms": -5.0
+    },
+    {
+      "frame": 106,
+      "hit": 0,
+      "error_ms": null
+    },
+    {
+      "frame": 126,
+      "hit": 1,
+      "error_ms": -10.0
+    },
+    {
+      "frame": 152,
+      "hit": 1,
+      "error_ms": -31.666666666666668
+    },
+    {
+      "frame": 162,
+      "hit": 1,
+      "error_ms": -30.0
+    },
+    {
+      "frame": 178,
+      "hit": 1,
+      "error_ms": -28.333333333333332
+    }
+  ],
+  "levels": {
+    "impact_dbfs": [
+      -11.886118008714288,
+      -14.329766488843273
+    ],
+    "tail_dbfs": -31.23178793873787,
+    "peak_dbfs": -11.51927501527558,
+    "slam_dbfs": -13.010704513640043,
+    "step_dbfs": -17.124493689380017,
+    "centroid_delta_hz": 99.00476985477064,
+    "high_band_delta": 0.030325447432633466
+  },
+  "stereo": {
+    "compared": 35,
+    "consistent": 35,
+    "span_db": 17.036157441075744
+  },
+  "movie_sha256": "681121ff73e471741a22720e90e58ca285aea176d3e7bc50ca5ae383b2738431",
+  "track_sha256": "5c923c9eae881372eb471c558c02faa4af5018ca40fc12026d76d99fc6df495f",
+  "stem_sha256": {
+    "Audio/Stems/01_Drive.wav": "97ce75d4dfaf4db92bd166b1e066193a9dfa45699c37fb12c7283188fa97f61e",
+    "Audio/Stems/02_Steel.wav": "20d6106caefe9d82bc164600e8b6a0c559d48ccac4953cd093bcf3d01a3ced7c",
+    "Audio/Stems/03_Wet_gravel.wav": "fe4f26fe77e002dcd596c15d049687482c3b5893cb0f1ab42e235302c50666e5",
+    "Audio/Stems/04_Manipulator.wav": "60b4ea12aeec95114ade98b94090f97e88e8b22c8e64c451ed71151c1c80a11e",
+    "Audio/Stems/05_Grip.wav": "568a098ab7ef09ac24e4ba6ef808e993bf18a4ef7fb26e3723a8b39c81927522",
+    "Audio/Stems/06_Flight.wav": "d503401a44afadab91c361f39cb4eb8c010ffeb1169a3be93af56f0a0c467037",
+    "Audio/Stems/07_Crate_hits.wav": "96c975381a4134d236a803967e277e0517b8af656b3ea4d3b8266c7bce00a378",
+    "Audio/Stems/08_Space.wav": "c5d461d1e21a482fa24878ec3d174e1410d9d0797c8cc371eea00555bd5cf413"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "render_engine": "CYCLES",
+  "view_transform": "AgX",
+  "world_background_rgb": [
+    0.07,
+    0.09,
+    0.12
+  ],
+  "world_strength": 0.85,
+  "ground_plane_z": 0.0,
+  "zones": {
+    "ZoneA_SteelDeck": {
+      "x_range": [
+        -6.5,
+        0.0
+      ],
+      "y_range": [
+        -4.0,
+        4.0
+      ],
+      "material": "industrial ribbed steel deck"
+    },
+    "ZoneB_WetGravel": {
+      "x_range": [
+        0.0,
+        6.5
+      ],
+      "y_range": [
+        -4.0,
+        4.0
+      ],
+      "material": "wet gravel with shallow reflective puddles"
+    },
+    "boundary_x": 0.0
+  },
+  "static_obstacles": {
+    "LowBarrier_Beam": {
+      "center": [
+        -0.45,
+        0.0,
+        0.13
+      ],
+      "size": [
+        0.16,
+        3.2,
+        0.26
+      ]
+    },
+    "CrateStand": {
+      "center": [
+        1.55,
+        -0.77,
+        0.45
+      ],
+      "size": [
+        0.46,
+        0.44,
+        0.9
+      ]
+    },
+    "ZoneBoundary_Strip": {
+      "center": [
+        0,
+        0,
+        -0.0039
+      ],
+      "size": [
+        0.1,
+        8,
+        0.008
+      ]
+    }
+  },
+  "dynamic_prop": {
+    "MetalCrate": {
+      "initial_center": [
+        1.55,
+        -0.77,
+        1.11
+      ],
+      "size": [
+        0.42,
+        0.42,
+        0.42
+      ],
+      "handle_local_m": {
+        "bar": {
+          "center": [
+            0,
+            0,
+            0.39
+          ],
+          "size": [
+            0.032,
+            0.398,
+            0.03
+          ]
+        },
+        "posts": {
+          "centers": [
+            [
+              0,
+              -0.182,
+              0.2925
+            ],
+            [
+              0,
+              0.182,
+              0.2925
+            ]
+          ],
+          "size": [
+            0.036,
+            0.034,
+            0.165
+          ]
+        }
+      }
+    }
+  },
+  "lights": [
+    {
+      "name": "KeyLight",
+      "type": "AREA",
+      "location": [
+        -1.5,
+        -5.5,
+        6.0
+      ],
+      "energy": 950.0,
+      "size": 3.5
+    },
+    {
+      "name": "FillLight",
+      "type": "AREA",
+      "location": [
+        4.5,
+        -3.5,
+        4.0
+      ],
+      "energy": 320.0,
+      "size": 4.0
+    },
+    {
+      "name": "RimLight",
+      "type": "AREA",
+      "location": [
+        0.5,
+        5.5,
+        5.0
+      ],
+      "energy": 500.0,
+      "size": 3.5
+    }
+  ],
+  "render_samples": 32,
+  "adaptive_threshold": 0.03,
+  "max_bounces": 5,
+  "denoising": "OPENIMAGEDENOISE",
+  "render_version": "4.5.3"
+}
