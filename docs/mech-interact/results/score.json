@@ -1,41 +1,119 @@
 {
   "task_id": "mech-interact",
+  "status": "score_complete",
+  "score": 65.27894714836259,
+  "raw_score": 65.27894714836259,
+  "observed_subtotal": 65.27894714836259,
   "max_score": 100,
   "passed": null,
-  "score": 63.396775266647126,
-  "engineering_review": "separate",
-  "components": {
-    "geometry": 13.822948203771869,
-    "physics": 20.617828118284535,
-    "iou": 7.74776735757676,
-    "ssim": 7.87493158701396,
-    "audio": 13.3333
-  },
-  "raw_score": 63.396775266647126,
-  "observed_subtotal": 63.396775266647126,
-  "compliance_multiplier": null,
-  "pending": [],
   "hard_gates": {
     "status": "separate"
   },
+  "engineering_review": "separate",
+  "compliance_multiplier": null,
+  "components": {
+    "geometry": 13.822948203771869,
+    "physics": 22.5,
+    "ssim": 7.87493158701396,
+    "iou": 7.74776735757676,
+    "audio": 13.333300000000001
+  },
+  "pending": [],
+  "points": {
+    "geometry": 13.822948203771869,
+    "physics": 22.5,
+    "ssim": 7.87493158701396,
+    "iou": 7.74776735757676,
+    "material": 0,
+    "synchronization": 5.3333,
+    "impact_difference": 0,
+    "impact_hierarchy": 1,
+    "decay": 1,
+    "spatial": 2,
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 1,
+    "Q4": 1,
+    "Q5": 0,
+    "Q6": 0
+  },
   "error": null,
-  "status": "score_complete",
+  "listening_checks": {
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 1,
+    "Q4": 1,
+    "Q5": 0,
+    "Q6": 0
+  },
   "physics": {
-    "trajectory": 6.244062539791059,
-    "support": 7.5,
-    "grip": 6.873765578493476,
-    "collision": 0.0
+    "trajectory": 5.0,
+    "support": 10.0,
+    "collision": 7.5
+  },
+  "physics_checks": {
+    "trajectory_rmse_m": {
+      "hip": 0.10712583025615813,
+      "box": 0.0030744033024285478
+    },
+    "support_points": [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "penetration_frames": {
+      "left_ground": [],
+      "right_ground": [],
+      "barrier": [],
+      "robot_stand": [],
+      "crate_stand": [],
+      "boundary": [],
+      "grip_handle": [
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152
+      ],
+      "first_impact": [],
+      "rebound": [],
+      "settling": []
+    }
   },
   "audio_checks": {
     "scores": {
+      "material": 0,
+      "synchronization": 5.3333,
       "impact_difference": 0,
       "impact_hierarchy": 1,
       "decay": 1,
-      "material": 0,
-      "synchronization": 5.3333,
       "spatial": 2
     },
-    "total": 9.3333,
+    "total": 9.333300000000001,
     "matches": [
       {
         "frame": 20,
@@ -112,14 +190,6 @@
       "Audio/Stems/07_Crate_hits.wav": "96c975381a4134d236a803967e277e0517b8af656b3ea4d3b8266c7bce00a378",
       "Audio/Stems/08_Space.wav": "c5d461d1e21a482fa24878ec3d174e1410d9d0797c8cc371eea00555bd5cf413"
     }
-  },
-  "listening_checks": {
-    "Q1": 1,
-    "Q2": 1,
-    "Q3": 1,
-    "Q4": 1,
-    "Q5": 0,
-    "Q6": 0
   },
   "motion": {
     "scale_m": 3.297071933746338,

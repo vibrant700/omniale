@@ -56,8 +56,8 @@
   },
   {
     "path": "assets/SCORING.md",
-    "bytes": 6860,
-    "sha256": "9810c556df6cf8c801746bf06c9bfef8fb2f8fdd856dfa9062433c5614800c15"
+    "bytes": 8038,
+    "sha256": "9cdc185723e79f0a76ee57cc0af26e1fb8a0a6b047541e4a6ae58410f0fdd5a8"
   },
   {
     "path": "assets/TASK.md",
@@ -131,8 +131,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 24960,
-    "sha256": "58de940d30ff46f06930a259a467a7f3903508d29f65704693ada1dd3f78a2b1"
+    "bytes": 25642,
+    "sha256": "fd98693df2209079f3c6ba91177a7c3fcb4b95cc711880cc031324fd97ee558c"
   },
   {
     "path": "results/Audio/Crossing.rpp",
@@ -211,8 +211,8 @@
   },
   {
     "path": "results/physics.json",
-    "bytes": 572,
-    "sha256": "72a943afdac6dfdf4130f130d199aee1b441c7dc44575e7f7a05ba7b19939271"
+    "bytes": 1243,
+    "sha256": "21126cb1e60710f99bc05834bc362038872678e59243a2d1c36c6f9598c41093"
   },
   {
     "path": "results/Q1.wav",
@@ -256,8 +256,8 @@
   },
   {
     "path": "results/score.json",
-    "bytes": 20617,
-    "sha256": "0c18ec5d9c5d658eb2f0c9762125ae0a68ccf87c4ce1b09475f70cfa41171371"
+    "bytes": 21772,
+    "sha256": "559860b406ab69a29a1d5f75238d4011c580d6d4cab23fe59438eccbabeffb57"
   },
   {
     "path": "results/T1.mp4",

@@ -1,9 +1,8 @@
 {
   "scores": {
-    "trajectory": 6.244062539791059,
-    "support": 7.5,
-    "grip": 6.873765578493476,
-    "collision": 0.0
+    "trajectory": 5.0,
+    "support": 10.0,
+    "collision": 7.5
   },
   "collision_frames": [
     126,
@@ -44,5 +43,56 @@
       209
     ],
     "fps": 30.0
+  },
+  "trajectory_rmse_m": {
+    "hip": 0.10712583025615813,
+    "box": 0.0030744033024285478
+  },
+  "support_points": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "penetration_frames": {
+    "left_ground": [],
+    "right_ground": [],
+    "barrier": [],
+    "robot_stand": [],
+    "crate_stand": [],
+    "boundary": [],
+    "grip_handle": [
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152
+    ],
+    "first_impact": [],
+    "rebound": [],
+    "settling": []
   }
 }
