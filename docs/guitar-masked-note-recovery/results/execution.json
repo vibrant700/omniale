@@ -3,7 +3,24 @@
   "reasoning_effort": "max",
   "client": "Codex CLI (Docker)",
   "elapsed_sec": 6387.91,
-  "protocol": "Per-note F1, 25 + 50 + 25",
-  "submission_sha256": "712f6b415e4851b1aa1b93c924ac215bde9e8ae1a8be0b0c387dd08fcab66db9",
-  "score_sha256": "f333e3e9528f59f1122df5388e1aa28fb45bf5867c75b7e1c73aeb27cac181ba"
+  "evaluation": {
+    "kind": "historical_rescore",
+    "reference_assisted_alignment": true,
+    "independent_run_on_current_task": false,
+    "input_notes": 90,
+    "predicted_groups": 65,
+    "scored_groups": 63,
+    "excess_groups_by_segment": {
+      "E2": 1,
+      "E4": 1
+    },
+    "description": "历史预测按相邻起音间隔小于 100 ms 分组。按参考起音辅助对齐编号，E2 和 E4 各排除一组。对齐后按固定编号独立计分。"
+  },
+  "weights": {
+    "onset": 20,
+    "single_pitch": 30,
+    "multi_pitch": 50
+  },
+  "original_notes_sha256": "712f6b415e4851b1aa1b93c924ac215bde9e8ae1a8be0b0c387dd08fcab66db9",
+  "score_sha256": "a853a97cc400fd570ca22b4dab63bfefb228c41d8dbe028cee223dc5b7f732c3"
 }

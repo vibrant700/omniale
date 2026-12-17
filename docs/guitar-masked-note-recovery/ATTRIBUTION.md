@@ -10,6 +10,6 @@
 
 Xavier Riley、Zixun Guo、Drew Edwards、Simon Dixon 发布的 [GAPS (Guitar-Aligned Performance Scores) Dataset, v2](https://doi.org/10.5281/zenodo.17152440) 提供演奏标注，采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。评测取五个指定区间的新起音，按相邻起音间隔短于 100 ms 分组并去重音高。衍生标注沿用相同许可。页面仅列出区间、空白事件编号和评测统计。
 
-## 逐音实验
+## 模型预测与历史回算
 
-逐音预测来自 Astra 6.3 在 Codex 中提交的 `reconstructed_notes.json`。五个 MP3 由预测音高、起音和止音合成，未使用演奏录音采样。分数由程序计算。试听、音高图和逐段解读用于说明模型交付。
+逐音预测来自 Astra 6.3 在 Codex 中提交的 `reconstructed_notes.json`。五个 MP3 由预测音高、起音和止音合成，未使用演奏录音采样。回算借助参考起音将预测对齐到 63 个编号，程序分别计算起音、单音与多音得分。试听、音高图和逐段解读用于说明模型交付。

@@ -92,23 +92,23 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 1482,
-      "sha256": "df3534fd4a3b766a41028e51ac9b10666ba6a6f8d482f588166096205aff1c75"
+      "bytes": 1582,
+      "sha256": "dd292036cfc455582fdcbabea2c28b788aaea08d5b6f9abf6560df5a072b2325"
     },
     {
       "path": "guitar.css",
-      "bytes": 6240,
-      "sha256": "50bd7ca40d7a17fb13e54cf2d062a5d44e64a50d97e809e302ef81a0cf2d4da7"
+      "bytes": 6324,
+      "sha256": "3fc78189a9299978d6912f28d40b68992e66d96495ba97572b9b75ea10982a38"
     },
     {
       "path": "guitar.js",
-      "bytes": 10407,
-      "sha256": "e470e9a408c1061e1b0c8d8b1c46f79e6a3d2898df99a310e54fada8b42760dd"
+      "bytes": 10292,
+      "sha256": "1361815bdb313660be8597ab545aca38e207ac12596a4ee94245bf52609261b2"
     },
     {
       "path": "index.html",
-      "bytes": 32619,
-      "sha256": "b8de60203a8827474fc60a0cca44a1031d7b6f345a3c063dadc95278a180abf8"
+      "bytes": 31822,
+      "sha256": "3e2be2fc97599a2928978efd0c8e2a7695ea937ad7eb397bd01fa6291ac3c81b"
     },
     {
       "path": "results/E1.mp3",
@@ -137,8 +137,8 @@
     },
     {
       "path": "results/execution.json",
-      "bytes": 340,
-      "sha256": "d6a98d97a13d5d367dc81a9798a63869465bc4dacf560ea8c404a5d4cc4a0a8c"
+      "bytes": 856,
+      "sha256": "b8e6669e3933db3d7456f0ce2161546d80a733a0ba310c41bdc5978d5984391a"
     },
     {
       "path": "results/reconstructed_notes.json",
@@ -147,13 +147,13 @@
     },
     {
       "path": "results/score.json",
-      "bytes": 3574,
-      "sha256": "f333e3e9528f59f1122df5388e1aa28fb45bf5867c75b7e1c73aeb27cac181ba"
+      "bytes": 2140,
+      "sha256": "a853a97cc400fd570ca22b4dab63bfefb228c41d8dbe028cee223dc5b7f732c3"
     },
     {
       "path": "results/task.md",
-      "bytes": 1967,
-      "sha256": "248f1647f690959d2695dbe20ad5f7a9b99ea81dac9fad2c777296fdfb69d31e"
+      "bytes": 1365,
+      "sha256": "63384e0dc8861a7091198f41088cb3a242579186a4bd38d3bcf731c8aadcd24a"
     }
   ]
 }

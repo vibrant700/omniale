@@ -1,170 +1,109 @@
 {
-  "total_score": 57.1,
-  "points": {
-    "onset_f1": 21.58,
-    "onset_pitch_f1": 28.96,
-    "onset_offset_pitch_f1": 6.56
+  "task_id": "guitar-masked-note-recovery",
+  "evaluation": {
+    "kind": "historical_rescore",
+    "reference_assisted_alignment": true,
+    "independent_run_on_current_task": false,
+    "input_notes": 90,
+    "predicted_groups": 65,
+    "scored_groups": 63,
+    "excess_groups_by_segment": {
+      "E2": 1,
+      "E4": 1
+    },
+    "description": "历史预测按相邻起音间隔小于 100 ms 分组。按参考起音辅助对齐编号，E2 和 E4 各排除一组。对齐后按固定编号独立计分。"
   },
-  "weights": {
-    "onset_f1": 25.0,
-    "onset_pitch_f1": 50.0,
-    "onset_offset_pitch_f1": 25.0
-  },
-  "overall": {
+  "max_score": 100,
+  "score": 43.627152988855116,
+  "components": {
     "onset": {
-      "precision": 0.8778,
-      "recall": 0.8495,
-      "f1": 0.8634,
-      "matched": 79,
-      "n_ref": 93,
-      "n_est": 90
+      "correct": 57,
+      "total": 63,
+      "max_score": 20,
+      "score": 18.095238095238095
     },
-    "onset_pitch": {
-      "precision": 0.5889,
-      "recall": 0.5699,
-      "f1": 0.5792,
-      "matched": 53,
-      "n_ref": 93,
-      "n_est": 90
+    "single_pitch": {
+      "correct": 40,
+      "total": 47,
+      "max_score": 30,
+      "score": 25.53191489361702
     },
-    "onset_offset_pitch": {
-      "precision": 0.2667,
-      "recall": 0.2581,
-      "f1": 0.2623,
-      "matched": 24,
-      "n_ref": 93,
-      "n_est": 90
+    "multi_pitch": {
+      "correct": 0,
+      "total": 16,
+      "max_score": 50,
+      "score": 0.0
     }
   },
   "per_segment": {
     "E1": {
       "onset": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "matched": 22,
-        "n_ref": 22,
-        "n_est": 22
+        "correct": 14,
+        "total": 14
       },
-      "onset_pitch": {
-        "precision": 0.5,
-        "recall": 0.5,
-        "f1": 0.5,
-        "matched": 11,
-        "n_ref": 22,
-        "n_est": 22
+      "single_pitch": {
+        "correct": 10,
+        "total": 10
       },
-      "onset_offset_pitch": {
-        "precision": 0.2727,
-        "recall": 0.2727,
-        "f1": 0.2727,
-        "matched": 6,
-        "n_ref": 22,
-        "n_est": 22
+      "multi_pitch": {
+        "correct": 0,
+        "total": 4
       }
     },
     "E2": {
       "onset": {
-        "precision": 0.8824,
-        "recall": 0.8333,
-        "f1": 0.8571,
-        "matched": 15,
-        "n_ref": 18,
-        "n_est": 17
+        "correct": 12,
+        "total": 13
       },
-      "onset_pitch": {
-        "precision": 0.7059,
-        "recall": 0.6667,
-        "f1": 0.6857,
-        "matched": 12,
-        "n_ref": 18,
-        "n_est": 17
+      "single_pitch": {
+        "correct": 9,
+        "total": 11
       },
-      "onset_offset_pitch": {
-        "precision": 0.1765,
-        "recall": 0.1667,
-        "f1": 0.1714,
-        "matched": 3,
-        "n_ref": 18,
-        "n_est": 17
+      "multi_pitch": {
+        "correct": 0,
+        "total": 2
       }
     },
     "E3": {
       "onset": {
-        "precision": 0.8824,
-        "recall": 0.8333,
-        "f1": 0.8571,
-        "matched": 15,
-        "n_ref": 18,
-        "n_est": 17
+        "correct": 13,
+        "total": 14
       },
-      "onset_pitch": {
-        "precision": 0.6471,
-        "recall": 0.6111,
-        "f1": 0.6286,
-        "matched": 11,
-        "n_ref": 18,
-        "n_est": 17
+      "single_pitch": {
+        "correct": 7,
+        "total": 10
       },
-      "onset_offset_pitch": {
-        "precision": 0.2353,
-        "recall": 0.2222,
-        "f1": 0.2286,
-        "matched": 4,
-        "n_ref": 18,
-        "n_est": 17
+      "multi_pitch": {
+        "correct": 0,
+        "total": 4
       }
     },
     "E4": {
       "onset": {
-        "precision": 0.5882,
-        "recall": 0.5556,
-        "f1": 0.5714,
-        "matched": 10,
-        "n_ref": 18,
-        "n_est": 17
+        "correct": 9,
+        "total": 13
       },
-      "onset_pitch": {
-        "precision": 0.4118,
-        "recall": 0.3889,
-        "f1": 0.4,
-        "matched": 7,
-        "n_ref": 18,
-        "n_est": 17
+      "single_pitch": {
+        "correct": 9,
+        "total": 11
       },
-      "onset_offset_pitch": {
-        "precision": 0.1176,
-        "recall": 0.1111,
-        "f1": 0.1143,
-        "matched": 2,
-        "n_ref": 18,
-        "n_est": 17
+      "multi_pitch": {
+        "correct": 0,
+        "total": 2
       }
     },
     "E5": {
       "onset": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "matched": 17,
-        "n_ref": 17,
-        "n_est": 17
+        "correct": 9,
+        "total": 9
       },
-      "onset_pitch": {
-        "precision": 0.7059,
-        "recall": 0.7059,
-        "f1": 0.7059,
-        "matched": 12,
-        "n_ref": 17,
-        "n_est": 17
+      "single_pitch": {
+        "correct": 5,
+        "total": 5
       },
-      "onset_offset_pitch": {
-        "precision": 0.5294,
-        "recall": 0.5294,
-        "f1": 0.5294,
-        "matched": 9,
-        "n_ref": 17,
-        "n_est": 17
+      "multi_pitch": {
+        "correct": 0,
+        "total": 4
       }
     }
   }

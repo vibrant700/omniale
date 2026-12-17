@@ -102,11 +102,11 @@ for (const range of ranges) range.oninput = calculate;
 calculate();
 
 const descriptions = {
-  E1: '22 个起音全部匹配，其中 11 个音高也正确。看 24.695 秒处，模型同时写了 MIDI 58、60、67。找准拨弦时刻后，还要判断这一拍究竟弹响了几个音。',
-  E2: '模型写了 17 个音，参考有 18 个音。15 个起音匹配，其中 12 个音高也正确，3 个同时满足止音条件。',
-  E3: 'E3 与 E2 的起音匹配数相同，都是 15 个。这里有 11 个匹配音高，最终满足全部条件的有 4 个。',
-  E4: '五段中起音 F1 最低。17 个预测里有 10 个匹配起音，7 个同时匹配音高，2 个还满足止音条件。可以回看左手换把和右手拨弦是否落在同一帧。',
-  E5: '17 个预测全部匹配起音，12 个还匹配了音高，9 个同时满足止音条件。三项联合 F1 在五段中最高。'
+  E1: '14 组起音和 10 组单音全部正确。4 组多音都存在音高差异，即使起音正确也拿不到多音分。',
+  E2: '原始预测合并后有 14 组，借助参考起音对齐后保留 13 组。12 组起音正确，11 组单音中有 9 组正确，2 组多音均未完整匹配。',
+  E3: '起音只有 1 组超出容差。单音有 3 组音高错误，4 组多音均未完整匹配。起音和音高分别得分。',
+  E4: '原始预测合并后有 14 组，借助参考起音对齐后保留 13 组。与 E2 相比，单音正确数相同，起音少对了 3 组。',
+  E5: '9 组起音都在容差内，5 组单音也都正确。不过 4 组多音没有一组完整匹配所有音高。'
 };
 const pitches = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const pitchName = midi => pitches[midi%12]+(Math.floor(midi/12)-1);
@@ -202,12 +202,13 @@ function showRoll(s) {
   const stats=dataset.scores[s.id];
   const notes=dataset.notes.filter(n=>n.segment_id===s.id);
   $('#segment-name').textContent=s.id+' · '+s.start_sec.toFixed(2)+' – '+s.end_sec.toFixed(2)+' 秒';
-  $('#segment-count').textContent='模型提交 '+notes.length+' 个音符';
+  $('#segment-count').textContent='原始预测 '+notes.length+' 个音符 · 回算 '+s.count+' 组';
   $('#observation').textContent=descriptions[s.id];
-  const rates={onset:stats.onset.f1,pitch:stats.onset_pitch.f1,full:stats.onset_offset_pitch.f1};
-  for (const [key,rate] of Object.entries(rates)) {
-    $('#f-'+key).textContent=(100*rate).toFixed(2)+'%';
-    $('#m-'+key).value=rate;
+  for (const [key,{correct,total}] of Object.entries(stats)) {
+    $('#hit-'+key).textContent=correct+' / '+total;
+    const meter=$('#m-'+key);
+    meter.max=total;
+    meter.value=correct;
   }
   const rows=notes.map(n=>{
     const tr=document.createElement('tr');
