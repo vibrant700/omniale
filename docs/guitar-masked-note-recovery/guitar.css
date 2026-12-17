@@ -1,0 +1,96 @@
+/* Typography, sections and tables use the Phoenix case's shared styles. */
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.clip-picker,.controls,.transport,.clock,.axis,.audio-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.clip-picker,.controls,.axis,.audio-line{justify-content:space-between}
+.clip-picker{margin:0 0 14px}
+.clip-picker .frame-buttons{margin:0}
+.clip-picker p,.clock,.axis,.f1-grid,.calculator{font-variant-numeric:tabular-nums}
+.clip-picker p{color:var(--accent);font-size:14px}
+.frame-buttons button{min-width:52px;min-height:36px;font-size:14px}
+.views{display:grid;grid-template-columns:1.244444fr 1fr 1fr;gap:18px}
+.views figure{min-width:0}
+.views video,.views canvas{display:block;width:100%;height:auto;border-radius:5px;background:#18231d}
+.views video{aspect-ratio:56/45}
+.views canvas{aspect-ratio:1}
+.controls{margin:18px 0 8px}
+.transport{gap:7px}
+.transport button,select{font:inherit;color:var(--accent);font-size:13px;padding:5px 11px;border:1px solid #c6d2cb;border-radius:4px;background:var(--paper);cursor:pointer;line-height:1.7;min-height:35px}
+.transport button:hover,.rate select:hover{border-color:var(--accent);background:var(--pale)}
+select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.clock{font-size:13px;color:var(--muted)}
+.clock output{font:15px/1.6 Consolas,monospace;color:var(--ink)}
+.clock span[data-gap=yes]{color:var(--accent);font-weight:600}
+.strip{position:relative;height:32px;--begin:18%;--width:63%;--at:0%}
+.strip:before,.mask-band{content:"";position:absolute;height:10px;top:11px;border-radius:2px}
+.strip:before{background:#d5ddd8;inset-inline:0}
+.mask-band{left:var(--begin);width:var(--width);background:var(--accent)}
+.cursor{position:absolute;left:var(--at);transform:translateX(-50%);top:6px;height:20px;width:4px;border-radius:5px;background:var(--ink);box-shadow:0 0 0 1.5px var(--paper)}
+.strip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.strip:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.axis{font-size:12px;color:var(--muted);margin-top:-2px}
+.axis .mask-label{color:var(--accent);font-weight:500}
+.calculator{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:30px;align-items:center;margin:18px 0}
+.calculator .score-display{justify-content:center}
+.calculator label{display:grid;grid-template-columns:65px minmax(50px,1fr) 66px;align-items:center;gap:14px;font-size:14px;min-height:38px}
+.calculator output{color:var(--accent);text-align:right;font-family:Consolas,monospace}
+input[type=range]{accent-color:var(--accent);cursor:pointer;min-width:0;width:100%;margin:0}
+.result-table{margin-top:0}
+.delivery-layout>div{min-width:0}
+.sync{display:grid;grid-template-columns:minmax(0,323.56px) minmax(0,1fr);gap:12px}
+.sync video{display:block;width:100%;height:260px;background:#193339;object-fit:cover;border-radius:4px}
+.roll{position:relative;border-radius:4px;overflow:hidden;background:#193339}
+.roll svg{display:block;width:100%;height:260px;font:12px Consolas,monospace}
+.roll .tone{fill:#8ccabc}
+.roll .tone.low{fill:#e5ba71}
+.roll .tone.active{fill:white}
+.roll line.beat{stroke:#375056;stroke-width:1}
+.roll text{fill:#c4d7d3}
+.roll .marker{stroke:#fff8dc;stroke-width:2}
+.audio-line{margin:14px 0 20px}
+.audio-line audio{height:40px;max-width:100%;width:min(540px,100%)}
+.f1-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:18px}
+.f1-grid>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 7px}
+.f1-grid span{color:#52696c;font-size:13px}
+.f1-grid strong{color:var(--accent);font:22px/1.5 Georgia,serif}
+meter{display:block;grid-column:1/-1;width:100%;height:10px;background:transparent;border:none}
+meter::-webkit-meter-bar{border:0;background:var(--pale)}
+meter::-webkit-meter-optimum-value{background:var(--accent)}
+meter::-moz-meter-bar{background:var(--accent)}
+.frame-observation{min-height:0}
+.frame-inspector details{margin-top:17px}
+.segment-scores tr[aria-current=true]{background:var(--pale)}
+.segment-scores button{padding:1px 5px;color:var(--accent);border:0;background:none;text-decoration:underline;text-underline-offset:3px;font:inherit}
+.roll-key{display:flex;gap:6px 16px;flex-wrap:wrap;margin:8px 0;font-size:12px;color:var(--muted)}
+.roll-key span:before{content:"";display:inline-block;width:12px;height:7px;margin-right:6px;background:#448879;border-radius:1px;vertical-align:1px}
+.roll-key span:first-child:before{background:#cc983f}
+@media(max-width:930px){
+  .sync{grid-template-columns:1fr;gap:8px}
+  .sync video{width:100%;height:auto;aspect-ratio:56/45;max-height:280px;object-fit:contain}
+}
+@media(max-width:760px){
+  .views{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .performance{grid-column:1/-1}
+  .views .performance video{max-height:46vh}
+  .views .detail-view figcaption>span+span{display:none}
+  .clip-picker p{font-size:13px}
+  .clip-picker .frame-buttons,.frame-inspector .frame-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+  .clip-picker button,.frame-inspector .frame-buttons button{min-height:40px}
+  .transport{display:grid;grid-template-columns:1fr 1fr 1.18fr 1.25fr;gap:5px;width:100%}
+  .transport button,select{font-size:12px;padding:5px 2px;min-height:39px;min-width:0;white-space:nowrap}
+  .rate select{width:100%;height:39px}
+  .clock{width:100%;justify-content:space-between}
+  .calculator{grid-template-columns:1fr;gap:8px}
+  .calculator .score-display{flex-direction:row;align-items:baseline;gap:6px}
+  .calculator label{gap:8px}
+  .frame-inspector .frame-toolbar{gap:0}
+  .f1-grid{gap:12px}
+  .f1-grid>div{display:flex;flex-direction:column;justify-content:space-between;gap:3px}
+  .f1-grid strong{font-size:19px}
+  .f1-grid span{font-size:12px;min-height:41px;line-height:1.65}
+  .segment-scores{min-width:470px}
+  .roll svg{height:225px}
+  .audio-line audio{width:100%}
+  .task-files div a,.case-footer a{display:inline-block}
+}
+@media(max-width:360px){.frame-buttons button{min-width:35px}.transport{grid-template-columns:1fr 1fr}.f1-grid{gap:6px}.f1-grid strong{font-size:16px}}

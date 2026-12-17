@@ -1,0 +1,36 @@
+{
+  "sample_rate": 48000,
+  "duration_sec": 124.97,
+  "segments": [
+    {
+      "id": "E1",
+      "start_sec": 24.34,
+      "end_sec": 28.76,
+      "duration_sec": 4.42
+    },
+    {
+      "id": "E2",
+      "start_sec": 37.76,
+      "end_sec": 42.19,
+      "duration_sec": 4.43
+    },
+    {
+      "id": "E3",
+      "start_sec": 60,
+      "end_sec": 64.46,
+      "duration_sec": 4.46
+    },
+    {
+      "id": "E4",
+      "start_sec": 73.59,
+      "end_sec": 78.05,
+      "duration_sec": 4.46
+    },
+    {
+      "id": "E5",
+      "start_sec": 101.34,
+      "end_sec": 106.08,
+      "duration_sec": 4.74
+    }
+  ]
+}

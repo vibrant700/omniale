@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guitar event transcription",
+  "type": "object",
+  "required": [
+    "events"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "type": "array",
+      "minItems": 63,
+      "maxItems": 63,
+      "description": "Use every template ID exactly once. The evaluator checks unique IDs across rows.",
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "start_sec",
+          "pitches"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "enum": [
+              "E1_01",
+              "E1_02",
+              "E1_03",
+              "E1_04",
+              "E1_05",
+              "E1_06",
+              "E1_07",
+              "E1_08",
+              "E1_09",
+              "E1_10",
+              "E1_11",
+              "E1_12",
+              "E1_13",
+              "E1_14",
+              "E2_01",
+              "E2_02",
+              "E2_03",
+              "E2_04",
+              "E2_05",
+              "E2_06",
+              "E2_07",
+              "E2_08",
+              "E2_09",
+              "E2_10",
+              "E2_11",
+              "E2_12",
+              "E2_13",
+              "E3_01",
+              "E3_02",
+              "E3_03",
+              "E3_04",
+              "E3_05",
+              "E3_06",
+              "E3_07",
+              "E3_08",
+              "E3_09",
+              "E3_10",
+              "E3_11",
+              "E3_12",
+              "E3_13",
+              "E3_14",
+              "E4_01",
+              "E4_02",
+              "E4_03",
+              "E4_04",
+              "E4_05",
+              "E4_06",
+              "E4_07",
+              "E4_08",
+              "E4_09",
+              "E4_10",
+              "E4_11",
+              "E4_12",
+              "E4_13",
+              "E5_01",
+              "E5_02",
+              "E5_03",
+              "E5_04",
+              "E5_05",
+              "E5_06",
+              "E5_07",
+              "E5_08",
+              "E5_09"
+            ]
+          },
+          "start_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 124.97
+          },
+          "pitches": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            }
+          }
+        }
+      }
+    }
+  }
+}

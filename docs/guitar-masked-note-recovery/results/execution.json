@@ -1,0 +1,9 @@
+{
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "max",
+  "client": "Codex CLI (Docker)",
+  "elapsed_sec": 6387.91,
+  "protocol": "Per-note F1, 25 + 50 + 25",
+  "submission_sha256": "712f6b415e4851b1aa1b93c924ac215bde9e8ae1a8be0b0c387dd08fcab66db9",
+  "score_sha256": "f333e3e9528f59f1122df5388e1aa28fb45bf5867c75b7e1c73aeb27cac181ba"
+}

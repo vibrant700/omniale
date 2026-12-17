@@ -1,0 +1,171 @@
+{
+  "total_score": 57.1,
+  "points": {
+    "onset_f1": 21.58,
+    "onset_pitch_f1": 28.96,
+    "onset_offset_pitch_f1": 6.56
+  },
+  "weights": {
+    "onset_f1": 25.0,
+    "onset_pitch_f1": 50.0,
+    "onset_offset_pitch_f1": 25.0
+  },
+  "overall": {
+    "onset": {
+      "precision": 0.8778,
+      "recall": 0.8495,
+      "f1": 0.8634,
+      "matched": 79,
+      "n_ref": 93,
+      "n_est": 90
+    },
+    "onset_pitch": {
+      "precision": 0.5889,
+      "recall": 0.5699,
+      "f1": 0.5792,
+      "matched": 53,
+      "n_ref": 93,
+      "n_est": 90
+    },
+    "onset_offset_pitch": {
+      "precision": 0.2667,
+      "recall": 0.2581,
+      "f1": 0.2623,
+      "matched": 24,
+      "n_ref": 93,
+      "n_est": 90
+    }
+  },
+  "per_segment": {
+    "E1": {
+      "onset": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched": 22,
+        "n_ref": 22,
+        "n_est": 22
+      },
+      "onset_pitch": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "matched": 11,
+        "n_ref": 22,
+        "n_est": 22
+      },
+      "onset_offset_pitch": {
+        "precision": 0.2727,
+        "recall": 0.2727,
+        "f1": 0.2727,
+        "matched": 6,
+        "n_ref": 22,
+        "n_est": 22
+      }
+    },
+    "E2": {
+      "onset": {
+        "precision": 0.8824,
+        "recall": 0.8333,
+        "f1": 0.8571,
+        "matched": 15,
+        "n_ref": 18,
+        "n_est": 17
+      },
+      "onset_pitch": {
+        "precision": 0.7059,
+        "recall": 0.6667,
+        "f1": 0.6857,
+        "matched": 12,
+        "n_ref": 18,
+        "n_est": 17
+      },
+      "onset_offset_pitch": {
+        "precision": 0.1765,
+        "recall": 0.1667,
+        "f1": 0.1714,
+        "matched": 3,
+        "n_ref": 18,
+        "n_est": 17
+      }
+    },
+    "E3": {
+      "onset": {
+        "precision": 0.8824,
+        "recall": 0.8333,
+        "f1": 0.8571,
+        "matched": 15,
+        "n_ref": 18,
+        "n_est": 17
+      },
+      "onset_pitch": {
+        "precision": 0.6471,
+        "recall": 0.6111,
+        "f1": 0.6286,
+        "matched": 11,
+        "n_ref": 18,
+        "n_est": 17
+      },
+      "onset_offset_pitch": {
+        "precision": 0.2353,
+        "recall": 0.2222,
+        "f1": 0.2286,
+        "matched": 4,
+        "n_ref": 18,
+        "n_est": 17
+      }
+    },
+    "E4": {
+      "onset": {
+        "precision": 0.5882,
+        "recall": 0.5556,
+        "f1": 0.5714,
+        "matched": 10,
+        "n_ref": 18,
+        "n_est": 17
+      },
+      "onset_pitch": {
+        "precision": 0.4118,
+        "recall": 0.3889,
+        "f1": 0.4,
+        "matched": 7,
+        "n_ref": 18,
+        "n_est": 17
+      },
+      "onset_offset_pitch": {
+        "precision": 0.1176,
+        "recall": 0.1111,
+        "f1": 0.1143,
+        "matched": 2,
+        "n_ref": 18,
+        "n_est": 17
+      }
+    },
+    "E5": {
+      "onset": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched": 17,
+        "n_ref": 17,
+        "n_est": 17
+      },
+      "onset_pitch": {
+        "precision": 0.7059,
+        "recall": 0.7059,
+        "f1": 0.7059,
+        "matched": 12,
+        "n_ref": 17,
+        "n_est": 17
+      },
+      "onset_offset_pitch": {
+        "precision": 0.5294,
+        "recall": 0.5294,
+        "f1": 0.5294,
+        "matched": 9,
+        "n_ref": 17,
+        "n_est": 17
+      }
+    }
+  }
+}

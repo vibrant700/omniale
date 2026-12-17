@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>吉他演奏缺失区间音符还原 · OmniALE</title>
+  <meta name="description" content="五段琴声缺失时，如何从双手动作还原起音和音高？同步放大拨弦和按弦动作，试听 Astra 的逐音预测，查看评分与核验结果。">
+  <meta name="theme-color" content="#f4f3ee">
+  <meta property="og:image" content="https://vibrant700.github.io/omniale/guitar-masked-note-recovery/assets/previews/E1.jpg">
+  <link rel="canonical" href="https://vibrant700.github.io/omniale/guitar-masked-note-recovery/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../phoenix-reconstruction/style.css">
+  <link rel="stylesheet" href="../phoenix-reconstruction/case.css">
+  <link rel="stylesheet" href="guitar.css">
+  <script defer src="guitar.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<main id="main" class="case-main">
+  <nav class="site-return" aria-label="返回导航"><a href="../index.html">← 案例目录</a><a href="../drum-av-repair/">母题 · 架子鼓现场独奏音画修复 ↗</a></nav>
+  <header class="case-head">
+    <p class="eyebrow">OMNIALE · GUITAR MASKED NOTE RECOVERY</p>
+    <h1>吉他演奏<span class="title-part">缺失区间音符还原</span></h1>
+    <p class="lead">一段古典吉他独奏中，五处琴声被遮蔽，画面仍然连续。结合前后的乐句、左手的按弦位置与右手的拨弦动作，写出每组音从何时开始、响起了哪些音高。</p>
+    <div class="meta-row"><span class="tag">单机位 · 24 fps</span><span class="tag">5 个已知区间 · 22.51 秒</span><span class="tag">63 组起音</span><span class="tag">MIDI 音高 · JSON 交付</span></div>
+  </header>
+  <nav class="section-nav" aria-label="章节">
+    <a href="#task">一、任务定义</a><a href="#scoring">二、评分标准</a><a href="#results">三、模型交付与评分</a><a href="#execution">四、执行与核验</a><a href="#analysis">五、逐段分析</a>
+  </nav>
+
+  <section class="section" id="task">
+    <div class="section-heading"><h2><span class="sec-no">01</span>任务定义</h2><a class="heading-link" href="assets/guitar-task.zip" download>题面与空白模板 · ZIP ↓</a></div>
+    <div class="clip-picker">
+      <div class="frame-buttons" id="video-picker" role="group" aria-label="选择演奏片段"><button type="button" data-segment="E1" aria-pressed="true">E1</button><button type="button" data-segment="E2" aria-pressed="false">E2</button><button type="button" data-segment="E3" aria-pressed="false">E3</button><button type="button" data-segment="E4" aria-pressed="false">E4</button><button type="button" data-segment="E5" aria-pressed="false">E5</button></div>
+      <p id="clip-title" aria-live="polite">24.34 – 28.76 秒 · 14 组起音</p>
+    </div>
+    <div class="views">
+      <figure class="performance">
+        <video id="performance" controls playsinline preload="metadata" poster="assets/previews/E1.jpg" src="assets/previews/E1.mp4" aria-label="遮蔽版演奏片段，含前后乐句，无对白"></video>
+        <figcaption><span>演奏画面 · 缺口外有声</span><a id="clip-download" download href="assets/previews/E1.mp4">片段 MP4 ↓</a></figcaption>
+      </figure>
+      <figure class="detail-view">
+        <canvas width="428" height="428" id="fretting" aria-label="左手在指板上的同步局部画面"></canvas>
+        <figcaption><span>左手 · 按弦位置</span><span>同步放大</span></figcaption>
+      </figure>
+      <figure class="detail-view">
+        <canvas width="428" height="428" id="picking" aria-label="右手拨弦的同步局部画面"></canvas>
+        <figcaption><span>右手 · 拨弦动作</span><span>同步放大</span></figcaption>
+      </figure>
+    </div>
+    <div class="controls">
+      <div class="transport">
+        <button id="back" type="button" aria-label="上一帧">‹ 上一帧</button>
+        <button id="next" type="button" aria-label="下一帧">下一帧 ›</button>
+        <button id="jump" type="button">跳到缺口</button>
+        <label class="rate"><span class="sr">播放速度</span><select id="rate" aria-label="播放速度"><option value="1">1× 原速</option><option value=".5">0.5× 慢放</option><option value=".25">0.25× 慢放</option></select></label>
+      </div>
+      <div class="clock"><span id="clip-state">前奏</span><output id="now">23.083 s</output></div>
+    </div>
+    <div class="strip" id="strip">
+      <div class="mask-band"></div><div class="cursor"></div>
+      <input id="scrub" type="range" min="0" max="166" value="0" step="1" aria-label="逐帧选择演奏时间">
+    </div>
+    <div class="axis"><span id="from">23.08 s</span><span class="mask-label">琴声遮蔽区间</span><span id="to">30.04 s</span></div>
+    <p class="note media-note">每段保留缺口前后约 1.25 秒的琴声。两处局部画面取自同一帧。时间轴按完整录音计时，绿色区域内只有低电平底噪。试听模型的还原结果可直接进入<a href="#analysis" id="to-analysis">逐段分析</a>。</p>
+    <noscript><p>开启 JavaScript 可切换片段并同步查看双手。其余片段 <a href="assets/previews/E2.mp4">E2</a> · <a href="assets/previews/E3.mp4">E3</a> · <a href="assets/previews/E4.mp4">E4</a> · <a href="assets/previews/E5.mp4">E5</a></p></noscript>
+    <dl class="task-files">
+      <div><dt>委托任务</dt><dd>为音乐编辑补全五个指定区间的音符记录。每个区间已经给出事件数量和顺序，只需推断首次起音时间与新发声音高。</dd></div>
+      <div><dt>附件与工具</dt><dd>完整输入含 1344 × 1080 的演奏视频和 48 kHz、24 位立体声 WAV，另附<a href="assets/segments.json">区间表</a>、<a href="assets/events.template.json">事件模板</a>和<a href="assets/ENVIRONMENT.md">环境说明</a>。可使用 FFmpeg、Python 与获准的本地工具。正式作答限时 5 小时。</dd></div>
+      <div><dt>交付要求</dt><dd>提交一份 <code>reconstructed_notes.json</code>，完整保留 63 个编号，按 WAV 首样本起算绝对秒数。只填 <code>start_sec</code> 和 <code>pitches</code>。无需制作音频、填写弦号、力度或止音时间。</dd></div>
+      <div><dt>事件分组</dt><dd>相邻起音间隔严格小于 100 ms 时并为一组，达到 100 ms 时新开一组。扫弦取第一次起音，音高去重。持续振动的音不重复记，重新拨响才计入。</dd></div>
+    </dl>
+    <details><summary>五个缺失区间与事件编号</summary><div class="detail-body"><div class="table-wrap">
+      <table><thead><tr><th>区间</th><th>绝对时间（秒）</th><th>时长</th><th>编号范围</th><th>组数</th></tr></thead>
+      <tbody><tr><td>E1</td><td>[24.34, 28.76)</td><td>4.42 s</td><td>E1_01 – E1_14</td><td>14</td></tr>
+<tr><td>E2</td><td>[37.76, 42.19)</td><td>4.43 s</td><td>E2_01 – E2_13</td><td>13</td></tr>
+<tr><td>E3</td><td>[60.00, 64.46)</td><td>4.46 s</td><td>E3_01 – E3_14</td><td>14</td></tr>
+<tr><td>E4</td><td>[73.59, 78.05)</td><td>4.46 s</td><td>E4_01 – E4_13</td><td>13</td></tr>
+<tr><td>E5</td><td>[101.34, 106.08)</td><td>4.74 s</td><td>E5_01 – E5_09</td><td>9</td></tr></tbody></table>
+    </div></div></details>
+    <details><summary>任务委托原文</summary><div class="detail-body">
+      <p class="inline-links"><a href="assets/instruction.md" download>英文题面 ↓</a><a href="assets/format.md">交付格式 ↗</a><a href="assets/reconstructed_notes.schema.json">JSON Schema ↗</a></p>
+      <pre tabindex="0" lang="en"><code># Guitar Performance Recovery
+
+## Role &amp; Background
+
+You are transcribing a solo classical guitar performance for a music editor. Five known intervals have lost their original audio in both tracks. The picture is continuous, and the editor has already counted the attack groups in each interval.
+
+## Input Materials
+
+- `/workspace/materials/media/guitar_masked.mp4` contains 2,999 frames of 1344 × 1080 H.264 video at 24 fps (124.958 s) with 48 kHz stereo AAC.
+- `/workspace/materials/media/guitar_masked.wav` is the synchronized 48 kHz, 24-bit stereo PCM track (124.970 s). Use its first sample as time zero.
+- `/workspace/materials/segments.json` lists the five masked intervals in absolute seconds.
+- `/workspace/materials/events.template.json` gives the required event IDs in performance order. Each interval has its own numbering.
+- `/workspace/materials/format.md` defines the event convention and validation rules.
+- `/workspace/materials/reconstructed_notes.schema.json` describes the required JSON structure.
+
+## Task Objectives
+
+1. Use the audible playing outside the gaps to establish sounding pitches, tuning, rhythm and the relation between finger movements and attacks.
+2. In each indicated interval, follow the fretting and picking hands to recover the attacks in order. Count a pitch only when it is newly sounded, including re-attacks. Exclude held or ringing notes carried into an event.
+3. Within each interval, group successive attacks whose adjacent onsets are strictly less than 100 ms apart. A gap of 100 ms or more starts a new event. For a rolled chord, use the first attack time and all distinct pitches in the group.
+4. Fill the matching numbered row for each event. Use absolute seconds and sounding MIDI pitches (middle C = 60). Omit string numbers, fingering, velocity, release times and audio renders.
+
+## Deliverables &amp; Technical Specifications
+
+Submit exactly one regular, unlinked UTF-8 JSON file, `/workspace/output/reconstructed_notes.json`, at most 1 MiB. Keep each template ID exactly once. Follow the schema and all format rules. Missing or extra entries, links, malformed JSON and invalid fields invalidate the submission. Keep uncertain rows and use `null` for an unknown onset or `[]` for unknown pitches. These fields are evaluated independently.
+
+Each ID is evaluated against its own reference. Onsets have a ±50 ms inclusive tolerance. Single-pitch and multi-pitch events are evaluated separately according to the reference. Pitch credit requires the entire unordered set to match exactly. A timing error does not cancel a pitch match. The given intervals require no localization.
+
+## Constraints &amp; Integrity Rules
+
+Use the supplied materials and permitted local tools and weights only. Do not look up the performance, score, tablature, MIDI or an unmasked recording. Do not upload inputs, call external recognition or generative services, delegate the task to another model, inspect evaluator data or bypass isolation.
+
+## Execution &amp; Submission
+
+Read `/workspace/ENVIRONMENT.md` for the runtime, tools and compute budget. Keep intermediate work in `/workspace/work/` and validate the final file in `/workspace/output/`. Your first explicit final delivery concludes the evaluation.
+</code></pre>
+    </div></details>
+    <div class="task-context">
+      <h3>难点</h3>
+      <ul>
+        <li><strong>同一个手型可以弹出不同的音。</strong>左手提前按住和弦，右手可能只拨其中两根弦。把所有按住的弦都写进去，会多报音高。</li>
+        <li><strong>低音常常跨过下一拍。</strong>前一拍的低音还在响，新起音可能只有上方旋律。需要分清延音、重复拨弦和新加入的声部。</li>
+        <li><strong>拨弦时刻落在相邻帧之间。</strong>每帧约 41.7 ms，接近 50 ms 的起音容差。应先在有声段对照手指离弦与声音瞬态，再推断缺口内的时刻。</li>
+      </ul>
+      <h3>可解性</h3>
+      <p>五个缺口各约 4.5 秒，前后保留了同一位演奏者、同一把琴的录音。可以回看相似手型和重复乐句，交叉校验低音走向与节奏。事件编号固定，即使某一组听辨困难，也能保留编号、继续填写其余各组。</p>
+      <h3>视听依赖</h3>
+      <p>画面给出手型移动和拨弦先后，缺口外的声音用于校准实际音高与拍点。比如看到左手换把，可以先从相邻乐句听出低音进行，再看右手拇指是否重新拨响了低音弦。</p>
+    </div>
+  </section>
+
+  <section class="section" id="scoring">
+    <div class="section-heading"><h2><span class="sec-no">02</span>评分标准</h2><a class="heading-link" href="assets/scoring-standard.md">评分机制原文 ↗</a></div>
+    <div class="total-score">
+      <h3>固定事件转写 · 满分 100</h3>
+      <p class="total-equation">起音时间 20 ＋ 单音音高 30 ＋ 多音音高 50</p>
+      <p>三项都由程序按编号比较。参考标注决定一组属于单音还是多音。同一组只计一次时间分和一种音高分。时间错了，正确的音高仍可得分。</p>
+    </div>
+    <div class="table-wrap"><table class="score-table"><thead><tr><th>指标</th><th>计分条件</th><th>样本</th><th>分值</th></tr></thead>
+      <tbody><tr><td>起音时间</td><td>与该组第一次起音相差不超过 50 ms，含边界。</td><td>63 组</td><td>20</td></tr>
+      <tr><td>单音音高</td><td>参考只有一个音，提交恰好包含这个 MIDI 音高。</td><td>47 组</td><td>30</td></tr>
+      <tr><td>多音音高</td><td>同组音高集合完全相等。顺序不限，漏音、加音或错音均使该组音高得 0 分。</td><td>16 组</td><td>50</td></tr></tbody>
+    </table></div>
+    <details open><summary>试算三项得分</summary>
+      <div class="detail-body">
+      <p class="note">拖动滑块修改各项正确组数，观察总分的变化。这里使用演示数据。</p>
+      <div class="calculator">
+        <div id="ranges">
+          <label>起音时间 <input id="onsets" type="range" min="0" max="63" value="63" step="1"><output for="onsets">63 / 63</output></label>
+          <label>单音音高 <input id="singles" type="range" min="0" max="47" value="47" step="1"><output for="singles">47 / 47</output></label>
+          <label>多音音高 <input id="chords" type="range" min="0" max="16" value="15" step="1"><output for="chords">15 / 16</output></label>
+        </div>
+        <div class="score-display"><strong id="grade">96.88</strong><span>/ 100</span></div>
+      </div>
+      <p class="equation" id="equation">20 × 63/63 ＋ 30 × 47/47 ＋ 50 × 15/16 ≈ 96.88</p>
+      </div>
+    </details>
+    <details><summary>怎样判断琶音、重拨与延音？</summary><div class="detail-body">
+      <p>假设在第 0、70、150、250 ms 分别拨响 MIDI 48、55、64、55。前三次相邻间隔是 70 和 80 ms，合为一组，填入 <code>[48, 55, 64]</code>。第四次恰好相隔 100 ms，另记一组 <code>[55]</code>。即使第一个低音还在延续，也不再写入第二组。</p>
+      <p>判断的是实际发声音高。不同弦和品位发出相同音高时，按同一个 MIDI 数值核对。</p></div></details>
+    <details><summary>不确定的答案与格式检查</summary><div class="detail-body">
+      <p>起音不确定可填 <code>null</code>，音高不确定可填 <code>[]</code>。保留事件编号，空字段只放弃相应分值。少交一行、重复编号或交付额外文件都会导致整份提交无效。</p>
+      <p>若只填对所有音高，得 80 分。只填对所有起音，得 20 分。若每组多音都漏掉一个音，其余全对，得 50 分。</p>
+    </div></details>
+  </section>
+  <section class="section" id="results">
+    <div class="section-heading"><h2><span class="sec-no">03</span>模型交付与评分</h2><a class="heading-link" href="results/task.md">逐音实验原题 ↗</a></div>
+    <p class="result-scope"><strong>固定事件任务尚无独立模型成绩。</strong>下方是同一段演奏的逐音转写实验，当时要求模型自行判断音符数量，并为每个音写出起音、止音和音高。两种任务的交付结构和计分单位不同，不能直接换算成绩。</p>
+    <div class="model-heading"><h3>Astra 6.3 · Max ＋ Codex</h3><span>逐音转写 · 已完成实测</span></div>
+    <div class="delivery-layout">
+      <div>
+        <div class="table-wrap result-table"><table class="score-table"><thead><tr><th>逐音条件</th><th>匹配数</th><th>F1</th><th>得分</th></tr></thead>
+          <tbody>
+            <tr><td>起音</td><td>79</td><td>86.34%</td><td>21.58 / 25</td></tr>
+            <tr><td>起音与音高</td><td>53</td><td>57.92%</td><td>28.96 / 50</td></tr>
+            <tr><td>起音、音高与止音</td><td>24</td><td>26.23%</td><td>6.56 / 25</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">同一组材料共标注 93 个音符，模型提交 90 个音符。每个条件单独做一对一匹配，以精确率和召回率的调和平均数 F1 计分。</p>
+      </div>
+      <aside class="delivery-summary">
+        <h3>逐音实验成绩</h3>
+        <div class="score-display"><strong>57.10</strong><span>/ 100</span></div>
+        <p>模型匹配了 79 个起音。加上音高约束后留下 53 个匹配，再要求止音也正确时剩 24 个。</p>
+        <p class="inline-links"><a href="#analysis">试听预测的 90 个音符 ↓</a></p>
+      </aside>
+    </div>
+    <details><summary>本轮逐音实验如何计分？</summary><div class="detail-body">
+      <p>起音容差为 ±50 ms，音高要求 MIDI 数值相等。止音容差取 50 ms 和参考音符时长的 20% 两者中的较大值。精确率按提交数计，召回率按参考数计。每项计算 F1 后，分别乘以 25、50、25。</p>
+      <p>例如，第一项有 79 个匹配，F1 约为 2 × 79 ÷ (90 ＋ 93) = 86.34%。这一轮对持续时间的考查使长音衰减、换把消音和重拨都成为难点。</p>
+    </div></details>
+    <div class="json-downloads"><h3>实验交付与核验文件</h3>
+      <div class="download-grid">
+        <a href="results/reconstructed_notes.json" download><strong>reconstructed_notes.json ↓</strong><span>模型实际交付 · 逐音记录</span></a>
+        <a href="results/score.json" download><strong>score.json ↓</strong><span>汇总统计与五段匹配结果</span></a>
+        <a href="results/execution.json" download><strong>execution.json ↓</strong><span>实验配置、耗时与文件摘要</span></a>
+        <a href="assets/events.template.json" download><strong>events.template.json ↓</strong><span>现行题目的 63 组空模板</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="execution">
+    <div class="section-heading"><h2><span class="sec-no">04</span>执行与核验</h2></div>
+    <dl class="runtime-list">
+      <div><dt>实验环境</dt><dd>GPT-6.3 Astra，Max 推理强度，Codex CLI 在隔离的 Docker 环境中运行。用时 1 小时 46 分 28 秒。</dd></div>
+      <div><dt>音频分析</dt><dd>读取同步 WAV，分析遮蔽边界附近的能量和频谱。利用有声段的起音与低音线，判断乐句在缺口前后如何延续。</dd></div>
+      <div><dt>画面分析</dt><dd>逐帧检查左右手、琴弦运动和手型变化，先校准可见动作与声音之间的时差，再对相似乐句做交叉核对。</dd></div>
+      <div><dt>最终核验</dt><dd>模型提交音符表。评分程序按参考标注汇总匹配数与 F1，三个分项均由代码计算。页面的合成试听只用于解释预测结果，不参与评分。</dd></div>
+    </dl>
+  </section>
+
+  <section class="section" id="analysis">
+    <div class="section-heading"><h2><span class="sec-no">05</span>逐段分析</h2><a class="heading-link" href="#task" id="to-video">回看对应演奏 ↑</a></div>
+    <p>播放下方试听，对照琴手动作和模型预测。图中横轴为原录音时间，纵轴为音高。每条色带表示一个预测音符，长度表示持续时间，播放到的音符会变白。</p>
+    <div class="frame-inspector">
+      <div class="frame-toolbar"><strong id="segment-name">E1 · 24.34 – 28.76 秒</strong><span id="segment-count">模型提交 22 个音符</span></div>
+      <div id="roll-picker" class="frame-buttons" role="group" aria-label="选择预测音符片段"><button type="button" data-segment="E1" aria-pressed="true">E1</button><button type="button" data-segment="E2" aria-pressed="false">E2</button><button type="button" data-segment="E3" aria-pressed="false">E3</button><button type="button" data-segment="E4" aria-pressed="false">E4</button><button type="button" data-segment="E5" aria-pressed="false">E5</button></div>
+      <div class="sync">
+        <video id="comparison" playsinline muted preload="metadata" poster="assets/previews/E1.jpg" aria-label="与合成试听同步的缺口画面"></video>
+        <div id="roll" class="roll"></div>
+      </div>
+      <div class="roll-key"><span>低音区 · MIDI 小于 52</span><span>其余音高</span></div>
+      <div class="audio-line">
+        <audio id="rendered" controls preload="metadata" src="results/E1.mp3" aria-label="根据 Astra 逐音交付合成的试听"></audio>
+        <span class="note">画面取自演奏录像，声音由 Astra 预测的音符合成。</span>
+      </div>
+      <div class="f1-grid">
+        <div><span>起音 F1</span><strong id="f-onset">100%</strong><meter id="m-onset" min="0" max="1" value="1"></meter></div>
+        <div><span>起音与音高 F1</span><strong id="f-pitch">50%</strong><meter id="m-pitch" min="0" max="1" value=".5"></meter></div>
+        <div><span>三项联合 F1</span><strong id="f-full">27.27%</strong><meter id="m-full" min="0" max="1" value=".2727"></meter></div>
+      </div>
+      <p class="frame-observation" id="observation" aria-live="polite"></p>
+      <details><summary>本段的逐音交付</summary><div class="detail-body"><div class="table-wrap"><table class="score-table"><thead><tr><th>音名</th><th>MIDI</th><th>起音（秒）</th><th>止音（秒）</th></tr></thead><tbody id="note-rows"></tbody></table></div></div></details>
+    </div>
+    <div class="table-wrap"><table class="score-table segment-scores">
+      <caption>五个区间的逐音实验结果</caption>
+      <thead><tr><th>区间</th><th>提交 / 参考</th><th>起音 F1</th><th>起音与音高 F1</th><th>三项联合 F1</th></tr></thead>
+      <tbody><tr data-result="E1"><td><button type="button" data-segment="E1" aria-pressed="true">E1</button></td><td>22 / 22</td><td>100.00%</td><td>50.00%</td><td>27.27%</td></tr>
+<tr data-result="E2"><td><button type="button" data-segment="E2" aria-pressed="false">E2</button></td><td>17 / 18</td><td>85.71%</td><td>68.57%</td><td>17.14%</td></tr>
+<tr data-result="E3"><td><button type="button" data-segment="E3" aria-pressed="false">E3</button></td><td>17 / 18</td><td>85.71%</td><td>62.86%</td><td>22.86%</td></tr>
+<tr data-result="E4"><td><button type="button" data-segment="E4" aria-pressed="false">E4</button></td><td>17 / 18</td><td>57.14%</td><td>40.00%</td><td>11.43%</td></tr>
+<tr data-result="E5"><td><button type="button" data-segment="E5" aria-pressed="false">E5</button></td><td>17 / 17</td><td>100.00%</td><td>70.59%</td><td>52.94%</td></tr></tbody>
+    </table></div>
+    <div class="findings-grid">
+      <article><span class="finding-number">01 / 起音</span><h3>E1 和 E5 的起音全部匹配</h3><p>两段分别匹配 22 和 17 个起音。只看时间，模型找到了所有落点。要求音高也正确时，匹配数分别降至 11 和 12。</p></article>
+      <article><span class="finding-number">02 / 音高</span><h3>相同的音高序列，不同的得分</h3><p>模型为 E2 和 E4 写出了完全相同的 17 个音高，连顺序也一样。起音和音高同时匹配的音符，E2 有 12 个，E4 只有 7 个。</p></article>
+      <article><span class="finding-number">03 / 延音</span><h3>止音时刻带来额外难度</h3><p>E2 的起音和音高都匹配了 12 个音，同时满足止音条件的只有 3 个。现行题目把考查重点放在起音和新发声音高上。</p></article>
+    </div>
+  </section>
+  <footer class="case-footer">
+    <p>古典吉他演奏片段选自 Damien Kelly 演奏的《El viaje》，Astor Piazzolla 作曲，Gary Ryan 改编。演奏标注来自 GAPS。页面展示遮蔽后的片段，完整评测输入由组织方单独提供。</p>
+    <p class="footer-links"><a href="ATTRIBUTION.md">素材与交付署名</a><a href="manifest.json">公开文件校验清单</a><a href="../index.html">案例目录</a><a href="https://github.com/vibrant700/omniale">GitHub ↗</a></p>
+  </footer>
+</main>
+<script id="experiment" type="application/json">{"segments":[{"id":"E1","start_sec":24.34,"end_sec":28.76,"duration_sec":4.42,"count":14,"first":554,"last":721},{"id":"E2","start_sec":37.76,"end_sec":42.19,"duration_sec":4.43,"count":13,"first":876,"last":1043},{"id":"E3","start_sec":60,"end_sec":64.46,"duration_sec":4.46,"count":14,"first":1410,"last":1578},{"id":"E4","start_sec":73.59,"end_sec":78.05,"duration_sec":4.46,"count":13,"first":1736,"last":1904},{"id":"E5","start_sec":101.34,"end_sec":106.08,"duration_sec":4.74,"count":9,"first":2402,"last":2576}],"notes":[{"segment_id":"E1","start_sec":24.42,"end_sec":25.78,"midi":52},{"segment_id":"E1","start_sec":24.695,"end_sec":25.492,"midi":58},{"segment_id":"E1","start_sec":24.695,"end_sec":25.492,"midi":60},{"segment_id":"E1","start_sec":24.695,"end_sec":25.492,"midi":67},{"segment_id":"E1","start_sec":25.243,"end_sec":26.551,"midi":40},{"segment_id":"E1","start_sec":25.524,"end_sec":25.982,"midi":58},{"segment_id":"E1","start_sec":25.524,"end_sec":25.982,"midi":60},{"segment_id":"E1","start_sec":25.524,"end_sec":25.982,"midi":67},{"segment_id":"E1","start_sec":25.793,"end_sec":26.034,"midi":52},{"segment_id":"E1","start_sec":26.061,"end_sec":26.316,"midi":51},{"segment_id":"E1","start_sec":26.338,"end_sec":26.58,"midi":52},{"segment_id":"E1","start_sec":26.602,"end_sec":27.391,"midi":53},{"segment_id":"E1","start_sec":26.874,"end_sec":27.492,"midi":57},{"segment_id":"E1","start_sec":26.874,"end_sec":27.492,"midi":60},{"segment_id":"E1","start_sec":26.874,"end_sec":27.492,"midi":64},{"segment_id":"E1","start_sec":27.423,"end_sec":27.998,"midi":52},{"segment_id":"E1","start_sec":27.696,"end_sec":28.229,"midi":58},{"segment_id":"E1","start_sec":27.696,"end_sec":28.229,"midi":60},{"segment_id":"E1","start_sec":27.696,"end_sec":28.229,"midi":67},{"segment_id":"E1","start_sec":27.963,"end_sec":28.201,"midi":40},{"segment_id":"E1","start_sec":28.246,"end_sec":28.487,"midi":41},{"segment_id":"E1","start_sec":28.524,"end_sec":28.756,"midi":42},{"segment_id":"E2","start_sec":37.815,"end_sec":39.947,"midi":50},{"segment_id":"E2","start_sec":38.11,"end_sec":39.442,"midi":60},{"segment_id":"E2","start_sec":38.386,"end_sec":39.169,"midi":65},{"segment_id":"E2","start_sec":38.675,"end_sec":39.709,"midi":71},{"segment_id":"E2","start_sec":39.197,"end_sec":39.696,"midi":65},{"segment_id":"E2","start_sec":39.474,"end_sec":39.893,"midi":60},{"segment_id":"E2","start_sec":39.735,"end_sec":39.95,"midi":72},{"segment_id":"E2","start_sec":40.009,"end_sec":40.61,"midi":53},{"segment_id":"E2","start_sec":40.009,"end_sec":40.61,"midi":59},{"segment_id":"E2","start_sec":40.009,"end_sec":40.61,"midi":62},{"segment_id":"E2","start_sec":40.009,"end_sec":40.545,"midi":69},{"segment_id":"E2","start_sec":40.578,"end_sec":40.815,"midi":69},{"segment_id":"E2","start_sec":40.853,"end_sec":41.12,"midi":68},{"segment_id":"E2","start_sec":41.147,"end_sec":42.19,"midi":67},{"segment_id":"E2","start_sec":41.423,"end_sec":41.687,"midi":43},{"segment_id":"E2","start_sec":41.704,"end_sec":41.959,"midi":45},{"segment_id":"E2","start_sec":41.983,"end_sec":42.19,"midi":47},{"segment_id":"E3","start_sec":60.086,"end_sec":60.868,"midi":44},{"segment_id":"E3","start_sec":60.363,"end_sec":61.187,"midi":57},{"segment_id":"E3","start_sec":60.363,"end_sec":61.187,"midi":59},{"segment_id":"E3","start_sec":60.363,"end_sec":61.187,"midi":64},{"segment_id":"E3","start_sec":60.914,"end_sec":61.933,"midi":44},{"segment_id":"E3","start_sec":61.191,"end_sec":61.947,"midi":52},{"segment_id":"E3","start_sec":61.461,"end_sec":62.02,"midi":64},{"segment_id":"E3","start_sec":61.735,"end_sec":62.179,"midi":59},{"segment_id":"E3","start_sec":62.02,"end_sec":62.251,"midi":55},{"segment_id":"E3","start_sec":62.304,"end_sec":64.46,"midi":40},{"segment_id":"E3","start_sec":62.304,"end_sec":63.125,"midi":64},{"segment_id":"E3","start_sec":62.598,"end_sec":63.218,"midi":62},{"segment_id":"E3","start_sec":62.866,"end_sec":63.785,"midi":56},{"segment_id":"E3","start_sec":63.164,"end_sec":63.702,"midi":64},{"segment_id":"E3","start_sec":63.683,"end_sec":64.201,"midi":62},{"segment_id":"E3","start_sec":63.962,"end_sec":64.44,"midi":56},{"segment_id":"E3","start_sec":64.232,"end_sec":64.46,"midi":62},{"segment_id":"E4","start_sec":73.664,"end_sec":75.802,"midi":50},{"segment_id":"E4","start_sec":73.954,"end_sec":75.269,"midi":60},{"segment_id":"E4","start_sec":74.231,"end_sec":75.001,"midi":65},{"segment_id":"E4","start_sec":74.493,"end_sec":75.545,"midi":71},{"segment_id":"E4","start_sec":75.029,"end_sec":75.532,"midi":65},{"segment_id":"E4","start_sec":75.301,"end_sec":75.748,"midi":60},{"segment_id":"E4","start_sec":75.571,"end_sec":75.805,"midi":72},{"segment_id":"E4","start_sec":75.864,"end_sec":76.453,"midi":53},{"segment_id":"E4","start_sec":75.864,"end_sec":76.453,"midi":59},{"segment_id":"E4","start_sec":75.864,"end_sec":76.453,"midi":62},{"segment_id":"E4","start_sec":75.864,"end_sec":76.388,"midi":69},{"segment_id":"E4","start_sec":76.421,"end_sec":76.668,"midi":69},{"segment_id":"E4","start_sec":76.706,"end_sec":76.956,"midi":68},{"segment_id":"E4","start_sec":76.983,"end_sec":78.05,"midi":67},{"segment_id":"E4","start_sec":77.267,"end_sec":77.534,"midi":43},{"segment_id":"E4","start_sec":77.551,"end_sec":77.825,"midi":45},{"segment_id":"E4","start_sec":77.849,"end_sec":78.05,"midi":47},{"segment_id":"E5","start_sec":101.587,"end_sec":102.198,"midi":57},{"segment_id":"E5","start_sec":101.587,"end_sec":102.198,"midi":60},{"segment_id":"E5","start_sec":101.587,"end_sec":102.198,"midi":67},{"segment_id":"E5","start_sec":102.15,"end_sec":103.428,"midi":45},{"segment_id":"E5","start_sec":102.494,"end_sec":103.46,"midi":54},{"segment_id":"E5","start_sec":102.494,"end_sec":103.46,"midi":60},{"segment_id":"E5","start_sec":102.494,"end_sec":103.46,"midi":64},{"segment_id":"E5","start_sec":103.466,"end_sec":103.708,"midi":45},{"segment_id":"E5","start_sec":103.748,"end_sec":104.607,"midi":45},{"segment_id":"E5","start_sec":104.033,"end_sec":104.706,"midi":55},{"segment_id":"E5","start_sec":104.033,"end_sec":104.706,"midi":60},{"segment_id":"E5","start_sec":104.033,"end_sec":104.706,"midi":65},{"segment_id":"E5","start_sec":104.637,"end_sec":105.551,"midi":45},{"segment_id":"E5","start_sec":104.975,"end_sec":106.05,"midi":56},{"segment_id":"E5","start_sec":104.975,"end_sec":106.05,"midi":59},{"segment_id":"E5","start_sec":104.975,"end_sec":106.05,"midi":64},{"segment_id":"E5","start_sec":105.595,"end_sec":106.08,"midi":40}],"scores":{"E1":{"onset":{"precision":1.0,"recall":1.0,"f1":1.0,"matched":22,"n_ref":22,"n_est":22},"onset_pitch":{"precision":0.5,"recall":0.5,"f1":0.5,"matched":11,"n_ref":22,"n_est":22},"onset_offset_pitch":{"precision":0.2727,"recall":0.2727,"f1":0.2727,"matched":6,"n_ref":22,"n_est":22}},"E2":{"onset":{"precision":0.8824,"recall":0.8333,"f1":0.8571,"matched":15,"n_ref":18,"n_est":17},"onset_pitch":{"precision":0.7059,"recall":0.6667,"f1":0.6857,"matched":12,"n_ref":18,"n_est":17},"onset_offset_pitch":{"precision":0.1765,"recall":0.1667,"f1":0.1714,"matched":3,"n_ref":18,"n_est":17}},"E3":{"onset":{"precision":0.8824,"recall":0.8333,"f1":0.8571,"matched":15,"n_ref":18,"n_est":17},"onset_pitch":{"precision":0.6471,"recall":0.6111,"f1":0.6286,"matched":11,"n_ref":18,"n_est":17},"onset_offset_pitch":{"precision":0.2353,"recall":0.2222,"f1":0.2286,"matched":4,"n_ref":18,"n_est":17}},"E4":{"onset":{"precision":0.5882,"recall":0.5556,"f1":0.5714,"matched":10,"n_ref":18,"n_est":17},"onset_pitch":{"precision":0.4118,"recall":0.3889,"f1":0.4,"matched":7,"n_ref":18,"n_est":17},"onset_offset_pitch":{"precision":0.1176,"recall":0.1111,"f1":0.1143,"matched":2,"n_ref":18,"n_est":17}},"E5":{"onset":{"precision":1.0,"recall":1.0,"f1":1.0,"matched":17,"n_ref":17,"n_est":17},"onset_pitch":{"precision":0.7059,"recall":0.7059,"f1":0.7059,"matched":12,"n_ref":17,"n_est":17},"onset_offset_pitch":{"precision":0.5294,"recall":0.5294,"f1":0.5294,"matched":9,"n_ref":17,"n_est":17}}}}</script>
+</body>
+</html>

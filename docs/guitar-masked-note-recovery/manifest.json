@@ -1,0 +1,159 @@
+{
+  "files": [
+    {
+      "path": "assets/ENVIRONMENT.md",
+      "bytes": 706,
+      "sha256": "1f89a38e3010531e35091ee18163cd333dc504e2499e31cd17319f3412ffab63"
+    },
+    {
+      "path": "assets/events.template.json",
+      "bytes": 3864,
+      "sha256": "776ab6c1ff61f746fb99cf6f26279f1ac25a53714c339343a41dd6f5a3a9edce"
+    },
+    {
+      "path": "assets/format.md",
+      "bytes": 2189,
+      "sha256": "e2e835badb72a3d187fb2daa7f984c1a0355d3e65e3f5f41f34b215d1a47015d"
+    },
+    {
+      "path": "assets/guitar-task.zip",
+      "bytes": 5213,
+      "sha256": "52f2b5427461bad1c515468a145231d512d648c8f5990b2c5fb1d38aefaf3c25"
+    },
+    {
+      "path": "assets/instruction.md",
+      "bytes": 3230,
+      "sha256": "faf7c67a84c885e6c43eae1327c53a3272481e93434d800fa259b02482fdc075"
+    },
+    {
+      "path": "assets/previews/E1.jpg",
+      "bytes": 95480,
+      "sha256": "5289866ae03bfa4aa6be373d373208d4cf7defafd9ce6b9f82550fa097762b41"
+    },
+    {
+      "path": "assets/previews/E1.mp4",
+      "bytes": 1656124,
+      "sha256": "a0a232795f8b89d0c455c37b33fcb9c96ae5d8190da75f7725889817d9548a3f"
+    },
+    {
+      "path": "assets/previews/E2.jpg",
+      "bytes": 97146,
+      "sha256": "c268ab4d8eeb6acf0404fbc2c24a4a3c4f83369bc0f64f055d530d84416c13da"
+    },
+    {
+      "path": "assets/previews/E2.mp4",
+      "bytes": 1708609,
+      "sha256": "cefbe991918125673f00c10014cdcefde5232543b5d8c3572e9af6ff7a4c5ee0"
+    },
+    {
+      "path": "assets/previews/E3.jpg",
+      "bytes": 93643,
+      "sha256": "ba8ceff596642d762396ac70f6dde854beb676d21a8745561a044f4121258100"
+    },
+    {
+      "path": "assets/previews/E3.mp4",
+      "bytes": 1629390,
+      "sha256": "d980155d15276907ddde4285bd02fc8bc5771e0aa93e81d15087096d26ad1340"
+    },
+    {
+      "path": "assets/previews/E4.jpg",
+      "bytes": 96588,
+      "sha256": "a8f81c282864559a0f62b4d4323f672749cac53888207265d19591322a0edfea"
+    },
+    {
+      "path": "assets/previews/E4.mp4",
+      "bytes": 1724509,
+      "sha256": "e1ecf8132c41ff45c2741ce2a9fcb7eb419dfdebf09ba04564434ccf15bedc2d"
+    },
+    {
+      "path": "assets/previews/E5.jpg",
+      "bytes": 97758,
+      "sha256": "0db54f478c545cd240f7d205bec27deb4be68afb1018bba7eec1403abaaf0c7e"
+    },
+    {
+      "path": "assets/previews/E5.mp4",
+      "bytes": 1747949,
+      "sha256": "8b0a71ae292ff1789c8ad4ef6b6709bcd22285293b9cc6862ee90c23e79da60c"
+    },
+    {
+      "path": "assets/reconstructed_notes.schema.json",
+      "bytes": 2582,
+      "sha256": "c6509910991e31264b90cef992b6b6606e0a82cc20adde30332cfff643657fe0"
+    },
+    {
+      "path": "assets/scoring-standard.md",
+      "bytes": 2000,
+      "sha256": "68aa1b99c14339f6d018a0f48e8c9719fe8c0da4164edcbb658f83f78258c8c1"
+    },
+    {
+      "path": "assets/segments.json",
+      "bytes": 612,
+      "sha256": "72d95b0c624a2d62994542276681256375309496be116a5f5e9d23271ad744a7"
+    },
+    {
+      "path": "ATTRIBUTION.md",
+      "bytes": 1482,
+      "sha256": "df3534fd4a3b766a41028e51ac9b10666ba6a6f8d482f588166096205aff1c75"
+    },
+    {
+      "path": "guitar.css",
+      "bytes": 6240,
+      "sha256": "50bd7ca40d7a17fb13e54cf2d062a5d44e64a50d97e809e302ef81a0cf2d4da7"
+    },
+    {
+      "path": "guitar.js",
+      "bytes": 10407,
+      "sha256": "e470e9a408c1061e1b0c8d8b1c46f79e6a3d2898df99a310e54fada8b42760dd"
+    },
+    {
+      "path": "index.html",
+      "bytes": 32619,
+      "sha256": "b8de60203a8827474fc60a0cca44a1031d7b6f345a3c063dadc95278a180abf8"
+    },
+    {
+      "path": "results/E1.mp3",
+      "bytes": 71932,
+      "sha256": "238d3cbe9bfc212e518c965708a41f5252aa03152a0b2b882ebdcee8703fb7cc"
+    },
+    {
+      "path": "results/E2.mp3",
+      "bytes": 71932,
+      "sha256": "7b5be7adaa4cd2b10bac50e0f9ce935b986748934bbc64232b3e0414de1c57cb"
+    },
+    {
+      "path": "results/E3.mp3",
+      "bytes": 72350,
+      "sha256": "1080facfea31f715ce7bd7b80896c5a99bf2b586b8f30b28e7f1e428d635f223"
+    },
+    {
+      "path": "results/E4.mp3",
+      "bytes": 72350,
+      "sha256": "2a512841a089cf59f4561a41915ccfadb92865f2e65ebf9a3b6392f73cd31c82"
+    },
+    {
+      "path": "results/E5.mp3",
+      "bytes": 76947,
+      "sha256": "02fa36bad5c51ae22b4ae35cf98aa914442d316ca1363329f6fb6819e50aa171"
+    },
+    {
+      "path": "results/execution.json",
+      "bytes": 340,
+      "sha256": "d6a98d97a13d5d367dc81a9798a63869465bc4dacf560ea8c404a5d4cc4a0a8c"
+    },
+    {
+      "path": "results/reconstructed_notes.json",
+      "bytes": 7074,
+      "sha256": "712f6b415e4851b1aa1b93c924ac215bde9e8ae1a8be0b0c387dd08fcab66db9"
+    },
+    {
+      "path": "results/score.json",
+      "bytes": 3574,
+      "sha256": "f333e3e9528f59f1122df5388e1aa28fb45bf5867c75b7e1c73aeb27cac181ba"
+    },
+    {
+      "path": "results/task.md",
+      "bytes": 1967,
+      "sha256": "248f1647f690959d2695dbe20ad5f7a9b99ea81dac9fad2c777296fdfb69d31e"
+    }
+  ]
+}
